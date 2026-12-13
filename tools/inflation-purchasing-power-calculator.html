@@ -1856,49 +1856,24 @@ html body .nav .nav-inner > .caluler-site-menu .caluler-menu-hamburger span {
 <!-- CALULER-MASTER-DESIGN-V1-PAGE-END -->
 
 <style id="caluler-inflation-snapshot-v1">
-#inflation-snapshot { --ips-teal:#147d79; --ips-amber:#995915; --ips-green:#167454; --ips-blue:var(--caluler-brand-primary); }
-#inflation-snapshot > .finance-live-intro { display:none!important; }
-#inflation-snapshot .finance-live-items { padding:0!important; background:none!important; border:0!important; box-shadow:none!important; }
-#inflation-snapshot .ips-labels { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; }
-#inflation-snapshot .ips-target { --ips-ink:var(--ips-teal); box-sizing:border-box; min-width:0; border:1px solid color-mix(in srgb,var(--ips-ink) 27%,var(--border)); border-radius:12px; padding:10px 12px; color:var(--ips-ink); background:color-mix(in srgb,var(--ips-ink) 5%,var(--card)); -webkit-tap-highlight-color:transparent; }
-#inflation-snapshot .ips-future-power { --ips-ink:var(--ips-amber); text-align:right; }
-#inflation-snapshot .ips-caption { display:block; font-size:13px; line-height:1.4; color:var(--muted); overflow-wrap:anywhere; }
-#inflation-snapshot .ips-value { display:block; min-height:2.5em; margin-top:5px; font-size:clamp(17px,2.2vw,23px); line-height:1.25; font-weight:700; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
-#inflation-snapshot .ips-svg { display:block!important; width:100%!important; max-width:100%!important; height:180px!important; min-height:0!important; margin:8px 0 0!important; padding:0!important; border:0!important; border-radius:0!important; background:none!important; box-shadow:none!important; }
-#inflation-snapshot .ips-area { --ips-ink:var(--ips-teal); }
-#inflation-snapshot .ips-baseline { stroke:var(--border); stroke-width:1; }
-#inflation-snapshot .ips-curve { --ips-ink:var(--ips-teal); fill:none; stroke:var(--ips-teal); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
-#inflation-snapshot .ips-start { --ips-ink:var(--ips-teal); fill:var(--ips-teal); }
-#inflation-snapshot .ips-end { --ips-ink:var(--ips-amber); fill:var(--ips-amber); }
-#inflation-snapshot .ips-marker { stroke:var(--card); stroke-width:2; }
-#inflation-snapshot .ips-time { display:flex; justify-content:space-between; gap:12px; margin:0 0 14px; font-size:12px; line-height:1.4; color:var(--muted); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
-#inflation-snapshot .ips-time span { min-width:0; }
-#inflation-snapshot .ips-time span:last-child { text-align:right; }
-#inflation-snapshot .ips-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-#inflation-snapshot .ips-metric .ips-caption { min-height:2.8em; }
-#inflation-snapshot .ips-metric .ips-value { min-height:2.5em; font-size:clamp(16px,1.65vw,20px); }
-#inflation-snapshot .ips-cost { --ips-ink:var(--ips-blue); }
-#inflation-snapshot .ips-left { --ips-ink:var(--ips-green); }
-#inflation-snapshot .ips-change { --ips-ink:var(--ips-amber); }
-#inflation-snapshot[data-direction="gain"] .ips-change { --ips-ink:var(--ips-green); }
-#inflation-snapshot[data-direction="stable"] .ips-change { --ips-ink:var(--ips-teal); }
-#inflation-snapshot .ips-target:hover { border-color:var(--ips-ink); }
-#inflation-snapshot :is(.ips-target,.ips-curve,.ips-marker):focus-visible { outline:2px solid var(--ips-ink); outline-offset:2px; }
-#inflation-snapshot .ips-marker { border-radius:50%; }
-#inflation-snapshot .ips-state { margin:12px 0 0; color:var(--text); font-size:14px; line-height:1.5; }
-#inflation-snapshot .ips-state[hidden] { display:none!important; }
-#inflation-snapshot > .finance-live-note { margin:14px 0 0!important; padding-top:10px!important; font-size:13px!important; font-weight:400!important; color:var(--muted)!important; }
-#inflation-snapshot > .finance-live-note::before { content:none!important; }
-:root[data-theme="dark"] #inflation-snapshot,body.dark-mode #inflation-snapshot { --ips-teal:#69d2c1; --ips-amber:#f1bc70; --ips-green:#7bd8a7; --ips-blue:var(--caluler-brand-accent); }
-@media(max-width:560px) {
-  #inflation-snapshot .ips-labels { gap:8px; }
-  #inflation-snapshot .ips-target { padding:9px 10px; }
-  #inflation-snapshot .ips-svg { height:140px!important; }
-  #inflation-snapshot .ips-metrics { grid-template-columns:minmax(0,1fr); gap:8px; }
-  #inflation-snapshot .ips-metric { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); align-items:center; gap:10px; }
-  #inflation-snapshot .ips-metric .ips-caption { min-height:0; }
-  #inflation-snapshot .ips-metric .ips-value { margin:0; text-align:right; display:flex; align-items:center; justify-content:flex-end; font-size:17px; }
+#inflation-snapshot { --ips-amber:#A65D16; --ips-teal:#147D79; }
+#inflation-snapshot .ips-heading {
+  display:flex; flex-wrap:wrap; align-items:baseline; align-content:center;
+  gap:2px 12px; min-height:40px; padding-inline-end:100px;
 }
+#inflation-snapshot .ips-heading h3 { margin:0!important; }
+#inflation-snapshot .ips-helper { color:var(--muted); font-size:.8rem; line-height:1.35; white-space:nowrap; }
+#inflation-snapshot .finance-live-items { margin-top:8px!important; padding:0!important; background:none!important; border:0!important; box-shadow:none!important; }
+html:root body[data-caluler-category="Finance Calculators"] .calculator > #inflation-snapshot .finance-live-items .ips-svg {
+  display:block!important; width:100%!important; max-width:540px!important; height:auto!important;
+  min-height:0!important; margin:0 auto!important; padding:0!important;
+  border:0!important; background:none!important; box-shadow:none!important;
+}
+#inflation-snapshot [data-caluler-value-label] { cursor:help; -webkit-tap-highlight-color:transparent; }
+#inflation-snapshot [data-caluler-value-label]:focus-visible { outline:2px solid var(--caluler-brand-accent); outline-offset:2px; }
+#inflation-snapshot .ips-state { margin:8px 0 0; color:var(--text); font-size:14px; line-height:1.5; }
+#inflation-snapshot .ips-state[hidden], #inflation-snapshot > .finance-live-note { display:none!important; }
+:root[data-theme="dark"] #inflation-snapshot,body.dark-mode #inflation-snapshot { --ips-amber:#F1BC70; --ips-teal:#69D2C1; }
 </style>
 
 
@@ -1908,7 +1883,7 @@ html body .nav .nav-inner > .caluler-site-menu .caluler-menu-hamburger span {
   <path d="M19 21V3" /></svg></span> Inflation &amp; Purchasing Power Calculator</h1><p>Future equivalent cost, real purchasing power and purchasing-power loss.</p></div></section>
 <div class="caluler-hero-ad-space" role="complementary" aria-label="Advertisement">Advertisement</div>
 <section class="section"><div class="container tool-layout"><main><div class="calculator" data-calc-type="inflation"><form id="financeForm" novalidate><div class="form-grid"><div class="field" data-caluler-affix="$"><label for="amount">Amount in today’s money</label><input type="number" id="amount" name="amount" value="10000" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="%"><label for="rate">Annual inflation assumption (%)</label><input type="number" id="rate" name="rate" value="3" step="0.01" min="-99" max="1000" required inputmode="decimal" autocomplete="off"></div><div class="field"><label for="years">Years in the future</label><input type="number" id="years" name="years" value="10" step="0.1" min="0" max="1000" required inputmode="decimal" autocomplete="off"></div></div><button class="btn" type="submit">Calculate</button></form><div class="result" id="result" aria-live="polite">Enter your assumptions and select Calculate.</div><!-- CALULER-FINANCE-LIVE-DIAGRAM-V1 -->
-<section id="inflation-snapshot" class="finance-live-diagram" data-finance-live-kind="inflation" data-caluler-submit-only="true" data-caluler-color-tooltips="true" aria-labelledby="finance-live-title"><h3 id="finance-live-title">Purchasing Power Snapshot</h3><p class="finance-live-intro">Select Calculate to update this diagram and its values.</p><div class="finance-live-items" aria-label="Live financial comparison"></div><p class="finance-live-note" role="status">The diagram shows the last valid calculation.</p></section></div><aside><div class="sidebar-box"><h3>Related Tools</h3><div class="related"><a href="savings-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-caluler-icon="piggy-bank" data-lucide-icon="piggy-bank"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" />
+<section id="inflation-snapshot" class="finance-live-diagram" data-finance-live-kind="inflation" data-caluler-submit-only="true" data-caluler-color-tooltips="true" aria-labelledby="finance-live-title"><div class="ips-heading"><h3 id="finance-live-title">Price Staircase</h3><span class="ips-helper">Updates on Calculate</span></div><div class="finance-live-items" aria-label="Live financial comparison"></div><p class="finance-live-note" role="status">The diagram shows the last valid calculation.</p></section></div><aside><div class="sidebar-box"><h3>Related Tools</h3><div class="related"><a href="savings-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-caluler-icon="piggy-bank" data-lucide-icon="piggy-bank"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" />
   <path d="M16 10h.01" />
   <path d="M2 8v1a2 2 0 0 0 2 2h1" /></svg></span><span>Savings Planner</span></a><a href="retirement-planner-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-caluler-icon="calendar-clock" data-lucide-icon="calendar-clock"><path d="M16 14v2.2l1.6 1" />
   <path d="M16 2v3" />
@@ -2691,63 +2666,100 @@ form.querySelectorAll('input,select').forEach(el=>el.addEventListener('keydown',
      persistent HTML/SVG view; only successful Calculate actions start motion. */
   const calculator=panel.closest('.calculator'),form=calculator.querySelector('form');
   const template=document.createElement('template');
-  template.innerHTML='<div class="ips-content"><div class="ips-labels">'+
-    '<div class="ips-target ips-today" data-ips-key="amount"><span class="ips-caption">Today</span><strong class="ips-value">—</strong></div>'+
-    '<div class="ips-target ips-future-power" data-ips-key="real"><span class="ips-caption">Same money buys</span><strong class="ips-value">—</strong></div></div>'+
-    '<svg class="ips-svg" viewBox="0 0 600 180" role="group" aria-label="Purchasing power over the selected period"><defs><linearGradient id="ips-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ips-teal);stop-opacity:.18"/><stop offset="1" style="stop-color:var(--ips-teal);stop-opacity:.015"/></linearGradient></defs><line class="ips-baseline"/><path class="ips-area" fill="url(#ips-area)"/><path class="ips-curve"/><circle class="ips-marker ips-start" r="0"/><circle class="ips-marker ips-end" r="0"/></svg>'+
-    '<div class="ips-time"><span>Today</span><span data-ips-duration>—</span></div>'+
-    '<div class="ips-metrics"><div class="ips-target ips-metric ips-cost" data-ips-key="future"><span class="ips-caption">Future equivalent cost</span><strong class="ips-value">—</strong></div>'+
-    '<div class="ips-target ips-metric ips-left" data-ips-key="left"><span class="ips-caption">Purchasing power left</span><strong class="ips-value">—</strong></div>'+
-    '<div class="ips-target ips-metric ips-change" data-ips-key="change"><span class="ips-caption">Purchasing power loss</span><strong class="ips-value">—</strong></div></div>'+
+  template.innerHTML='<div class="ips-content">'+
+    '<svg class="ips-svg" viewBox="0 0 360 255" role="group" aria-labelledby="ips-title ips-desc">'+
+    '<title id="ips-title">Price Staircase</title><desc id="ips-desc">Stepped price levels over time, with a comparison of what the same money can buy.</desc>'+
+    '<text x="18" y="20" fill="var(--text)" font-size="13" font-weight="600">Price level</text>'+
+    '<text class="ips-price-label" x="342" y="20" text-anchor="end" fill="var(--muted)" font-size="12"></text>'+
+    '<g class="ips-steps">'+
+    Array.from({length:5},()=>'<g class="ips-step"><path class="ips-step-fill"/><path class="ips-step-top" fill="none" stroke-width="2"/><circle class="ips-step-dot" r="3"/></g>').join('')+
+    '</g><path class="ips-progression" fill="none" stroke="var(--ips-amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<text x="18" y="177" fill="var(--muted)" font-size="12">Today</text>'+
+    '<text class="ips-duration" x="342" y="177" fill="var(--muted)" font-size="12" text-anchor="end"></text>'+
+    '<g class="ips-power"><text x="18" y="205" fill="var(--text)" font-size="13" font-weight="600">Same money buys</text>'+
+    '<text class="ips-power-label" x="342" y="205" fill="var(--ips-teal)" font-size="13" text-anchor="end"></text>'+
+    '<rect x="18" y="218" width="324" height="12" rx="6" fill="var(--border)"/>'+
+    '<rect class="ips-power-fill" x="18" y="218" height="12" rx="6" fill="var(--ips-teal)"/>'+
+    '<line class="ips-power-today" y1="215" y2="233" stroke="var(--text)" stroke-width="1.5"/>'+
+    '<text class="ips-power-today-label" y="249" fill="var(--muted)" font-size="11">100% Today</text></g></svg>'+
     '<p class="ips-state" role="alert" hidden></p></div>';
   itemsBox.appendChild(template.content);itemsBox.classList.add('finance-live-visual-surface');
-  const svg=itemsBox.querySelector('.ips-svg'),curve=itemsBox.querySelector('.ips-curve'),area=itemsBox.querySelector('.ips-area');
-  const start=itemsBox.querySelector('.ips-start'),end=itemsBox.querySelector('.ips-end'),baseline=itemsBox.querySelector('.ips-baseline');
-  const durationLabel=itemsBox.querySelector('[data-ips-duration]'),changeLabel=itemsBox.querySelector('.ips-change .ips-caption'),stateMessage=itemsBox.querySelector('.ips-state');
-  const fields=Array.from(itemsBox.querySelectorAll('[data-ips-key]')).map(node=>({node,key:node.dataset.ipsKey,value:node.querySelector('.ips-value')}));
+  const svg=itemsBox.querySelector('.ips-svg');
+  const steps=Array.from(svg.querySelectorAll('.ips-step'));
+  const progression=svg.querySelector('.ips-progression');
+  const durationLabel=svg.querySelector('.ips-duration');
+  const priceLabel=svg.querySelector('.ips-price-label');
+  const power=svg.querySelector('.ips-power'),powerFill=svg.querySelector('.ips-power-fill');
+  const powerLabel=svg.querySelector('.ips-power-label'),powerToday=svg.querySelector('.ips-power-today');
+  const powerTodayLabel=svg.querySelector('.ips-power-today-label');
+  const stateMessage=itemsBox.querySelector('.ips-state');
   let current=null,target=null,frame=0,validation='';
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)'),duration=1800;
   const ipsNumber=value=>Math.abs(value)>=1e12||(value!==0&&Math.abs(value)<.000001)?String(value):value.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2});
   const ipsMoney=value=>'$'+(Math.abs(value)>=1e15||(value!==0&&Math.abs(value)<.005)?String(value):value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));
   const ipsYears=value=>Math.abs(value)>=1e12?String(value):value.toLocaleString('en-US',{maximumFractionDigits:2});
-  const labels={amount:'Today',real:'Same money buys',future:'Future equivalent cost',left:'Purchasing power left'};
   function bind(node,label,value){
     node.dataset.calulerValueLabel=label;node.dataset.calulerValue=value;node.dataset.calulerColorSource='--ips-ink';
     node.setAttribute('tabindex','0');node.setAttribute('role','img');node.setAttribute('aria-label',label+': '+value);
   }
   function geometry(state){
-    const box=svg.getBoundingClientRect(),width=box.width||600,height=box.height||180;
-    const x0=12,x1=Math.max(x0+1,width-12),y0=16,y1=Math.max(y0+1,height-16);
-    const max=Math.max(state.amount,state.real,...state.points)||1;
-    const points=state.points.map((value,i)=>({x:x0+(x1-x0)*i/(state.points.length-1),y:y1-(y1-y0)*(value/max),value}));
-    const path=points.map((p,i)=>(i?'L':'M')+p.x.toFixed(3)+' '+p.y.toFixed(3)).join(' ');
-    svg.setAttribute('viewBox','0 0 '+width+' '+height);
-    curve.setAttribute('d',path);
-    area.setAttribute('d',path+' L'+x1+' '+y1+' L'+x0+' '+y1+' Z');
-    for(const [node,point]of [[start,points[0]],[end,points.at(-1)]]){
-      node.setAttribute('cx',point.x);node.setAttribute('cy',point.y);node.setAttribute('r','5.5');
-    }
-    baseline.setAttribute('x1',x0);baseline.setAttribute('x2',x1);baseline.setAttribute('y1',y1);baseline.setAttribute('y2',y1);
-    bind(start,'Today',ipsMoney(state.amount));bind(end,'Same money buys',ipsMoney(state.real));
-    bind(curve,'Purchasing power over time',ipsMoney(state.real));bind(area,'Purchasing power over time',ipsMoney(state.real));
-    curve.dataset.calulerTooltipSeries=JSON.stringify(points.map((p,i)=>({x:p.x,label:i===0?'Today':'After '+ipsYears(state.years*(i/(points.length-1)))+' years',value:ipsMoney(p.value)})));
-    area.dataset.calulerTooltipSeries=curve.dataset.calulerTooltipSeries;
+    const width=svg.getBoundingClientRect().width||360;
+    const count=state.years===0?3:Math.max(3,Math.min(width<380?3:5,Math.ceil(state.years)+1));
+    const logFactor=Math.log(state.factor);
+    const pressure=Math.tanh(logFactor);
+    const x0=18,run=324/count,base=158;
+    const heightScale=(55+59*Math.abs(pressure))/Math.max(1,state.factor);
+    const colors=pressure<0?['#147D79','#238E84','#37A194','#51B5A5','#78C9B7']:
+      ['#A65D16','#B77529','#C88B3C','#D9A150','#E9B869'];
+    const tops=[];
+    steps.forEach((group,index)=>{
+      const active=index<count;
+      group.setAttribute('display',active?'inline':'none');
+      if(!active)return;
+      const fraction=index/(count-1),year=state.years*fraction;
+      const level=Math.pow(state.factor,fraction);
+      const x=x0+index*run,y=base-heightScale*level;
+      const fill=group.querySelector('.ips-step-fill'),edge=group.querySelector('.ips-step-top');
+      const dot=group.querySelector('.ips-step-dot');
+      // factor = (1 + rate)^years; one shared scale preserves compound price proportions.
+      fill.setAttribute('d','M '+x+' '+base+' V '+y+' H '+(x+run)+' V '+base+' Z');
+      fill.setAttribute('fill',colors[index]);
+      fill.setAttribute('opacity','.22');
+      const previous=index===0?y:tops[index-1].y;
+      edge.setAttribute('d','M '+x+' '+previous+' V '+y+' H '+(x+run));
+      edge.setAttribute('stroke',colors[index]);
+      dot.setAttribute('cx',x+run/2);dot.setAttribute('cy',y);dot.setAttribute('fill',colors[index]);
+      group.style.setProperty('--ips-ink',colors[index]);
+      bind(group,index===0?'Today price':'Price after '+ipsYears(year)+' years',
+        ipsMoney(index===count-1?state.future:state.amount*level)+' · '+ipsNumber(level)+'×');
+      tops.push({x:x+run/2,y});
+    });
+    const a=tops.at(-2),b=tops.at(-1);
+    const slope=Math.atan2(b.y-a.y,b.x-a.x),arrowX=b.x-4,arrowY=b.y-10;
+    const wing=angle=>[arrowX-5*Math.cos(angle),arrowY-5*Math.sin(angle)];
+    const left=wing(slope-.55),right=wing(slope+.55);
+    progression.setAttribute('d','M '+a.x+' '+(a.y-10)+' L '+arrowX+' '+arrowY+
+      ' M '+left.join(' ')+' L '+arrowX+' '+arrowY+' L '+right.join(' '));
+    progression.style.stroke=pressure<0?'var(--ips-teal)':'var(--ips-amber)';
+    const ratio=state.left/100,scale=Math.max(1,ratio);
+    powerFill.setAttribute('width',324*(ratio/scale));
+    const todayX=18+324/scale;
+    powerToday.setAttribute('x1',todayX);powerToday.setAttribute('x2',todayX);
+    powerTodayLabel.setAttribute('x',todayX);
+    powerTodayLabel.setAttribute('text-anchor',todayX>180?'end':'start');
+    power.style.setProperty('--ips-ink','var(--ips-teal)');
+    bind(power,'Same money buys',ipsMoney(state.real)+' · '+ipsNumber(state.left)+'% of today');
+    const priceText=state.factor>=1e6||state.factor<.001
+      ? state.factor.toExponential(2) : ipsNumber(state.factor);
+    const powerText=state.left>0&&state.left<.01 ? '<0.01'
+      : state.left>=1e6 ? state.left.toExponential(2) : ipsNumber(state.left);
+    priceLabel.textContent='1× → '+priceText+'×';
+    powerLabel.textContent=powerText+'% of today';
+    durationLabel.textContent='After '+ipsYears(state.years)+' '+(state.years===1?'year':'years');
   }
   function paint(state){
     current=state;
-    const direction=state.change>0?'gain':state.change<0?'loss':'stable';
-    panel.dataset.direction=direction;
-    const changeTitle=direction==='gain'?'Purchasing power gain':direction==='loss'?'Purchasing power loss':'Purchasing power change';
-    changeLabel.textContent=changeTitle;
-    fields.forEach(({node,key,value})=>{
-      const text=key==='left'?ipsNumber(state.left)+'%':key==='change'?(state.change>0?'+':'')+ipsNumber(state.change)+'%':ipsMoney(state[key]);
-      value.textContent=text;bind(node,labels[key]||changeTitle,text);
-    });
-    durationLabel.textContent='After '+ipsYears(state.years)+' '+(state.years===1?'year':'years');
-    noteBox.textContent=state.amount===0?'A zero balance remains zero; percentages show the change in buying power per unit of money.':
-      direction==='gain'?'With deflation, the same money buys more over time.':
-      direction==='loss'?'Prices rise over time, so the same money buys less.':
-      state.years===0?'With zero years elapsed, purchasing power stays the same.':'With no change in prices, purchasing power stays the same.';
+    panel.dataset.direction=state.change>0?'gain':state.change<0?'loss':'stable';
     geometry(state);stateMessage.hidden=!validation;
     window.calulerFinanceRefreshTooltip?.(panel);
   }

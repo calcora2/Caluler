@@ -40,6 +40,18 @@ component, redesign, bug fix, UI improvement and new feature.
     existing tool counts.
 14. Do not stage, commit or push Git changes without explicit approval.
 
+## GLOBAL PREMIUM TYPOGRAPHY STANDARD
+
+This standard applies to all existing and future Caluler pages, calculator tools, diagrams and shared components.
+
+- Use locally hosted, SIL Open Font License (OFL) WOFF2 assets from `assets/fonts/`; never add runtime third-party font requests.
+- Use the shared family and weight tokens defined in `assets/style.css`.
+- Manrope is for page, calculator, diagram and section headings (600–800; prefer 700). Inter is for body text, descriptions, input/diagram labels, controls, tooltips and results (400–700).
+- Use tabular numerals for changing values. Keep natural character width and spacing; avoid artificial stretching, compressed tracking, synthetic weights and unnecessary text shadows.
+- SVG diagram text must inherit the shared typography and preserve clear label/value hierarchy. Canvas drawings and text measurement must use the computed shared font family and appropriate Inter/Manrope weights.
+- Keep `font-synthesis` disabled and use the shared local font declarations to avoid faux bold/italic styles and late font swaps. Preserve readable fallbacks for unsupported glyphs and mathematical symbols.
+- Do not add hard-coded unrelated font families to new or modified UI. Use a monospace family only where code or fixed-width notation requires it.
+
 ### Required Before Every Future Modification
 
 Read this file first.
@@ -154,3 +166,27 @@ The three report SHA-256 hashes match **the files in the uploaded ZIP snapshot**
 - Use the shared Finance submit-only commit helper in assets/script.js and expose the page-local draw callback on the form/calculator. Renderers must not call Calculate recursively. Remove legacy live-preview listeners and duplicate submit/Enter hooks.
 - Animate successful Calculate actions for 1.8–2 seconds on one requestAnimationFrame/performance.now timeline with natural ease-in-out. Interpolate numeric values and visual geometry together, preserve the visible DOM/SVG, and retarget rapid submissions from the current displayed state. Never clear/hide/fade/reset the diagram. Respect prefers-reduced-motion. Responsive reflow and browser history restoration must reuse the displayed/committed snapshot, never edited financial inputs. Use the shared persistent motion adapter where applicable; retain verified calculator-specific adapters.
 - Keep formulas, calculator-specific rendering, tooltips, keyboard accessibility, result actions and URLs intact. New Finance pages must adopt the submit-only adapter. This policy supersedes earlier live-on-typing preview behavior and historical examples.
+
+## Diagram Hover Value Standard
+
+- Across all current and future calculator categories, colored numeric diagram regions must show their corresponding last successfully calculated value on hover, tap, and keyboard focus. Never recalculate during hover or invent values for decorative regions.
+- Keep the matching-color pointer arrow and value tooltip visually connected; both must follow the pointer together over the active region. Never anchor a value tooltip at a fixed card corner.
+- Clamp or flip the tooltip near diagram edges to prevent overflow, overlap, or clipping. Preserve readable light/dark contrast and keyboard dismissal.
+- Keep essential diagram values visible without interaction so PNG and Print exports remain understandable.
+- Reuse the verified Finance hover pattern where applicable.
+
+## DIAGRAM HOVER VALUE STANDARD
+
+For all current and future calculator categories:
+- Colored numeric regions show their corresponding last successfully calculated values on hover, tap, or keyboard focus.
+- Keep a matching-color arrow and value tooltip visually connected; both follow the pointer together over the active region.
+- Never use fixed top-corner value tooltips. Prevent overflow, overlap, and clipping by positioning within the diagram and flipping/clamping near its edges.
+- Use committed calculation data only; never recalculate during hover or invent values for decorative regions.
+- Keep essential values visible in PNG/Print exports without interaction.
+- Reuse the verified Finance hover pattern where applicable.
+- No duplicate hover arrows, help (?) cursors, or redundant native tooltips in calculator diagrams. Use one clean moving value tooltip linked to the hovered colored region, with correct units.
+
+
+## Calculator Content and SEO Standard
+
+Every new calculator must have a unique, accurate title and meta description; a clear purpose and input instructions; a source-verified formula with variable definitions and units; a checked worked example; result interpretation; practical uses; relevant assumptions and limitations; useful, non-repetitive FAQs; relevant internal calculator links; accurate structured data; and accessible, responsive educational content. Keep content useful and tool-specific, preserve existing calculator behavior, and never imply guaranteed outcomes or unsupported expertise.

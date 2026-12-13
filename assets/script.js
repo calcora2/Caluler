@@ -1,3 +1,24 @@
+/* CALULER-RESPONSIVE-LOGO-V1: share sharp, right-sized original-brand images across existing pages. */
+(function () {
+  'use strict';
+  const headerSizes = '(max-width: 360px) 158px, (max-width: 900px) 182px, (max-width: 1200px) 224px, 268px';
+  function restoreLogoSources() {
+    document.querySelectorAll('.nav img.logo-nav,.caluler-mobile-drawer-brand img.logo-nav,img.footer-brand-logo').forEach(image => {
+      const source = new URL(image.src, document.baseURI);
+      if (!/^caluler-logo(?:-(?:300|600|800|1000|1200|2000))?\.webp$/i.test(source.pathname.split('/').pop())) return;
+      const base = new URL('.', source);
+      image.setAttribute('width', '400');
+      image.setAttribute('height', '76');
+      image.setAttribute('sizes', image.closest('.caluler-mobile-drawer-brand') ? '155px' : image.classList.contains('footer-brand-logo') ? '180px' : headerSizes);
+      image.setAttribute('srcset', [300,400,600,800,1000,1200].map(width => new URL(width === 400 ? 'caluler-logo.webp' : 'caluler-logo-' + width + '.webp', base).href + ' ' + width + 'w').join(', '));
+      image.src = new URL('caluler-logo.webp', base).href;
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restoreLogoSources, {once:true});
+  else restoreLogoSources();
+})();
+/* END CALULER-RESPONSIVE-LOGO-V1 */
+
 const calulerGetElement = (id)=>document.getElementById(id);
 function show(id, html){ const el=calulerGetElement(id); if(el) el.innerHTML=html; }
 function n(id){ return parseFloat(calulerGetElement(id)?.value); }
@@ -3368,6 +3389,7 @@ root.querySelectorAll('[data-calc-tool]').forEach(button => {
 
       var brandImage = logoImage.cloneNode(true);
       brandImage.removeAttribute('id');
+      brandImage.setAttribute('sizes', '155px');
       brand.appendChild(brandImage);
 
       var closeButton = document.createElement('button');
@@ -4604,6 +4626,169 @@ root.querySelectorAll('[data-calc-tool]').forEach(button => {
 /* END CALULER-CUSTOM-SELECT-ARROW-HIGHLIGHT-V1 */
 // CALULER-CUSTOM-SELECT-INLINE-REGULAR-V2
 
+/* CALULER-GLOBAL-INPUT-UNIT-AFFIXES-V1 */
+(function () {
+    'use strict';
+
+    var body = document.body;
+    if (!body || !body.dataset.calulerCategory) return;
+
+    var page = location.pathname.split('/').pop().toLowerCase();
+    var staticUnits = {
+        'bond-yield-calculator.html': { face: '$', price: '$', years: 'yr' },
+        'business-valuation-calculator.html': { revenue: '$', ebitda: '$', debt: '$', cash: '$' },
+        'break-even-calculator.html': { fixed: '$', price: '$', variable: '$' },
+        'commission-calculator.html': { sales: '$', bonus: '$' },
+        'compound-interest-calculator.html': { amount: '$', futureAmount: '$', years: 'yr' },
+        'cost-per-unit-calculator.html': { cost: '$' },
+        'days-inventory-outstanding-calculator.html': { v0: '$', v1: '$', v2: 'd' },
+        'gross-margin-calculator.html': { v0: '$', v1: '$' },
+        'hourly-wage-with-overtime-calculator.html': { v0: '$/h' },
+        'inventory-turnover-calculator.html': { v0: '$', v1: '$' },
+        'markup-calculator.html': { cost: '$', markup: '%' },
+        'meeting-cost-calculator.html': { rate: '$/h', minutes: 'min' },
+        'operating-margin-calculator.html': { v0: '$', v1: '$' },
+        'profit-calculator.html': { revenue: '$', cost: '$' },
+        'roi-calculator.html': { cost: '$', ending: '$', fees: '$', dividends: '$', years: 'yr' },
+        'savings-calculator.html': { initial: '$', monthly: '$', target: '$', extraMonthly: '$', years: 'yr' },
+        'inflation-purchasing-power-calculator.html': { years: 'yr' },
+        'add-days-to-date-calculator.html': { days: 'd' },
+        'hours-to-minutes-calculator.html': { hours: 'h', minutes: 'min' },
+        'seconds-converter.html': { seconds: 's' },
+        'unix-timestamp-converter.html': { timestamp: 's' },
+        'calorie-calculator.html': { energyAge: 'yr', energyAdjustment: 'kcal', energyExerciseMinutes: 'min' },
+        'body-weight-change-calculator.html': { wcDays: 'd' },
+        'heart-rate-zone-calculator.html': { age: 'yr' },
+        'gpa-scale-converter.html': { percent: '%' },
+        'pace-calculator.html': { minutes: 'min' },
+        'training-load-calculator.html': { trainingMinutes: 'min' },
+        'study-time-calculator.html': { hours: 'h', daily: 'h' },
+        'paycheck-calculator.html': { hours: 'h', weeks: 'wk' }
+    };
+
+    var explicitUnits = {
+        '%': '%', 'Ω': 'Ω', 'Ω, optional': 'Ω', 'A': 'A', 'mA': 'mA', 'µA': 'µA', 'V': 'V', 'mV': 'mV', 'kV': 'kV',
+        'W': 'W', 'kW': 'kW', 'VA': 'VA', 'Wb': 'Wb', 'Wb-turn': 'Wb-turn', 'T': 'T', 'Hz': 'Hz',
+        'F': 'F', 'H': 'H', 'H/m': 'H/m', 'A/m': 'A/m', 'A/s': 'A/s', 'Ah': 'Ah', 'mAh': 'mAh',
+        'm²': 'm²', 'mm²': 'mm²', 'cm²': 'cm²', 'km²': 'km²', 'm³/s': 'm³/s', 'm/s': 'm/s', 'rad/s': 'rad/s',
+        'km/h': 'km/h', 'km': 'km', 'cm': 'cm', 'mm': 'mm', 'm': 'm', 'ft': 'ft', 'mi': 'mi',
+        'kg': 'kg', 'g': 'g', 'g/kg': 'g/kg', 'g/mol': 'g/mol', 'mol': 'mol', 'mol/L': 'mol/L',
+        'L': 'L', 'mL': 'mL', 'kWh': 'kWh', 'Wh/day': 'Wh/day', 'PKR': 'PKR', 'PKR/W': 'PKR/W',
+        'PKR/L': 'PKR/L', 'PKR/kWh': 'PKR/kWh', 'Pa': 'Pa', 'N': 'N', 'C': 'C', 's': 's',
+        'seconds': 's', 'minutes': 'min', 'days': 'd', 'years': 'yr', 'h': 'h', 'h/day': 'h/day', 'm, optional': 'm',
+        'turns': 'turns', 'rpm': 'rpm', 'rpm/V': 'rpm/V', 'km/L': 'km/L', 'bpm': 'bpm', 'kcal': 'kcal',
+        'cm; required for female equation': 'cm',
+        'MB': 'MB', 'Mbps': 'Mbps', 'WPM': 'WPM', 'atoms': 'atoms', 'sq ft': 'ft²', 'metres': 'm',
+        'kHz': 'kHz', 'MHz': 'MHz', 'GHz': 'GHz', 'in': 'in', 'yd': 'yd', 'm3': 'm³', 'gal': 'gal',
+        'cup': 'cup', 'mg': 'mg', 'lb': 'lb', 'oz': 'oz', 'ton': 'ton', 'kPa': 'kPa', 'bar': 'bar',
+        'psi': 'psi', 'atm': 'atm', 'hp': 'hp', 'BTUh': 'BTU/h', 'J': 'J', 'kJ': 'kJ', 'cal': 'cal',
+        'Wh': 'Wh', 'b': 'b', 'B': 'B', 'KB': 'KB', 'GB': 'GB', 'TB': 'TB', 'PB': 'PB', 'EB': 'EB',
+        'ZB': 'ZB', 'YB': 'YB', 'RB': 'RB', 'QB': 'QB', 'KiB': 'KiB', 'MiB': 'MiB', 'GiB': 'GiB',
+        'TiB': 'TiB', 'PiB': 'PiB', 'EiB': 'EiB', 'ZiB': 'ZiB', 'YiB': 'YiB', 'RiB': 'RiB', 'QiB': 'QiB',
+        'mN': 'mN', 'kN': 'kN', 'lbf': 'lbf', 'dyn': 'dyn', 'rad': 'rad', '°': '°', 'ms': 'ms',
+        'wk': 'wk', 'arcmin': 'arcmin', 'arcsec': 'arcsec', 'rev': 'rev', 'kA': 'kA', 'mΩ': 'mΩ',
+        'kΩ': 'kΩ', 'MΩ': 'MΩ', 'pF': 'pF', 'nF': 'nF', 'µF': 'µF', 'mF': 'mF', 'µH': 'µH',
+        'mH': 'mH', 'µT': 'µT', 'mT': 'mT', 'G': 'G', 'µC': 'µC', 'mC': 'mC', 'mAh': 'mAh',
+        'ozt': 'ozt', 'tola': 'tola', 'marla': 'marla', 'kanal': 'kanal', 'acre': 'acre', 'hectare': 'ha',
+        'yd²': 'yd²', '°C': '°C', '°F': '°F', 'K': 'K', 'knot': 'knot', 'mph': 'mph', 'm³': 'm³'
+    };
+
+    var dynamic = {
+        'currency-converter.html': [{ input: 'amount', select: 'fromCode', mode: 'currency' }],
+        'emi-calculator.html': [{ input: 'amTermValue', select: 'amTermUnit', values: { day: 'd', week: 'wk', month: 'mo', year: 'yr' } }],
+        'gold-weight-converter.html': [{ input: 'v0', select: 'v1', values: { g: 'g', tola: 'tola', ozt: 'ozt' } }],
+        'marla-kanal-square-feet-converter.html': [{ input: 'v0', select: 'v1', values: { sqft: 'ft²', marla: 'marla', kanal: 'kanal' } }],
+        'current-feedback-calculator.html': [{ input: 'cfInput', select: 'cfUnit' }],
+        'voltage-feedback-calculator.html': [{ input: 'vfInput', select: 'vfUnit' }]
+    };
+    ['area', 'data-storage', 'energy', 'frequency', 'length', 'power', 'pressure', 'speed', 'unit', 'volume', 'weight'].forEach(function (kind) {
+        var config = { input: 'value', select: 'from' };
+        if (kind === 'area') config.values = { m2: 'm²', km2: 'km²', cm2: 'cm²', ft2: 'ft²', yd2: 'yd²', acre: 'acre', hectare: 'ha' };
+        if (kind === 'volume') config.values = { m3: 'm³', liter: 'L', litre: 'L', ml: 'mL' };
+        if (kind === 'speed') config.values = { kmh: 'km/h', ms: 'm/s', knot: 'knot', mph: 'mph' };
+        if (kind === 'unit') config.values = { c: '°C', f: '°F', k: 'K', millisecond: 'ms', second: 's', minute: 'min', hour: 'h', day: 'd', week: 'wk', julianyear: 'yr', rad: 'rad', deg: '°', arcmin: 'arcmin', arcsec: 'arcsec', revolution: 'rev', millinewton: 'mN', newton: 'N', kilonewton: 'kN', lbf: 'lbf', dyn: 'dyn' };
+        dynamic[kind + '-converter.html'] = [config];
+    });
+
+    function describeUnit(input, unit) {
+        if (!input || !unit) return;
+        var current = input.getAttribute('aria-description') || '';
+        var base = current.replace(/(?:^|\s)Unit: [^;]+;?/g, '').trim();
+        input.setAttribute('aria-description', (base ? base + '; ' : '') + 'Unit: ' + unit);
+    }
+
+    function fieldFor(input) {
+        return input && input.type === 'number' ? input.closest('.field') : null;
+    }
+
+    function applyStatic() {
+        var pageFields = staticUnits[page] || {};
+        Object.keys(pageFields).forEach(function (id) {
+            var input = document.getElementById(id), field = fieldFor(input);
+            if (!field || field.hasAttribute('data-caluler-affix')) return;
+            field.setAttribute('data-caluler-affix', pageFields[id]);
+            describeUnit(input, pageFields[id]);
+        });
+
+        if (page === 'business-valuation-calculator.html') {
+            var multiple = document.getElementById('revenueMultiple');
+            if (multiple && multiple.closest('.field')) multiple.closest('.field').removeAttribute('data-caluler-affix');
+        }
+
+        document.querySelectorAll('.field[data-caluler-affix] input[type="number"]').forEach(function (input) {
+            describeUnit(input, input.closest('.field').getAttribute('data-caluler-affix'));
+        });
+
+        document.querySelectorAll('.field input[type="number"]').forEach(function (input) {
+            var field = fieldFor(input);
+            if (!field || field.hasAttribute('data-caluler-affix')) return;
+            var label = input.labels && input.labels.length ? input.labels[0].textContent : '';
+            if (!label) {
+                var nearby = field.querySelector('label');
+                label = nearby ? nearby.textContent : '';
+            }
+            var matches = label.match(/\(([^()]*)\)/g) || [];
+            var unit = matches.length ? matches[matches.length - 1].slice(1, -1).trim() : '';
+            if (unit.indexOf('%') === 0 || (!unit && /%\s*$/.test(label))) unit = '%';
+            unit = explicitUnits[unit];
+            if (!unit) return;
+            field.setAttribute('data-caluler-affix', unit);
+            describeUnit(input, unit);
+        });
+    }
+
+    function selectedUnit(spec) {
+        var select = document.getElementById(spec.select);
+        if (!select || select.tagName !== 'SELECT' || !select.value) return '';
+        if (spec.mode === 'currency') return /^[A-Z]{3}$/.test(select.value) ? select.value : '';
+        if (spec.values && spec.values[select.value]) return spec.values[select.value];
+        var option = select.options[select.selectedIndex];
+        var text = option ? option.textContent : '';
+        var match = text.match(/\(([^)]+)\)/);
+        return match && explicitUnits[match[1].trim()] || explicitUnits[select.value] || '';
+    }
+
+    function applyDynamic() {
+        (dynamic[page] || []).forEach(function (spec) {
+            var input = document.getElementById(spec.input), field = fieldFor(input), select = document.getElementById(spec.select);
+            if (!field || !select) return;
+            function sync() {
+                var unit = selectedUnit(spec);
+                if (!unit) return;
+                field.setAttribute('data-caluler-affix', unit);
+                describeUnit(input, unit);
+            }
+            sync();
+            select.addEventListener('change', sync);
+        });
+    }
+
+    function start() { applyStatic(); applyDynamic(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+    else start();
+})();
+/* END CALULER-GLOBAL-INPUT-UNIT-AFFIXES-V1 */
+
 /* CALULER-FINANCE-INLINE-AFFIX-JS-V1 */
 (function () {
     'use strict';
@@ -4621,7 +4806,14 @@ root.querySelectorAll('[data-calc-tool]').forEach(button => {
 
         var y = input.offsetTop + (input.offsetHeight / 2);
         field.style.setProperty('--caluler-affix-y', y + 'px');
-        input.style.setProperty('padding-right', '46px', 'important');
+        var suffix = field.getAttribute('data-caluler-affix') || '';
+        var width = 0;
+        try {
+            var context = document.createElement('canvas').getContext('2d');
+            context.font = getComputedStyle(field, '::after').font || '16px sans-serif';
+            width = context.measureText(suffix).width;
+        } catch (_error) {}
+        input.style.setProperty('padding-right', Math.max(46, Math.ceil(width + 34)) + 'px', 'important');
     }
 
     function enhance(field) {
@@ -4675,6 +4867,9 @@ root.querySelectorAll('[data-calc-tool]').forEach(button => {
         if (window.MutationObserver && document.documentElement) {
             var observer = new MutationObserver(function (records) {
                 records.forEach(function (record) {
+                    if (record.type === 'attributes' && record.target.matches(selector)) {
+                        position(record.target);
+                    }
                     record.addedNodes.forEach(function (node) {
                         if (node.nodeType === 1) scan(node);
                     });
@@ -4683,7 +4878,9 @@ root.querySelectorAll('[data-calc-tool]').forEach(button => {
 
             observer.observe(document.documentElement, {
                 childList: true,
-                subtree: true
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['data-caluler-affix']
             });
         }
 
@@ -6043,7 +6240,7 @@ if (!bar.__calulerActionWidthV6Bound) {
 
   function initialise() {
     const body = document.body;
-    if (!body || body.dataset.calulerCategory !== 'Finance Calculators') return;
+    if (!body || (body.dataset.calulerCategory !== 'Finance Calculators' && !(body.dataset.calulerCategory === 'Business & Productivity' && body.dataset.calulerBusinessDiagrams === 'true'))) return;
     const panels = Array.from(document.querySelectorAll('.finance-live-diagram'));
     if (!panels.length) return;
 
@@ -6054,6 +6251,8 @@ if (!bar.__calulerActionWidthV6Bound) {
     tooltip.hidden = true;
     document.body.appendChild(tooltip);
     let activeNode = null;
+    let budgetLink=null,budgetArrow=null;
+    let businessPointerLink=null,businessPointerArrow=null;
     let suppressedFocusNode = null;
     let lastPointer={x:0,y:0,pointer:false,sample:false};
 
@@ -6108,21 +6307,55 @@ if (!bar.__calulerActionWidthV6Bound) {
       try{const points=JSON.parse(node.dataset.calulerTooltipSeries),svg=node.ownerSVGElement;if(!points.length||!svg)return fallback;
         const rect=svg.getBoundingClientRect(),view=svg.viewBox.baseVal;if(rect.width<=0)return fallback;
         const local=view.x+(x-rect.left)*view.width/rect.width;
+        if(node.dataset.calulerTooltipInterpolation==='linear-currency'&&points.length>=2){
+          const first=points[0],last=points[points.length-1],span=last.x-first.x;if(!span)return fallback;
+          const ratio=Math.max(0,Math.min(1,(local-first.x)/span)),units=first.units+(last.units-first.units)*ratio,amount=first.amount+(last.amount-first.amount)*ratio,format=new Intl.NumberFormat(undefined,{maximumFractionDigits:2}),money=(amount<0?'−$':'$')+format.format(Math.abs(amount));
+          return {label:node.dataset.calulerValueLabel+' · '+format.format(units)+' units sold',value:money};
+        }
         return points.reduce((best,p)=>Math.abs(p.x-local)<Math.abs(best.x-local)?p:best,points[0]);
       }catch(_error){return fallback;}
     }
 
 
     function hide() {
+      if(budgetLink)budgetLink.style.display='none';
+      if(businessPointerLink)businessPointerLink.style.display='none';
       if (activeNode) activeNode.removeAttribute('aria-describedby');
       activeNode = null;
       tooltip.hidden = true;
       tooltip.setAttribute('aria-hidden', 'true');
     }
+    // Budget-only extension: reuse the shared tooltip and events, keeping other diagrams unchanged.
+    function placeBudget(node,x,y,pointer,panel){
+      const area=panel.getBoundingClientRect(),l=Math.max(8,area.left+8),r=Math.min(window.innerWidth-8,area.right-8),t=Math.max(8,area.top+8),b=Math.min(window.innerHeight-8,area.bottom-8);
+      if(r-l<24||b-t<24){hide();return;}
+      tooltip.dataset.calulerBudgetTip='true';tooltip.hidden=false;tooltip.setAttribute('aria-hidden','false');tooltip.style.maxWidth=Math.min(240,r-l)+'px';tooltip.style.maxHeight=(b-t)+'px';
+      const anchor=node.getBoundingClientRect(),clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v)),px=clamp(pointer&&Number.isFinite(x)?x:anchor.left+anchor.width/2,l,r),py=clamp(pointer&&Number.isFinite(y)?y:anchor.top+anchor.height/2,t,b),box=tooltip.getBoundingClientRect();
+      const obstacles=Array.from(panel.querySelectorAll('.premium-diagram-heading,.budget-mosaic-state,svg text')).filter(el=>{const style=getComputedStyle(el);return style.display!=='none'&&style.visibility!=='hidden';}).map(el=>el.getBoundingClientRect());
+      const xs=[px+14,px-box.width-14,px-box.width/2,l,r-box.width],ys=[py+14,py-box.height-14,...obstacles.flatMap(o=>[o.top-box.height-3,o.bottom+3])];
+      const candidates=ys.flatMap(top=>xs.map(left=>[clamp(left,l,Math.max(l,r-box.width)),top])).filter(([left,top])=>top>=t&&top+box.height<=b&&!obstacles.some(o=>left<o.right+3&&left+box.width>o.left-3&&top<o.bottom+3&&top+box.height>o.top-3));
+      candidates.sort((a,c)=>Math.hypot(a[0]+box.width/2-px,a[1]+box.height/2-py)-Math.hypot(c[0]+box.width/2-px,c[1]+box.height/2-py));
+      const [left,top]=candidates[0]||[clamp(px-box.width/2,l,Math.max(l,r-box.width)),clamp(py-box.height-14,t,Math.max(t,b-box.height))];tooltip.style.left=left+'px';tooltip.style.top=top+'px';
+      if(!budgetLink||budgetLink.parentNode!==panel){
+        budgetLink=document.createElementNS('http://www.w3.org/2000/svg','svg');budgetLink.setAttribute('class','budget-mosaic-hover-link');budgetLink.setAttribute('aria-hidden','true');budgetLink.setAttribute('data-caluler-diagram-export-ignore','');
+        budgetArrow=document.createElementNS('http://www.w3.org/2000/svg','path');budgetArrow.setAttribute('fill','none');budgetArrow.setAttribute('stroke-width','1.5');budgetArrow.setAttribute('stroke-linecap','round');budgetArrow.setAttribute('stroke-linejoin','round');budgetLink.appendChild(budgetArrow);panel.appendChild(budgetLink);
+      }
+      budgetLink.style.display='block';budgetLink.setAttribute('viewBox','0 0 '+area.width+' '+area.height);
+      const sx=clamp(px,left,left+box.width)-area.left,sy=clamp(py,top,top+box.height)-area.top,ex=px-area.left,ey=py-area.top,angle=Math.atan2(ey-sy,ex-sx),bx=ex-5*Math.cos(angle),by=ey-5*Math.sin(angle);
+      budgetArrow.setAttribute('stroke',tooltip.style.getPropertyValue('--caluler-tooltip-color'));budgetArrow.setAttribute('d',`M ${sx} ${sy} L ${ex} ${ey} M ${bx+3*Math.sin(angle)} ${by-3*Math.cos(angle)} L ${ex} ${ey} L ${bx-3*Math.sin(angle)} ${by+3*Math.cos(angle)}`);
+    }
     function place(node, x, y, pointer) {
+      const budgetPanel=node.closest('.finance-live-diagram[data-finance-live-kind="budget-allocation"]');
+      if(budgetPanel){placeBudget(node,x,y,pointer,budgetPanel);return;}
+      if(tooltip.dataset.calulerBudgetTip){delete tooltip.dataset.calulerBudgetTip;tooltip.style.removeProperty('max-width');tooltip.style.removeProperty('max-height');if(budgetLink)budgetLink.style.display='none';}
       const margin = 8;
       const mobile = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
       const anchor = node.getBoundingClientRect();
+      const businessPanel=node.closest('.finance-live-diagram[data-caluler-color-tooltips="true"]');
+      const businessDiagram=businessPanel?.closest('body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"]');
+      const breakEvenChart=businessPanel?.dataset.bizKind==='break-even'?node.closest('svg.biz-visual'):null;
+      if(businessDiagram)tooltip.style.maxWidth=Math.max(120,Math.min(window.innerWidth-16,businessPanel.getBoundingClientRect().width-12))+'px';
+      else tooltip.style.removeProperty('max-width');
       tooltip.hidden = false;
       tooltip.setAttribute('aria-hidden', 'false');
       const box = tooltip.getBoundingClientRect();
@@ -6143,10 +6376,31 @@ if (!bar.__calulerActionWidthV6Bound) {
         top = anchor.top + anchor.height / 2 - box.height / 2;
         if (left + box.width > window.innerWidth - margin) left = anchor.left - box.width - 10;
       }
+      if(mobile&&businessDiagram&&pointer&&Number.isFinite(x)&&Number.isFinite(y)){
+        const bounds=businessPanel.getBoundingClientRect(),minLeft=Math.max(margin,bounds.left+6),maxLeft=Math.min(window.innerWidth-box.width-margin,bounds.right-box.width-6),minTop=Math.max(margin,bounds.top+6),maxTop=Math.min(window.innerHeight-box.height-margin,bounds.bottom-box.height-6);
+        left=x+14;top=y+14;if(left>maxLeft)left=x-box.width-14;if(top>maxTop)top=y-box.height-14;
+        left=Math.max(minLeft,Math.min(maxLeft,left));top=Math.max(minTop,Math.min(maxTop,top));
+      }
+      if(!mobile&&breakEvenChart&&pointer&&Number.isFinite(x)&&Number.isFinite(y)){
+        const bounds=breakEvenChart.getBoundingClientRect(),minLeft=Math.max(margin,bounds.left+8),maxLeft=Math.min(window.innerWidth-box.width-margin,bounds.right-box.width-8),minTop=Math.max(margin,bounds.top+8),maxTop=Math.min(window.innerHeight-box.height-margin,bounds.bottom-box.height-8);
+        if(maxLeft>=minLeft&&maxTop>=minTop){
+          left=x+14;top=y+14;if(left>maxLeft)left=x-box.width-14;if(left<minLeft)left=x-box.width/2;if(top>maxTop)top=y-box.height-14;if(top<minTop)top=y-box.height/2;
+          left=Math.max(minLeft,Math.min(maxLeft,left));top=Math.max(minTop,Math.min(maxTop,top));
+        }
+      }
       left = Math.max(margin, Math.min(window.innerWidth - box.width - margin, left));
       top = Math.max(margin, Math.min(window.innerHeight - box.height - margin, top));
       tooltip.style.left = `${left}px`;
       tooltip.style.top = `${top}px`;
+      if(businessDiagram){
+        if(!businessPointerLink||businessPointerLink.parentNode!==document.body){
+          businessPointerLink=document.createElementNS('http://www.w3.org/2000/svg','svg');businessPointerLink.setAttribute('class','caluler-business-tooltip-pointer');businessPointerLink.setAttribute('aria-hidden','true');businessPointerLink.setAttribute('data-caluler-diagram-export-ignore','');
+          businessPointerArrow=document.createElementNS('http://www.w3.org/2000/svg','path');businessPointerArrow.setAttribute('fill','none');businessPointerArrow.setAttribute('stroke-width','1.7');businessPointerArrow.setAttribute('stroke-linecap','round');businessPointerArrow.setAttribute('stroke-linejoin','round');businessPointerLink.appendChild(businessPointerArrow);document.body.appendChild(businessPointerLink);
+        }
+        const target=anchor,px=Math.max(0,Math.min(window.innerWidth,pointer&&Number.isFinite(x)?x:target.left+target.width/2)),py=Math.max(0,Math.min(window.innerHeight,pointer&&Number.isFinite(y)?y:target.top+target.height/2)),tip=tooltip.getBoundingClientRect(),sx=Math.max(tip.left,Math.min(tip.right,px)),sy=Math.max(tip.top,Math.min(tip.bottom,py)),angle=Math.atan2(py-sy,px-sx),backX=px-7*Math.cos(angle),backY=py-7*Math.sin(angle),color=tooltip.style.getPropertyValue('--caluler-tooltip-color')||'#116F9F';
+        businessPointerLink.setAttribute('viewBox',`0 0 ${window.innerWidth} ${window.innerHeight}`);businessPointerLink.style.display='block';businessPointerLink.style.setProperty('--caluler-tooltip-color',color);
+        businessPointerArrow.setAttribute('d',`M ${sx} ${sy} L ${px} ${py} M ${backX+3*Math.sin(angle)} ${backY-3*Math.cos(angle)} L ${px} ${py} L ${backX-3*Math.sin(angle)} ${backY+3*Math.cos(angle)}`);
+      }else if(businessPointerLink)businessPointerLink.style.display='none';
     }
     function show(node, x, y, pointer, sample = pointer) {
       if (!node || !node.isConnected) return;
@@ -6271,7 +6525,8 @@ if (!bar.__calulerActionWidthV6Bound) {
       const node = event.target.closest?.('[data-caluler-value-label]');
       if(node&&colorMatched(node)&&event.pointerType!=='mouse'){
         if(activeNode===node&&!tooltip.hidden){hide();suppressedFocusNode=node;return;}
-        show(node,event.clientX,event.clientY,false,true);suppressedFocusNode=node;return;
+        const businessDiagram=Boolean(node.closest('body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"]'));
+        show(node,event.clientX,event.clientY,businessDiagram,true);suppressedFocusNode=node;return;
       }
       suppressedFocusNode=null;
       if (node) show(node,event.clientX,event.clientY,false,true);
@@ -6295,7 +6550,7 @@ if (!bar.__calulerActionWidthV6Bound) {
     window.addEventListener('scroll', function () { if (activeNode) place(activeNode, 0, 0, false); }, true);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialise, {once:true});
+  if (document.readyState === 'loading' || document.body?.dataset.calulerBusinessDiagrams === 'true') document.addEventListener('DOMContentLoaded', initialise, {once:true});
   else initialise();
 })();
 /* END CALULER-FINANCE-CONTEXTUAL-VALUE-TOOLTIPS-V1 */
@@ -6563,6 +6818,8 @@ if (!bar.__calulerActionWidthV6Bound) {
   }
   function localMediaName(url) {
     const name = url.pathname.split('/').pop();
+    // Every responsive logo is the same original brand; retain the bundled file:// export fallback.
+    if (/^caluler-logo-(?:300|600|800|1000|1200)\.webp$/.test(name) && url.href.split(/[?#]/)[0] === new URL(name, assetBase).href) return 'caluler-logo.webp';
     return mediaNames.has(name) && url.href.split(/[?#]/)[0] === new URL(name, assetBase).href ? name : null;
   }
   async function resourceData(value) {
@@ -6621,8 +6878,9 @@ if (!bar.__calulerActionWidthV6Bound) {
       if (live.nodeType === Node.TEXT_NODE) return document.createTextNode(live.nodeValue);
       if (live.nodeType !== Node.ELEMENT_NODE || (live !== panel && live.matches(excluded))) return null;
       const definition = inDefinition || definitions.has(live.localName);
+      const exportOnly = live.hasAttribute('data-caluler-export-only');
       const computed = getComputedStyle(live);
-      if (computed.display === 'none' && !definition) return null;
+      if (computed.display === 'none' && !definition && !exportOnly) return null;
       const clone = live.localName === 'canvas' ? document.createElement('img') : live.cloneNode(false);
       if (live.localName === 'canvas') {
         try { clone.src = live.toDataURL('image/png'); }
@@ -6631,6 +6889,7 @@ if (!bar.__calulerActionWidthV6Bound) {
       clone.removeAttribute('aria-describedby');
       clone.removeAttribute('autofocus');
       clone.setAttribute('style', styleText(computed));
+      if (exportOnly) clone.style.setProperty('display',live.getAttribute('data-caluler-export-display')||'inline','important');
       const id = 'n' + (++sequence);
       clone.setAttribute('data-caluler-export-node', id);
       families.add(computed.fontFamily);
@@ -6702,6 +6961,17 @@ if (!bar.__calulerActionWidthV6Bound) {
     }
     return rules.join('\n');
   }
+  function useExportSafeFontFallback(wrapper) {
+    const family='Arial, Helvetica, sans-serif';
+    for (const node of [wrapper,...wrapper.querySelectorAll('*')]) {
+      if (node.localName === 'style') {
+        node.textContent=node.textContent.replace(/font-family\s*:[^;}]+/gi,'font-family:'+family);
+        continue;
+      }
+      if (node.style) node.style.setProperty('font-family',family,'important');
+      if (node.hasAttribute?.('font-family')) node.setAttribute('font-family',family);
+    }
+  }
   async function embed(snapshot) {
     for (const {clone,type,source,base} of snapshot.pairs) {
       const style=clone.getAttribute('style');
@@ -6722,8 +6992,14 @@ if (!bar.__calulerActionWidthV6Bound) {
       }
     }
     for (const style of snapshot.wrapper.querySelectorAll('style')) style.textContent=await embedUrls(style.textContent);
-    const fonts=await embedFonts(snapshot.families);
-    if (fonts) {const style=document.createElementNS(htmlNS,'style');style.textContent=fonts;snapshot.wrapper.prepend(style);}
+    try {
+      const fonts=await embedFonts(snapshot.families);
+      if (fonts) {const style=document.createElementNS(htmlNS,'style');style.textContent=fonts;snapshot.wrapper.prepend(style);}
+    } catch (error) {
+      // Keep premium fonts on the live diagram; exported snapshots use a safe system font
+      // when local-file/CORS or stylesheet access prevents embedding custom font files.
+      useExportSafeFontFallback(snapshot.wrapper);
+    }
   }
   function imageOf(source) {
     return deadline(new Promise((resolve,reject)=>{
@@ -7254,3 +7530,224 @@ table{width:100%!important;max-width:100%!important;min-width:0!important;border
   } else initialiseFooterSocialNames();
 })();
 /* END CALULER-FOOTER-SOCIAL-NAMES-V1 */
+
+/* CALULER-VISIBLE-INPUT-PAIRS-V1 */
+(function () {
+  'use strict';
+  function startInputLayout() {
+    if (!document.body?.hasAttribute('data-caluler-category')) return;
+    const calculator = document.querySelector('main .calculator');
+    if (!calculator) return;
+    const controlSelector = 'input:not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]),select,textarea';
+    let scheduled = false;
+
+    function setFlag(node, attribute, enabled) {
+      if (node.hasAttribute(attribute) !== enabled) node.toggleAttribute(attribute, enabled);
+    }
+    function visible(node) {
+      return node.getClientRects().length > 0 && getComputedStyle(node).visibility !== 'hidden';
+    }
+    function refreshInputLayout() {
+      scheduled = false;
+      calculator.querySelectorAll('.form-grid').forEach(grid => {
+        const children = Array.from(grid.children);
+        const fields = children.filter(node =>
+          node.matches(controlSelector) ||
+          (node.matches('.field') && node.querySelector(controlSelector)));
+        // Action-only grids and compound editors keep their established structure.
+        const safe = fields.length > 0 && children.every(node =>
+          fields.includes(node) || !node.querySelector(controlSelector));
+        setFlag(grid, 'data-caluler-input-layout', safe);
+        const shown = safe ? fields.filter(visible) : [];
+        children.forEach(node => {
+          setFlag(node, 'data-caluler-input-field', safe && fields.includes(node));
+          setFlag(node, 'data-caluler-input-first', shown.length % 2 === 1 && node === shown[0]);
+        });
+      });
+      calculator.querySelectorAll('.field').forEach(field => {
+        setFlag(field, 'data-caluler-single-input',
+          !field.closest('.form-grid') &&
+          !field.closest('.result,.finance-live-diagram,.health-tool-diagram') &&
+          Boolean(field.querySelector(controlSelector)) &&
+          Array.from(field.parentElement.children).filter(node =>
+            node.matches('.field') && node.querySelector(controlSelector)).length === 1);
+      });
+    }
+    function schedule() {
+      if (!scheduled) {
+        scheduled = true;
+        requestAnimationFrame(refreshInputLayout);
+      }
+    }
+    refreshInputLayout();
+    new MutationObserver(records => {
+      if (records.some(record => {
+        const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        return target?.closest('.form-grid,.field') ||
+          (record.type === 'attributes' && target?.querySelector('.form-grid,.field')) ||
+          (record.type === 'childList' && Array.from(record.addedNodes).some(node =>
+            node.nodeType === 1 && (node.matches('.form-grid,.field') || node.querySelector('.form-grid,.field'))));
+      })) schedule();
+    }).observe(calculator, {subtree:true, childList:true, attributes:true,
+      attributeFilter:['hidden','style','class','open']});
+    window.addEventListener('resize', schedule, {passive:true});
+    window.addEventListener('pageshow', schedule);
+    calculator.addEventListener('change', schedule);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startInputLayout, {once:true});
+  else startInputLayout();
+})();
+/* END CALULER-VISIBLE-INPUT-PAIRS-V1 */
+/* CALULER-MICROSOFT-CLARITY-CONSENT-V1 */
+(function initCalulerClarityConsent() {
+  'use strict';
+  var projectId = 'zfon2yr6xg';
+  var storageKey = 'caluler-clarity-analytics-consent-v1';
+  var body = document.body;
+  if (!body || window.__calulerClarityConsentInstalled) return;
+  window.__calulerClarityConsentInstalled = true;
+
+  var host = String(location.hostname || '').toLowerCase();
+  if (location.protocol !== 'https:' || (host !== 'caluler.work' && host !== 'www.caluler.work')) return;
+  var category = String(body.getAttribute('data-caluler-category') || '').toLowerCase();
+  var audience = String(body.getAttribute('data-caluler-audience') || body.getAttribute('data-caluler-age-group') || '').toLowerCase();
+  var audienceMeta = document.querySelector('meta[name="audience"],meta[name="target-audience"]');
+  audience += ' ' + String(audienceMeta && audienceMeta.content || '').toLowerCase();
+  var descriptionMeta = document.querySelector('meta[name="description"]');
+  var pageDescription = String(descriptionMeta && descriptionMeta.content || '').toLowerCase();
+  if (body.hasAttribute('data-caluler-clarity-exclude') || /health calculators|finance calculators|education tools/.test(category) ||
+      /under\s*-?\s*18|under-18|children|\bchild\b|teenagers?|\bminor\b/.test(audience) ||
+      /for children|for kids|teenagers?|under\s*-?\s*18/.test(pageDescription)) return;
+
+  // Calculator values can be prefilled from URLs; skip queried pages so Clarity never receives them.
+  if (location.search || location.hash || (document.referrer && (function () { try { return Boolean(new URL(document.referrer).search); } catch (ignore) { return true; } })())) return;
+
+  // Explicitly mask the full page, including calculator fields, results, SVG/HTML diagrams and tooltips.
+  body.setAttribute('data-clarity-mask', 'true');
+
+  var settings = null;
+
+  function readConsent() {
+    try {
+      var value = localStorage.getItem(storageKey);
+      return value === 'granted' || value === 'denied' ? value : '';
+    } catch (ignore) { return ''; }
+  }
+  function saveConsent(value) {
+    try { localStorage.setItem(storageKey, value); } catch (ignore) {}
+  }
+  function queueClarity(command, value) {
+    if (!window.clarity) {
+      window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    }
+    if (typeof window.clarity === 'function') window.clarity(command, value);
+  }
+  function loadClarity() {
+    var existing = document.querySelector('script[src^="https://www.clarity.ms/tag/"]');
+    queueClarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    if (existing || document.querySelector('script[data-caluler-clarity="' + projectId + '"]')) return;
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.clarity.ms/tag/' + projectId;
+    script.setAttribute('data-caluler-clarity', projectId);
+    document.head.appendChild(script);
+  }
+
+  var style = document.createElement('style');
+  style.textContent = '.caluler-clarity-consent{position:fixed;z-index:2147483000;left:16px;right:16px;bottom:16px;max-width:680px;margin:0 auto;padding:18px 20px;border:1px solid #cfe0ed;border-radius:16px;background:#fff;color:#102a43;box-shadow:0 12px 34px rgba(16,42,67,.22);font:500 15px/1.5 var(--caluler-font-body,Inter,sans-serif)}.caluler-clarity-consent p{margin:0 0 12px}.caluler-clarity-consent a{color:#116f9f;text-decoration:underline}.caluler-clarity-consent__actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.caluler-clarity-consent button,.caluler-clarity-settings{min-height:44px;padding:9px 16px;border:1px solid #116f9f;border-radius:10px;background:#116f9f;color:#fff;font:700 14px var(--caluler-font-body,Inter,sans-serif);cursor:pointer}.caluler-clarity-consent button[data-choice="denied"],.caluler-clarity-consent button[data-choice="keep"]{background:#fff;color:#116f9f}.caluler-clarity-consent button:focus-visible,.caluler-clarity-settings:focus-visible{outline:3px solid #1686b5;outline-offset:3px}.caluler-clarity-settings{position:fixed;z-index:2147482999;left:16px;bottom:16px;min-height:40px;padding:7px 12px;font-size:13px}html[data-theme="dark"] .caluler-clarity-consent,body.dark-mode .caluler-clarity-consent{border-color:#31546a;background:#13293a;color:#e8f2fa}html[data-theme="dark"] .caluler-clarity-consent a,body.dark-mode .caluler-clarity-consent a{color:#58d9ff}html[data-theme="dark"] .caluler-clarity-consent button[data-choice="denied"],html[data-theme="dark"] .caluler-clarity-consent button[data-choice="keep"],body.dark-mode .caluler-clarity-consent button[data-choice="denied"],body.dark-mode .caluler-clarity-consent button[data-choice="keep"]{border-color:#58d9ff;background:#13293a;color:#58d9ff}html[data-theme="dark"] .caluler-clarity-settings,body.dark-mode .caluler-clarity-settings{border-color:#58d9ff;background:#116f9f;color:#fff}@media(max-width:520px){.caluler-clarity-consent{left:10px;right:10px;bottom:10px;padding:15px;font-size:14px}.caluler-clarity-settings{left:10px;bottom:10px}}';
+  document.head.appendChild(style);
+
+  var banner = null;
+  function closeBanner() {
+    if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
+    banner = null;
+    if (settings) settings.hidden = false;
+  }
+  function showBanner() {
+    closeBanner();
+    if (settings) settings.hidden = true;
+    var choice = readConsent();
+    banner = document.createElement('section');
+    banner.className = 'caluler-clarity-consent';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-labelledby', 'caluler-clarity-title');
+    var title = document.createElement('strong');
+    title.id = 'caluler-clarity-title';
+    title.textContent = 'Optional analytics';
+    var copy = document.createElement('p');
+    copy.appendChild(title);
+    copy.appendChild(document.createTextNode(' — Microsoft Clarity helps us understand site interactions. Page content is strictly masked. Calculator values are not sent as analytics events or custom tags. '));
+    var privacy = document.createElement('a');
+    privacy.href = (body.getAttribute('data-caluler-category') ? '../privacy.html' : 'privacy.html') + '#privacy-analytics';
+    privacy.textContent = 'Privacy details';
+    copy.appendChild(privacy);
+    var actions = document.createElement('div');
+    actions.className = 'caluler-clarity-consent__actions';
+    var allow = document.createElement('button');
+    allow.type = 'button';
+    allow.setAttribute('data-choice', 'granted');
+    allow.textContent = choice === 'granted' ? 'Keep analytics enabled' : 'Allow analytics';
+    allow.addEventListener('click', function () { saveConsent('granted'); loadClarity(); closeBanner(); if (settings) settings.focus({ preventScroll: true }); });
+    var deny = document.createElement('button');
+    deny.type = 'button';
+    deny.setAttribute('data-choice', choice === 'granted' ? 'denied' : 'denied');
+    deny.textContent = choice === 'granted' ? 'Withdraw analytics consent' : (choice === 'denied' ? 'Keep analytics disabled' : 'Reject');
+    deny.addEventListener('click', function () {
+      saveConsent('denied');
+      if (typeof window.clarity === 'function') window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+      closeBanner();
+      if (settings) settings.focus({ preventScroll: true });
+    });
+    actions.appendChild(allow);
+    actions.appendChild(deny);
+    banner.appendChild(copy);
+    banner.appendChild(actions);
+    document.body.appendChild(banner);
+    allow.focus({ preventScroll: true });
+  }
+
+  settings = document.createElement('button');
+  settings.type = 'button';
+  settings.className = 'caluler-clarity-settings';
+  settings.textContent = 'Privacy settings';
+  settings.setAttribute('aria-label', 'Change optional analytics consent');
+  settings.addEventListener('click', showBanner);
+  document.body.appendChild(settings);
+
+  var savedConsent = readConsent();
+  if (savedConsent === 'granted') loadClarity();
+  else if (!savedConsent) showBanner();
+})();
+/* END CALULER-MICROSOFT-CLARITY-CONSENT-V1 */
+
+/* CALULER-SHARED-FOOTER-BUSINESS-EMAIL-V1 */
+(function initialiseFooterBusinessEmail() {
+  function addBusinessEmail() {
+    document.querySelectorAll('footer.footer .footer-brand').forEach(function (brand) {
+      if (brand.querySelector('.footer-business-email')) return;
+      var paragraph = document.createElement('p');
+      paragraph.className = 'footer-business-email';
+      var link = document.createElement('a');
+      link.href = 'mailto:contact@caluler.work';
+      var icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.setAttribute('focusable', 'false');
+      icon.classList.add('footer-business-email__icon');
+      var outline = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      outline.setAttribute('d', 'M3.5 5.5h17v13h-17z M4 7l8 6 8-6');
+      icon.appendChild(outline);
+      var address = document.createElement('span');
+      address.textContent = 'contact@caluler.work';
+      link.appendChild(icon);
+      link.appendChild(address);
+      paragraph.appendChild(link);
+      var description = brand.querySelector(':scope > p');
+      if (description) description.insertAdjacentElement('afterend', paragraph);
+      else brand.insertBefore(paragraph, brand.querySelector('.footer-socials'));
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBusinessEmail, { once: true });
+  else addBusinessEmail();
+})();
+/* END CALULER-SHARED-FOOTER-BUSINESS-EMAIL-V1 */

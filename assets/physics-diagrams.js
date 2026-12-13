@@ -47,17 +47,29 @@
       g.xTicks.forEach((t,j)=>attr(t,{x:j===0?left:j===2?right:(left+right)/2,y:bottom+28,visibility:j===1?'hidden':'visible'}));
     }
     layout();compact.addEventListener('change',()=>{layout();if(displayed)update(displayed);});
-    return {...g,draw({minX=0,maxX,maxY,points,pointX,pointY}){
-      const x=n=>left+(right-left)*(n-minX)/(maxX-minX||1),y=n=>signed?(top+bottom)/2-n/maxY*height/2:bottom-n/maxY*height;
+    return {...g,draw({minX=0,maxX,maxY,points,pointX,pointY,polarity='default',showMidX=false}){
+      const mode=polarity==='default'?(signed?'zero':'positive'):polarity;
+      const zeroY=mode==='positive'?bottom:mode==='negative'?top:signed?(top+bottom)/2:bottom;
+      attr(g.axisX,{x1:left,y1:zeroY,x2:right,y2:zeroY});
+      const x=n=>left+(right-left)*(n-minX)/(maxX-minX||1);
+      const y=n=>mode==='positive'?bottom-n/maxY*height:mode==='negative'?top+Math.abs(n)/maxY*height:signed?(top+bottom)/2-n/maxY*height/2:bottom-n/maxY*height;
       g.curve.setAttribute('d',points.map(([a,b],i)=>(i?' L':'M')+x(a)+','+y(b)).join(''));
-      attr(g.mark,{cx:x(pointX),cy:y(pointY)});attr(halo,{cx:x(pointX),cy:y(pointY)});
-      g.ticks.forEach((t,j)=>t.textContent=scientificNumber(maxY*(signed?1-j/2:1-j/4),true));
+      const plottedX=x(pointX),plottedY=y(pointY);
+      attr(g.mark,{cx:plottedX,cy:plottedY});attr(halo,{cx:plottedX,cy:plottedY});
+      g.ticks.forEach((t,j)=>{
+        const tickValue=polarity==='zero'?0:mode==='positive'?maxY*(1-j/4):mode==='negative'?-maxY*j/4:signed?maxY*(1-j/2):maxY*(1-j/4);
+        t.textContent=scientificNumber(tickValue,true);
+      });
       // A shared axis multiplier keeps long scientific endpoints readable without
       // shrinking text or moving tick rows. Coordinates still use unscaled values.
       const magnitude=Math.max(Math.abs(minX),Math.abs(maxX)),scaled=magnitude>0&&(magnitude<.01||magnitude>=1e4),exponent=scaled?clamp(Math.floor(Math.log10(magnitude)),-308,308):0,factor=scaled?10**exponent:1;
       const superscript={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
       g.xTitle.textContent=xLabel+(scaled?' × 10'+String(exponent).split('').map(c=>superscript[c]).join(''):'');
-      g.xTicks.forEach((t,j)=>t.textContent=scientificNumber((minX+(maxX-minX)*j/2)/factor));
+      g.xTicks.forEach((t,j)=>{
+        t.textContent=scientificNumber((minX+(maxX-minX)*j/2)/factor);
+        t.setAttribute('visibility',j===1&&!showMidX?'hidden':'visible');
+      });
+      return {x:plottedX,y:plottedY,left,right,minX,maxX,maxY,top,bottom,mapX:x,mapY:y};
     }};
   }
   const scenes={};
@@ -329,9 +341,51 @@
       };
     }
   };
-  scenes['electric-potential-from-charge']={title:'Potential versus distance',caption:'The signed potential follows V ∝ 1/r. The highlighted point is the calculated separation.',output:'Electric potential',build(){
-    const g=instrumentPlot('Distance (m)','Potential (V)');bind(g.mark,'positive','Calculated location',s=>'r: '+scientificNumber(s.values[1])+' m\nV: '+field(s));
-    return s=>{const r=Math.abs(s.values[1]),peak=s.scales[0],points=Array.from({length:71},(_,j)=>{const ratio=.25+3.75*j/70;return [r*ratio,s.result/ratio];});g.draw({minX:r*.25,maxX:r*4,maxY:peak,points,pointX:r,pointY:s.result});};
+  scenes['electric-potential-from-charge']={title:'Potential versus distance',caption:'Signed point-charge potential: V = kQ/r.',initialNote:'Example preview · Calculate to show your values.',note:'',output:'Electric potential',inlineOutput:true,build(){
+    const g=instrumentPlot('Distance (m)','Potential (V)');
+    const annotation=node('g',{class:'phys-calculated-annotation'});
+    const distanceContext=text(0,0,'','middle',annotation),potentialContext=text(0,0,'','middle',annotation);
+    distanceContext.classList.add('phys-calculated-context');potentialContext.classList.add('phys-calculated-context');
+    let plot=null;
+    bind(g.curve,'field','Sampled curve value',s=>{
+      const r=Math.abs(s.values[1]);let distance=r;
+      if(pointer&&plot){
+        const bounds=svg.getBoundingClientRect();
+        if(bounds.width>0){const localX=(pointer.x-bounds.left)*320/bounds.width;distance=plot.minX+(localX-plot.left)*(plot.maxX-plot.minX)/(plot.right-plot.left||1);}
+      }
+      distance=clamp(distance,plot?.minCurveX||r*.25,plot?.maxX||r*2);
+      const sample=s.result*r/distance;
+      return (s.example?'Example curve sample':'Sampled curve value')+'\nr = '+scientificNumber(distance)+' m\nV = '+scientificNumber(sample,true)+' V';
+    });
+    bind(g.mark,'positive','Potential point',s=>(s.example?'Example preview':'Calculated point')+'\nr = '+scientificNumber(Math.abs(s.values[1]))+' m\nV = '+scientificNumber(s.result,true)+' V');
+    function positionAnnotation(s,curvePoints){
+      distanceContext.textContent='r = '+scientificNumber(Math.abs(s.values[1]))+' m';
+      potentialContext.textContent='V = '+scientificNumber(s.result,true)+' V';
+      const textWidth=el=>{const measured=el.getComputedTextLength?.();return Number.isFinite(measured)&&measured>0?measured:el.textContent.length*6.2;};
+      const width=Math.max(textWidth(distanceContext),textWidth(potentialContext))+6,height=31,step=6;
+      let chosen=null,nearest=Infinity,clearFallback=null,bestClearance=-1;
+      for(let y=plot.top+5;y+height<=plot.bottom-5;y+=step){
+        for(let x=plot.left+5;x+width<=plot.right-5;x+=step){
+          let clearance=Infinity;
+          for(const [cx,cy] of curvePoints)clearance=Math.min(clearance,Math.hypot(Math.max(x-cx,0,cx-(x+width)),Math.max(y-cy,0,cy-(y+height))));
+          if(clearance>bestClearance){bestClearance=clearance;clearFallback={x,y};}
+          const distance=Math.hypot(x+width/2-plot.x,y+height/2-plot.y);
+          if(clearance>=8&&distance<nearest){nearest=distance;chosen={x,y};}
+        }
+      }
+      if(!chosen)chosen=clearFallback||{x:plot.right-width-5,y:plot.top+5};
+      attr(distanceContext,{x:chosen.x,y:chosen.y+12,'text-anchor':'start'});
+      attr(potentialContext,{x:chosen.x,y:chosen.y+26,'text-anchor':'start'});
+    }
+    return s=>{
+      const r=Math.abs(s.values[1]),peak=s.scales[0],maxX=s.scales[1]/2;
+      const points=Array.from({length:101},(_,j)=>{
+        const ratio=j<=50?.25+.75*j/50:1+(j-50)/50;
+        return [r*ratio,s.result/ratio];
+      });
+      plot={...g.draw({minX:0,maxX,maxY:peak,points,pointX:r,pointY:s.result,polarity:s.values[0]>0?'positive':s.values[0]<0?'negative':'zero',showMidX:true}),minCurveX:r*.25};
+      positionAnnotation(s,points.map(([px,py])=>[plot.mapX(px),plot.mapY(py)]));
+    };
   }};
 
   scenes['frequency-wavelength']={title:'One wave, two scales',caption:'Wavelength is spatial spacing; frequency counts cycles per second. The axis uses actual metres.',output:'Wave relationship',build(){
@@ -827,8 +881,16 @@
     tooltip.hidden=false;
     const r=b.el.getBoundingClientRect(),x=pointer?.x??r.left+r.width/2,y=pointer?.y??r.top;
     const box=tooltip.getBoundingClientRect(),vw=document.documentElement.clientWidth,vh=window.innerHeight;
-    tooltip.style.left=clamp(x+12,8,Math.max(8,vw-box.width-8))+'px';
-    tooltip.style.top=clamp(y-box.height-12,8,Math.max(8,vh-box.height-8))+'px';
+    const left=clamp(x+12,8,Math.max(8,vw-box.width-8)),top=clamp(y-box.height-12,8,Math.max(8,vh-box.height-8));
+    tooltip.style.left=left+'px';tooltip.style.top=top+'px';
+    if(tooltip.classList.contains('phys-tooltip--pointed')){
+      const showAbove=y-box.height-14>=8;
+      const pointedLeft=clamp(x-box.width/2,8,Math.max(8,vw-box.width-8));
+      const pointedTop=clamp(showAbove?y-box.height-14:y+14,8,Math.max(8,vh-box.height-8));
+      tooltip.style.left=pointedLeft+'px';tooltip.style.top=pointedTop+'px';
+      tooltip.style.setProperty('--phys-arrow-x',clamp(x-pointedLeft,10,Math.max(10,box.width-10))+'px');
+      tooltip.dataset.arrowSide=showAbove?'bottom':'top';
+    }
   }
   function update(s){
     displayed=s;updateScene(s);if(conductorTracks.length)commitCurrentFlow(s);if(scientificTracks.length)updateScientificMotion(s);
@@ -850,7 +912,10 @@
       target.scientificPhase=initial?0:Math.floor(displayed?.scientificPhase||0)+1;
     }
     cancelAnimationFrame(frame);
-    note.textContent=scenes[key].note||(conductorTracks.length?'Relative conventional-current rate; schematic, not electron drift speed.':scientificTracks.length?scientificMotionNote():'Schematic geometry; numerical labels use the calculated values.');
+    if(key==='electric-potential-from-charge'){
+      note.hidden=!target.example;
+      note.textContent=target.example?scenes[key].initialNote:'';
+    }else note.textContent=scenes[key].note||(conductorTracks.length?'Relative conventional-current rate; schematic, not electron drift speed.':scientificTracks.length?scientificMotionNote():'Schematic geometry; numerical labels use the calculated values.');
     if(initial||window.matchMedia('(prefers-reduced-motion: reduce)').matches){update(target);panel.dataset.calulerAnimating='false';return;}
     const from=displayed?{...displayed,values:displayed.values.slice()}:{...target,result:0,values:target.values.map(()=>0)},start=performance.now();
     if(scientificTracks.length&&!displayed)from.scientificPhase=0;
@@ -889,7 +954,7 @@
     if(scene.details){detail=document.createElement('p');detail.className='phys-detail';detail.textContent=scene.detailsInitial||'Representative windings; calculate for turn counts and ratio.';panel.append(detail);}
     note=document.createElement('p');note.className='phys-note';note.textContent=scene.initialNote||'Illustration only. Enter values and select Calculate for scientific values.';panel.append(note);
     validation=document.createElement('p');validation.className='phys-validation';validation.setAttribute('role','status');validation.setAttribute('data-caluler-diagram-export-ignore','');validation.hidden=true;panel.append(validation);
-    tooltip=document.createElement('div');tooltip.className='phys-tooltip';tooltip.setAttribute('role','tooltip');tooltip.id='caluler-physics-tooltip';tooltip.hidden=true;document.body.append(tooltip);
+    tooltip=document.createElement('div');tooltip.className='phys-tooltip'+(key==='electric-potential-from-charge'?' phys-tooltip--pointed':'');tooltip.setAttribute('role','tooltip');tooltip.id='caluler-physics-tooltip';tooltip.hidden=true;document.body.append(tooltip);
     for(const b of bindings){
       b.el.setAttribute('aria-label',b.label+' — calculate to show values');b.el.setAttribute('aria-describedby',tooltip.id);
       b.el.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;active=b;pointer={x:e.clientX,y:e.clientY};refreshTip();});
@@ -903,7 +968,9 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip();});
     window.addEventListener('scroll',hideTip,{passive:true});window.addEventListener('resize',hideTip,{passive:true});
     grid.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();button.click();}});
-    const initial=window.calulerPhysicsRead?.();if(initial)commit(initial,true);
+    const initial=window.calulerPhysicsRead?.();
+    if(initial)commit(initial,true);
+    else if(key==='electric-potential-from-charge')commit({values:[23,12],result:8.9875517923e9*23/12,unit:'V',example:true},true);
     setupCurrentFlow();
     window.calulerDiagramExport?.discover();
     window.addEventListener('pageshow',()=>{if(displayed)update(displayed);});

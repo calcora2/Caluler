@@ -5,11 +5,31 @@
 <!-- CALULER-MASTER-DESIGN-V1-PAGE-END -->
 
 <script type="application/ld+json" id="caluler-page-seo">{"@context":"https://schema.org","@type":"WebPage","@id":"https://caluler.work/tools/dilution-calculator.html#webpage","url":"https://caluler.work/tools/dilution-calculator.html","name":"Dilution Calculator | Caluler","description":"Calculate final concentration using C1V1=C2V2. Use this free online tool with instant results and formula guidance.","inLanguage":"en","isPartOf":{"@id":"https://caluler.work/#website"}}</script>
+<style id="chemistry-diagram-style">
+.chemistry-diagram { min-width:0; margin-top:20px; padding:16px; border:1px solid var(--border); border-radius:16px; background:var(--card); }
+.chemistry-diagram .chem-heading { min-height:40px; padding-inline-end:100px; }
+.chemistry-diagram h3 { margin:0; color:var(--text); font-size:1.05rem; line-height:1.4; }
+.chemistry-diagram .chem-helper { color:var(--muted); font-size:.8rem; }
+.chemistry-diagram .chem-svg { display:block; width:100%; height:auto; max-width:480px; margin:auto; }
+.chemistry-diagram .chem-note { margin:4px 0 0; color:var(--muted); font-size:.8rem; line-height:1.4; }
+.chemistry-diagram [tabindex] { cursor:help; -webkit-tap-highlight-color:transparent; }
+.chemistry-diagram [tabindex]:focus-visible { outline:2px solid var(--caluler-brand-accent); }
+.chem-error { color:var(--text); font-size:.9rem; line-height:1.5; }
+.chem-tooltip { position:fixed; z-index:10000; max-width:min(240px,calc(100vw - 32px)); padding:8px 11px; border:2px solid var(--chem-tooltip-color,var(--caluler-brand-accent)); border-left-width:5px; border-radius:9px; background:var(--card); color:var(--text); font-size:13px; overflow-wrap:anywhere; pointer-events:none; }
+.chem-tooltip-point { position:fixed; z-index:10001; width:14px; height:14px; box-sizing:border-box; transform:translate(-50%,-50%); border:2px solid var(--chem-tooltip-color,var(--caluler-brand-accent)); border-radius:50%; background:var(--card); box-shadow:0 0 0 2px color-mix(in srgb,var(--card) 70%,transparent); pointer-events:none; }
+.chem-inputs > #calculateBtn { display:block; margin:24px auto 0; }
+@media(min-width:1200px) {
+  html:root body[data-caluler-category="Chemistry"] .calculator.chem-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start; }
+  .chem-layout > .chem-inputs { grid-column:1; grid-row:1; }
+  .chem-layout > .chemistry-diagram { grid-column:2; grid-row:1; margin-top:0; }
+  .chem-layout > :not(.chem-inputs):not(.chemistry-diagram) { grid-column:1 / -1; }
+}
+</style>
 </head><body data-caluler-category="Chemistry"><nav class="nav" aria-label="Primary navigation"><div class="container nav-inner"><a class="logo" href="../index.html" aria-label="Caluler home"><img src="../assets/caluler-logo.webp" alt="Caluler" class="logo-nav"></a><div class="caluler-utility-controls notranslate" translate="no" aria-label="Website settings"><button type="button" class="caluler-theme-toggle" id="calulerThemeToggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙</button><label class="caluler-language-label" for="calulerLanguage">Language</label><select id="calulerLanguage" class="caluler-language-select notranslate" translate="no" aria-label="Choose website language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="nl">Nederlands</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="fa">فارسی</option><option value="ta">தமிழ்</option></select></div><div id="google_translate_element" class="caluler-google-translate notranslate" translate="no" aria-hidden="true"></div><button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button">☰</button><div class="nav-links" id="mobileMenu" data-mobile-menu data-open="false"><a href="../tools.html">Tools</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></div></div></nav><section class="page-hero"><div class="container"><h1><span class="caluler-page-title-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true" data-caluler-icon="pipette" data-lucide-icon="pipette"><path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12" />
   <path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z" />
   <path d="m2 22 .414-.414" /></svg></span> Dilution Calculator</h1><p>Calculate final concentration using C1V1=C2V2.</p></div></section>
 <div class="caluler-hero-ad-space" role="complementary" aria-label="Advertisement">Advertisement</div>
-<section class="section"><div class="container tool-layout"><main><div class="calculator"><div class="form-grid"><div class="field"><label for="v0">Initial concentration C1 <span class="unit">()</span></label><input id="v0" type="number" step="any" inputmode="decimal" required></div><div class="field"><label for="v1">Initial volume V1 <span class="unit">(mL)</span></label><input id="v1" type="number" step="any" inputmode="decimal" required></div><div class="field"><label for="v2">Final volume V2 <span class="unit">(mL)</span></label><input id="v2" type="number" step="any" inputmode="decimal" required></div></div><button class="btn" id="calculateBtn" type="button">Calculate</button><div class="result" id="calcResult" aria-live="polite">Enter your values to calculate.</div></div><div class="ad-slot">Advertisement</div><div class="content-box"><h2>Formula and method</h2><p>Calculate final concentration using C1V1=C2V2.</p><p></p><h3>How to use</h3><ol><li>Use the fields labelled: Initial concentration C1 (), Initial volume V1 (mL), Final volume V2 (mL). Enter valid values or choose required options, following the units and optional-field notes shown beside each field.</li><li>Select Calculate to run Dilution Calculator and display the result.</li><li>Check the result and units, then compare the output with the formula or method notes before applying the result.</li></ol><h3>Important note</h3><p>Educational estimates may use idealized assumptions. For electrical, engineering, health, financial or religious decisions, verify inputs and consult an appropriate qualified source where needed.</p><p><a href="../tools.html">Browse all Caluler calculators</a></p><section class="tool-faq" aria-labelledby="faq-heading"><h3 id="faq-heading">Frequently Asked Questions</h3><details><summary>What does the Dilution Calculator do?</summary><p>Calculate final concentration using C1V1=C2V2. It is part of Caluler’s Chemistry collection.</p></details><details><summary>How do I use this tool?</summary><p>For Dilution Calculator, use the fields labelled: Initial concentration C1 (), Initial volume V1 (mL), Final volume V2 (mL). Enter valid values in the displayed units, choose any required options, and select Calculate to view the result.</p></details><details><summary>Are the results saved or sent anywhere?</summary><p>The calculation is designed to run in your browser. Avoid entering private or sensitive information into any online tool unless you have reviewed the site’s privacy information.</p></details><details><summary>What should I check if the result looks wrong?</summary><p>For Dilution Calculator, check these fields: Initial concentration C1 (), Initial volume V1 (mL), Final volume V2 (mL). Confirm required values are valid, selected options are correct and units match the labels. Then compare the result with the formula or method notes.</p></details></section></div></main><aside class="tool-sidebar"><div class="sidebar-box"><h3>Related Tools</h3><div class="related"><a href="molarity-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true" data-caluler-icon="flask-conical" data-lucide-icon="flask-conical"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+<section class="section"><div class="container tool-layout"><main><div class="calculator chem-layout"><div class="chem-inputs"><div class="form-grid"><div class="field"><label for="v0">Initial concentration (C₁)</label><input id="v0" type="number" step="any" inputmode="decimal" required></div><div class="field"><label for="v1">Initial volume V1 <span class="unit">(mL)</span></label><input id="v1" type="number" step="any" inputmode="decimal" required></div><div class="field"><label for="v2">Final volume V2 <span class="unit">(mL)</span></label><input id="v2" type="number" step="any" inputmode="decimal" required></div></div><button class="btn" id="calculateBtn" type="button">Calculate</button></div><p class="chem-error" role="alert" hidden></p><div class="result" id="calcResult" aria-live="polite">Enter your values to calculate.</div><section class="chemistry-diagram finance-tool-diagram" data-caluler-diagram-panel aria-labelledby="chem-heading"><div class="chem-heading"><h3 id="chem-heading">Solution Transfer</h3><span class="chem-helper">Updates on Calculate</span></div><div class="chem-items"></div><p class="chem-note">Equal symbolic solute markers are conserved between vessels. Fill heights show relative volumes.</p></section></div><div class="ad-slot">Advertisement</div><div class="content-box"><h2>Formula and method</h2><p>Calculate final concentration using C1V1=C2V2.</p><p></p><h3>How to use</h3><ol><li>Use the fields labelled: Initial concentration C1, Initial volume V1 (mL), Final volume V2 (mL). Enter valid values or choose required options, following the units and optional-field notes shown beside each field.</li><li>Select Calculate to run Dilution Calculator and display the result.</li><li>Check the result and units, then compare the output with the formula or method notes before applying the result.</li></ol><h3>Important note</h3><p>Educational estimates may use idealized assumptions. For electrical, engineering, health, financial or religious decisions, verify inputs and consult an appropriate qualified source where needed.</p><p><a href="../tools.html">Browse all Caluler calculators</a></p><section class="tool-faq" aria-labelledby="faq-heading"><h3 id="faq-heading">Frequently Asked Questions</h3><details><summary>What does the Dilution Calculator do?</summary><p>Calculate final concentration using C1V1=C2V2. It is part of Caluler’s Chemistry collection.</p></details><details><summary>How do I use this tool?</summary><p>For Dilution Calculator, use the fields labelled: Initial concentration C1, Initial volume V1 (mL), Final volume V2 (mL). Enter valid values in the displayed units, choose any required options, and select Calculate to view the result.</p></details><details><summary>Are the results saved or sent anywhere?</summary><p>The calculation is designed to run in your browser. Avoid entering private or sensitive information into any online tool unless you have reviewed the site’s privacy information.</p></details><details><summary>What should I check if the result looks wrong?</summary><p>For Dilution Calculator, check these fields: Initial concentration C1, Initial volume V1 (mL), Final volume V2 (mL). Confirm required values are valid, selected options are correct and units match the labels. Then compare the result with the formula or method notes.</p></details></section></div></main><aside class="tool-sidebar"><div class="sidebar-box"><h3>Related Tools</h3><div class="related"><a href="molarity-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true" data-caluler-icon="flask-conical" data-lucide-icon="flask-conical"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
   <path d="M6.453 15h11.094" />
   <path d="M8.5 2h7" /></svg></span><span>Molarity Calculator</span></a><a href="mole-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true" data-caluler-icon="test-tube-diagonal" data-lucide-icon="test-tube-diagonal"><path d="M21 7 6.82 21.18a2.83 2.83 0 0 1-3.99-.01a2.83 2.83 0 0 1 0-4L17 3" />
   <path d="m16 2 6 6" />
@@ -43,6 +63,140 @@
 </svg>
 </span>
 </div></div><div class="footer-links"><h3>Explore</h3><a href="../tools.html">All 212 Tools</a><a href="../tools/age-calculator.html">Age Calculator</a><a href="../tools/bmi-calculator.html">BMI Calculator</a><a href="../tools/percentage-calculator.html">Percentage Calculator</a></div><div class="footer-links"><h3>Company &amp; Legal</h3><a href="../about.html">About Caluler</a><a href="../contact.html">Contact</a><a href="../disclaimer.html">Disclaimer</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms &amp; Conditions</a></div></div><div class="footer-bottom"><span>© 2026 Caluler. All rights reserved.</span><span class="footer-note">Free · Fast · Browser based · Mobile friendly</span></div></div></footer><script>
-(function(){const button=document.getElementById('calculateBtn');button.addEventListener('click',function(){const vals=[parseFloat(document.getElementById('v0').value),parseFloat(document.getElementById('v1').value),parseFloat(document.getElementById('v2').value)];if(vals.some(v=>!Number.isFinite(v))){document.getElementById('calcResult').textContent='Please enter valid numbers in every field.';return;}const [a,b,c,d,e,f]=vals;let result;try{result=(a*b/c);}catch(err){result=NaN;}if(typeof result==='number'&&!Number.isFinite(result)){document.getElementById('calcResult').textContent='Cannot calculate with these values. Check for zero denominators and valid inputs.';return;}let display=typeof result==='number'?Number(result.toPrecision(8)).toLocaleString(undefined,{maximumFractionDigits:8}):String(result);document.getElementById('calcResult').innerHTML='<strong>Result:</strong> '+display+' final concentration';});})();
+(function(){const button=document.getElementById('calculateBtn');function calculate(initial=false){const vals=[parseFloat(document.getElementById('v0').value),parseFloat(document.getElementById('v1').value),parseFloat(document.getElementById('v2').value)];if(vals.some(v=>!Number.isFinite(v))){if(initial)throw new Error('Please enter valid numbers in every field.');window.calulerChemistryDiagram.error('Please enter valid numbers in every field.');return;}const [a,b,c,d,e,f]=vals;let result;try{result=(a*b/c);}catch(err){result=NaN;}if(typeof result==='number'&&!Number.isFinite(result)){if(initial)throw new Error('Cannot calculate with these values. Check for zero denominators and valid inputs.');window.calulerChemistryDiagram.error('Cannot calculate with these values. Check for zero denominators and valid inputs.');return;}if(initial)return {values:vals,result};window.calulerChemistryDiagram.commit(vals,result);let display=typeof result==='number'?Number(result.toPrecision(8)).toLocaleString(undefined,{maximumFractionDigits:8}):String(result);document.getElementById('calcResult').innerHTML='<strong>Result:</strong> '+display+' final concentration';} window.calulerReadChemistry=()=>calculate(true);button.addEventListener('click',()=>calculate());})();
+</script>
+<script id="chemistry-diagram-script">
+(() => {
+  'use strict';
+  const panel=document.querySelector('.chemistry-diagram');
+  const items=panel.querySelector('.chem-items');
+  const errorBox=document.querySelector('.chem-error');
+  const host={};
+  let motion,active=null;
+  const tooltip=document.createElement('div');
+  tooltip.className='chem-tooltip';tooltip.hidden=true;tooltip.setAttribute('role','tooltip');
+  tooltip.setAttribute('aria-hidden','true');
+  tooltip.id='chem-value-tooltip';document.body.appendChild(tooltip);
+  const pointerMarker=document.createElement('span');pointerMarker.className='chem-tooltip-point';pointerMarker.hidden=true;pointerMarker.setAttribute('aria-hidden','true');document.body.appendChild(pointerMarker);
+  const fmt=value=>Math.abs(value)>=1e7||(value!==0&&Math.abs(value)<.0001)
+    ? value.toExponential(3) : value.toLocaleString(undefined,{maximumFractionDigits:4});
+  function render(state) {
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    function add(tag,attrs={},parent=svg,value){
+      const node=document.createElementNS(svg.namespaceURI,tag);
+      Object.entries(attrs).forEach(([key,v])=>node.setAttribute(key,v));
+      if(value!==undefined)node.textContent=value;
+      parent.appendChild(node);return node;
+    }
+    svg.setAttribute('class','chem-svg');svg.setAttribute('viewBox','0 0 340 260');
+    svg.setAttribute('role','group');svg.setAttribute('aria-labelledby','chem-heading');svg.setAttribute('aria-describedby','chem-desc');
+    add('desc',{id:'chem-desc'},svg,"Before and after volumes are shown at relative fill heights. Equal solute markers are illustrative. C₂ is calculated from C₁, V₁, and V₂.");
+    const blue='var(--caluler-brand-accent)',teal='#35ADA5',amber='#DA9843',purple='#9880CB';
+    const muted='var(--muted)',border='var(--border)',ink='var(--text)';
+    const box=(x,y,width,height,fill,parent=svg,rx=6)=>add('rect',{x,y,width,height,rx,fill},parent);
+    const dot=(cx,cy,r,fill,parent=svg)=>add('circle',{cx,cy,r,fill},parent);
+    const line=(x1,y1,x2,y2,stroke=border,parent=svg,width=1)=>add('line',{x1,y1,x2,y2,stroke,'stroke-width':width},parent);
+    const text=(x,y,value,size=13,fill=ink,anchor='start',parent=svg)=>add('text',{x,y,fill,'font-size':size,'font-weight':500,'text-anchor':anchor},parent,value);
+    function metric(label,value,color) {
+      return add('g',{tabindex:0,role:'img','aria-label':label+': '+value,'data-chem-label':label,'data-chem-value':value,'data-chem-color':color});
+    }
+    const [a,b,c]=state.values;
+    const result=state.result;
+    const physical=a>=0&&b>0&&c>0;
+    if(state.neutral||!physical){
+      add('path',{d:'M 125 56 V 152 Q 125 167 140 167 H 200 Q 215 167 215 152 V 56',fill:'none',stroke:blue,'stroke-width':2});
+      text(170,113,state.neutral?'Enter values':'Outside physical domain',14,ink,'middle');
+      text(170,197,state.neutral?'Calculate to reveal the diagram':'Numeric result is shown in Results',12,muted,'middle');
+      return svg;
+    }
+    const maxVolume=Math.max(b,c),beforeLevel=b/maxVolume,afterLevel=c/maxVolume;
+    function vessel(x,volume,level,concentration,label){
+      const depth=96*level,y=168-depth;
+      const volumeName=label==='Before'?'Initial volume V₁':'Final volume V₂';
+      const concentrationName=label==='Before'?'Initial concentration C₁':'Final concentration C₂';
+      const volumeMetric=metric(volumeName,fmt(volume)+' mL',blue);
+      box(x,y,86,depth,blue,volumeMetric,0).setAttribute('opacity','.12');
+      add('path',{d:'M '+x+' 54 V 158 Q '+x+' 172 '+(x+14)+' 172 H '+(x+72)+' Q '+(x+86)+' 172 '+(x+86)+' 158 V 54',fill:'none',stroke:blue,'stroke-width':2},volumeMetric);
+      const concentrationMetric=metric(concentrationName,fmt(concentration),teal);
+      box(x,y,86,depth,teal,concentrationMetric,0).setAttribute('opacity',.12+.36*(concentration/Math.max(a,result,1)));
+      for(let i=0;i<12;i++){
+        const dotY=y+Math.min(8,depth/4)+Math.floor(i/4)*Math.max(0,depth-16)/2;
+        dot(x+14+(i%4)*19,dotY,2.5,teal,concentrationMetric).setAttribute('opacity',a===0?0:1);
+      }
+      text(x+43,36,label,14,ink,'middle',volumeMetric);
+      const volumeCaption=(label==='Before'?'V₁: ':'V₂: ')+fmt(volume)+' mL';
+      const concentrationCaption=(label==='Before'?'C₁: ':'C₂: ')+fmt(concentration);
+      const captionFont=(caption,max=11)=>Math.max(7,Math.min(11,108/(caption.length*.58),max));
+      text(x+43,188,volumeCaption,captionFont(volumeCaption),muted,'middle',volumeMetric);
+      text(x+43,204,concentrationCaption,captionFont(concentrationCaption,10),teal,'middle',concentrationMetric);
+    }
+    vessel(23,b,beforeLevel,a,'Before');
+    vessel(231,c,afterLevel,result,'After');
+    line(125,105,215,105,blue,svg,2);
+    add('path',{d:'M 207 99 L 215 105 L 207 111',fill:'none',stroke:blue,'stroke-width':2});
+    text(170,84,c>=b?'Dilute':'Concentrate',12,ink,'middle');
+    const unitNote='C₁/C₂: same units';
+    text(170,137,unitNote,Math.min(9,90/(unitNote.length*.58)),muted,'middle');
+    text(170,244,'C₁V₁ = C₂V₂ · solute conserved',13,ink,'middle');
+    return svg;
+  }
+  let pointerFrame=0,lastPoint={x:0,y:0,mode:'focus'};
+  function place(){
+    if(!active)return;
+    const margin=10,tip=tooltip.getBoundingClientRect(),svg=active.ownerSVGElement,card=panel.getBoundingClientRect();
+    const heading=panel.querySelector('.chem-heading')?.getBoundingClientRect(),note=panel.querySelector('.chem-note')?.getBoundingClientRect();
+    const x=lastPoint.x,y=lastPoint.y;
+    const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+    const leftMin=card.left+margin,leftMax=card.right-tip.width-margin;
+    const topMin=Math.max(card.top+margin,(heading?.bottom||card.top)+8);
+    let topMax=Math.min(card.bottom-tip.height-margin,(note?.top||card.bottom)-tip.height-8);
+    if(topMax<topMin)topMax=card.bottom-tip.height-margin;
+    const clampCard=([l,t])=>[clamp(l,leftMin,leftMax),clamp(t,topMin,topMax)];
+    const candidates=[[x+14,y+14],[x-tip.width-14,y+14],[x+14,y-tip.height-14],[x-tip.width-14,y-tip.height-14],
+      [x+14,y-tip.height/2],[x-tip.width-14,y-tip.height/2],[leftMin,topMin],[leftMax,topMin],[leftMin,topMax],[leftMax,topMax]];
+    const avoidsLabels=([l,t])=>!Array.from(svg?.querySelectorAll('text')||[]).some(el=>{const r=el.getBoundingClientRect();return l<r.right&&l+tip.width>r.left&&t<r.bottom&&t+tip.height>r.top;});
+    const positions=candidates.map(clampCard),choice=positions.find(avoidsLabels)||positions[0];
+    tooltip.style.left=choice[0]+'px';tooltip.style.top=choice[1]+'px';
+    if(Number.isFinite(x)&&Number.isFinite(y)){pointerMarker.hidden=false;pointerMarker.style.left=clamp(x,card.left+7,card.right-7)+'px';pointerMarker.style.top=clamp(y,card.top+7,card.bottom-7)+'px';}
+  }
+  function show(node,x,y,mode='focus'){
+    if(!node)return;
+    if(active&&active!==node)active.removeAttribute('aria-describedby');
+    active=node;tooltip.textContent=node.dataset.chemLabel+': '+node.dataset.chemValue;
+    const color=node.dataset.chemColor||'var(--caluler-brand-accent)';
+    tooltip.style.setProperty('--chem-tooltip-color',color);pointerMarker.style.setProperty('--chem-tooltip-color',color);
+    tooltip.hidden=false;tooltip.setAttribute('aria-hidden','false');node.setAttribute('aria-describedby',tooltip.id);
+    if(!Number.isFinite(x)||!Number.isFinite(y)){const b=node.getBoundingClientRect();x=b.left+b.width/2;y=b.top+b.height/2;}
+    lastPoint={x,y,mode};place();
+  }
+  function hide(){if(active)active.removeAttribute('aria-describedby');active=null;tooltip.hidden=true;tooltip.setAttribute('aria-hidden','true');pointerMarker.hidden=true;}
+  panel.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){const node=e.target.closest('[data-chem-value]');if(node)show(node,e.clientX,e.clientY,'pointer');}});
+  panel.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&active&&e.target.closest('[data-chem-value]')===active){lastPoint={x:e.clientX,y:e.clientY,mode:'pointer'};if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;place();});}});
+  panel.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!e.relatedTarget?.closest?.('[data-chem-value]'))hide();});
+  panel.addEventListener('pointerdown',e=>{const node=e.target.closest('[data-chem-value]');if(node)show(node,e.clientX,e.clientY,e.pointerType==='mouse'?'pointer':'touch');else if(e.pointerType!=='mouse')hide();});
+  panel.addEventListener('focusin',e=>show(e.target.closest('[data-chem-value]')));
+  panel.addEventListener('focusout',e=>{if(!e.relatedTarget?.closest?.('[data-chem-value]'))hide();});
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+  window.addEventListener('resize',()=>{if(active&&!tooltip.hidden)place();});
+  host.calulerFinanceRender=(state,destination)=>destination.appendChild(render(state));
+  host.calulerFinanceAfterFrame=()=>{if(active?.isConnected&&!tooltip.hidden)show(active);};
+  window.calulerChemistryDiagram={
+    commit(values,result){
+      if(!motion)throw new Error('The diagram is still loading. Try Calculate again.');
+      motion.commit({values,result,neutral:false});errorBox.hidden=true;
+    },
+    error(message){errorBox.textContent=message;errorBox.hidden=false;}
+  };
+  function initialize(){
+    motion=window.calulerFinanceMotion.create(panel,host,items);
+    try{motion.commit({...window.calulerReadChemistry(),neutral:false},true);}
+    catch{motion.commit({values:[0,1,1],result:0,neutral:true},true);}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});
+  else initialize();
+  document.querySelectorAll('.chem-inputs input').forEach(input=>input.addEventListener('keydown',event=>{
+    if(event.key==='Enter'&&!event.isComposing){event.preventDefault();document.getElementById('calculateBtn').click();}
+  }));
+})();
 </script><script src="../assets/caluler-mobile-drawer-socials.js" defer data-caluler-drawer-socials="shared-v1"></script>
 </body></html>

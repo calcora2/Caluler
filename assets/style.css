@@ -1,11 +1,37 @@
 
 :root{
+  --caluler-font-body: "Inter", Arial, Helvetica, sans-serif;
+  --caluler-font-numeric: "Inter", Arial, Helvetica, sans-serif;
+  --caluler-font-heading: "Manrope", var(--caluler-font-body);
+  --caluler-weight-regular: 400;
+  --caluler-weight-medium: 500;
+  --caluler-weight-semibold: 600;
+  --caluler-weight-bold: 700;
+  --caluler-weight-extrabold: 800;
   --primary:#0F172A;--secondary:#2563EB;--accent:#06B6D4;--bg:#F8FAFC;--card:#FFFFFF;
   --text:#0F172A;--muted:#64748B;--border:#E2E8F0;--shadow:0 18px 45px rgba(15,23,42,.10);
 }
+@font-face{
+  font-family:"Inter";
+  font-style:normal;
+  font-weight:400 700;
+  font-display:optional;
+  font-synthesis:none;
+  src:url("fonts/Inter-latin-variable.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Manrope";
+  font-style:normal;
+  font-weight:600 800;
+  font-display:optional;
+  font-synthesis:none;
+  src:url("fonts/Manrope-latin-variable.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+body{margin:0;font-family:var(--caluler-font-body);font-variant-numeric:tabular-nums;font-optical-sizing:auto;font-synthesis:none;background:var(--bg);color:var(--text)}
 a{text-decoration:none;color:inherit}
 .container{width:min(1180px,92%);margin:auto}
 .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--secondary),var(--accent));display:grid;place-items:center;color:white;font-weight:900}
@@ -602,7 +628,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--secondary);box-shadow
 .page-hero .tool-category{display:inline-flex;align-items:center;width:max-content;max-width:100%;white-space:normal;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);padding:8px 13px;font-size:12px;line-height:1.35}
 .calculator h2{font-size:30px;line-height:1.25;font-weight:750;letter-spacing:-.45px;margin:0 0 24px;display:flex;align-items:center;gap:12px}
 .related{display:flex;flex-direction:column;gap:10px}
-.related a{display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:15px;background:#F8FAFC;border:1px solid var(--border);font-family:Inter,Arial,Helvetica,sans-serif;font-size:16px;line-height:1.35;font-weight:650;letter-spacing:-.15px;color:#0F172A;transition:background .18s,border-color .18s,color .18s}
+.related a{display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:15px;background:#F8FAFC;border:1px solid var(--border);font-family:var(--caluler-font-body);font-size:16px;line-height:1.35;font-weight:650;letter-spacing:-.15px;color:#0F172A;transition:background .18s,border-color .18s,color .18s}
 .related a:hover{background:#EFF6FF;border-color:#BFDBFE;color:var(--secondary)}
 .related-icon{display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;font-size:18px}
 .sidebar-browse{margin:14px 0 0;font-size:14px;font-weight:650;color:var(--secondary)}
@@ -921,6 +947,7 @@ body { top: 0 !important; }
   height: 52px !important;
   max-width: 176px !important;
   width: auto !important;
+  aspect-ratio: 100 / 19;
   object-fit: contain !important;
   background: transparent !important;
   background-color: transparent !important;
@@ -2764,7 +2791,7 @@ body.dark-mode #advancedCalculator .calc-key.sign {
     border-radius: 12px !important;
     background: #eff5ff !important;
     color: #214e86 !important;
-    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-family: var(--caluler-font-body) !important;
     font-size: 15px !important;
     font-weight: 750 !important;
     letter-spacing: .025em !important;
@@ -2821,7 +2848,7 @@ body.dark-mode #advancedCalculator .calc-key.sign {
   background: var(--card, #fff) !important;
   color: var(--text, #183252) !important;
   box-shadow: 0 3px 12px rgba(30, 60, 100, .08) !important;
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: 13px !important;
   font-weight: 800 !important;
   letter-spacing: .035em !important;
@@ -2898,7 +2925,7 @@ body.dark-mode #advancedCalculator .calc-key.sign {
   border-radius: 10px !important;
   background: transparent !important;
   color: var(--text, #183252) !important;
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: 15px !important;
   font-weight: 650 !important;
   letter-spacing: .02em !important;
@@ -2947,7 +2974,7 @@ body.dark-mode #advancedCalculator .calc-key.sign {
   display: inline-flex !important;
   min-width: 0 !important;
   max-width: 180px !important;
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
 }
 
 .caluler-language-trigger {
@@ -2964,7 +2991,7 @@ body.dark-mode #advancedCalculator .calc-key.sign {
   border-radius: 11px !important;
   background: var(--bg, #f8fafc) !important;
   color: var(--text, #152943) !important;
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   cursor: pointer !important;
@@ -3045,7 +3072,7 @@ body.dark-mode #advancedCalculator .calc-key.sign {
   border-radius: 8px !important;
   background: transparent !important;
   color: var(--text, #152943) !important;
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
   text-align: left !important;
@@ -3138,7 +3165,7 @@ body.dark-mode #advancedCalculator .calc-key.sign {
     border-radius: 10px !important;
     background: #eff5ff !important;
     color: #214e86 !important;
-    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-family: var(--caluler-font-body) !important;
     font-size: 14px !important;
     font-weight: 750 !important;
     text-decoration: none !important;
@@ -3189,7 +3216,7 @@ body.dark-mode #advancedCalculator .calc-key.sign {
 .caluler-home-tool-search input,
 .caluler-home-tool-search button,
 #advancedCalculator .calc-mode-tab {
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
 }
 
 .caluler-home-tool-search button[type="submit"] {
@@ -3571,14 +3598,14 @@ html.dark-mode .caluler-utility-controls .caluler-language-label::before {
 
 /* Search Tools: polished medium-bold typography. */
 .caluler-home-tool-search button[type="submit"] {
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-weight: 650 !important;
   letter-spacing: .01em !important;
 }
 
 /* Basic and Scientific tabs: cleaner, less heavy labels. */
 #advancedCalculator .calc-mode-tab {
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-weight: 600 !important;
   letter-spacing: .01em !important;
 }
@@ -3594,7 +3621,7 @@ html.dark-mode .caluler-utility-controls .caluler-language-label::before {
 
 /* Match the label weight with the Basic/Scientific tabs. */
 #advancedCalculator .calc-extra-tools-menu > summary {
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
   letter-spacing: .01em !important;
@@ -3673,7 +3700,7 @@ html body .caluler-free-tools-badge-v13 {
 /* All result containers: balanced, readable typography.
    Existing backgrounds, borders and text colours are preserved. */
 html body :is([id*="result" i], [class*="result" i]):not(input):not(textarea):not(select):not(button):not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: clamp(17px, 1.2vw, 20px) !important;
   font-weight: 600 !important;
   line-height: 1.5 !important;
@@ -3682,7 +3709,7 @@ html body :is([id*="result" i], [class*="result" i]):not(input):not(textarea):no
 
 /* Result labels and calculated values nested inside result boxes. */
 html body :is([id*="result" i], [class*="result" i]):not(input):not(textarea):not(select):not(button) :is(strong, b, span, p, output, small, em) {
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: inherit !important;
   font-weight: 600 !important;
   line-height: inherit !important;
@@ -3996,12 +4023,12 @@ svg.health-diagram-illustration[role="img"] {
   border-radius: 16px;
   background: #0b1a2a;
   overflow: hidden;
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: var(--caluler-font-body);
   text-rendering: geometricPrecision;
   shape-rendering: geometricPrecision;
 }
 svg.health-diagram-illustration[role="img"] text {
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
 }
 @media (max-width: 600px) {
   svg.health-diagram-illustration[role="img"] {
@@ -4020,12 +4047,12 @@ svg.health-diagram-illustration[role="img"] {
   box-sizing: border-box;
   border-radius: 16px;
   background: #0b1a2a;
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: var(--caluler-font-body);
   text-rendering: geometricPrecision;
   shape-rendering: geometricPrecision;
 }
 svg.health-diagram-illustration[role="img"] text {
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: var(--caluler-font-body);
 }
 .health-diagram-section {
   margin-top: 18px;
@@ -4874,7 +4901,7 @@ html[lang^="ar"] img {
   width: 100% !important;
   max-width: 100% !important;
   min-width: 0 !important;
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
 }
 
 .caluler-global-search-form {
@@ -8338,7 +8365,7 @@ html body .tools-directory-page .tools-grid > a.tool-card .tool-category {
     width: max-content !important;
     max-width: 100% !important;
 
-    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-family: var(--caluler-font-body) !important;
     font-size: 10px !important;
     font-style: normal !important;
     font-weight: 600 !important;
@@ -8380,7 +8407,7 @@ body.dark-mode .tools-directory-page .tools-grid > a.tool-card .tool-category {
 
 :root[data-theme="dark"] .tools-directory-page .tools-grid > a.tool-card .tool-category,
 body.dark-mode .tools-directory-page .tools-grid > a.tool-card .tool-category {
-    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-family: var(--caluler-font-body) !important;
     font-weight: 600 !important;
     letter-spacing: .025em !important;
     text-shadow: none !important;
@@ -8393,7 +8420,7 @@ body.dark-mode .tools-directory-page .tools-grid > a.tool-card .tool-category {
 /* Calculator titles: clean Inter typography. */
 html body .tools-directory-page .tools-grid > a.tool-card > h3,
 html body .tools-directory-page .tools-grid > .tool-card > h3 {
-    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-family: Inter, var(--caluler-font-body) !important;
     font-weight: 600 !important;
     letter-spacing: -0.012em !important;
     text-shadow: none !important;
@@ -8403,7 +8430,7 @@ html body .tools-directory-page .tools-grid > .tool-card > h3 {
 /* Calculator descriptions: lighter, readable typography. */
 html body .tools-directory-page .tools-grid > a.tool-card > p,
 html body .tools-directory-page .tools-grid > .tool-card > p {
-    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-family: Inter, var(--caluler-font-body) !important;
     font-weight: 400 !important;
     letter-spacing: -0.005em !important;
     font-synthesis: none !important;
@@ -8412,7 +8439,7 @@ html body .tools-directory-page .tools-grid > .tool-card > p {
 /* Dark Mode: same title and description weights as Light Mode. */
 html:root[data-theme="dark"] body .tools-directory-page .tools-grid > a.tool-card > h3,
 body.dark-mode .tools-directory-page .tools-grid > a.tool-card > h3 {
-    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-family: Inter, var(--caluler-font-body) !important;
     font-weight: 600 !important;
     letter-spacing: -0.012em !important;
     text-shadow: none !important;
@@ -8420,7 +8447,7 @@ body.dark-mode .tools-directory-page .tools-grid > a.tool-card > h3 {
 
 html:root[data-theme="dark"] body .tools-directory-page .tools-grid > a.tool-card > p,
 body.dark-mode .tools-directory-page .tools-grid > a.tool-card > p {
-    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    font-family: Inter, var(--caluler-font-body) !important;
     font-weight: 400 !important;
     letter-spacing: -0.005em !important;
 }
@@ -9503,7 +9530,7 @@ html body #advancedCalculator .calc-mode-tab {
   border-radius: 9px !important;
   background: transparent !important;
   color: #46617f !important;
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
   letter-spacing: 0 !important;
@@ -9864,7 +9891,7 @@ html body #advancedCalculator .calc-mode-tab {
   border-radius: 10px !important;
   background: transparent !important;
   color: #46617f !important;
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: 11.5px !important;
   font-weight: 600 !important;
   letter-spacing: 0 !important;
@@ -10023,7 +10050,7 @@ html body #advancedCalculator .calc-mode-tab {
   border-radius: 8px !important;
   background: transparent !important;
   color: #46617f !important;
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: 11px !important;
   font-weight: 650 !important;
   letter-spacing: 0 !important;
@@ -10197,7 +10224,7 @@ html body #advancedCalculator[data-mode="scientific"] .calc-extra-tools-menu {
 
 html body #advancedCalculator[data-mode="scientific"] .calc-extra-tools-menu > summary {
   color: #0b537e !important;
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: 12px !important;
   font-weight: 650 !important;
   letter-spacing: .005em !important;
@@ -10876,7 +10903,7 @@ html body > nav.nav .caluler-language-menu {
 /* Same clearer, softer label in Basic and Scientific modes. Keep existing theme colors. */
 html body #advancedCalculator[data-mode="basic"] .calc-extra-tools-menu > summary,
 html body #advancedCalculator[data-mode="scientific"] .calc-extra-tools-menu > summary {
-  font-family: "Segoe UI", Arial, sans-serif !important;
+  font-family: var(--caluler-font-body) !important;
   font-size: 16px !important;
   font-weight: 500 !important;
   line-height: 1.4 !important;
@@ -14340,3 +14367,376 @@ body.dark-mode .home-page .popular-calculators .popular-card:focus-visible .popu
 }
 /* END CALULER-HOMEPAGE-POPULAR-LINK-TYPOGRAPHY-V1 */
 
+
+/* CALULER-VISIBLE-INPUT-PAIRS-V1: matched column widths; odd/even placement retained. */
+@media (min-width:641px) {
+  html:root body[data-caluler-category] .calculator .form-grid[data-caluler-input-layout],
+  html:root body[data-caluler-category] .caluler-date-inputs .form-grid[data-caluler-input-layout] {
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    grid-template-areas:none!important;
+    grid-auto-flow:row!important;
+  }
+  html:root body[data-caluler-category] .calculator .form-grid[data-caluler-input-layout] {
+    width:100%!important;
+    max-width:680px!important;
+    margin-inline:auto!important;
+  }
+  html:root body[data-caluler-category] .calculator .form-grid[data-caluler-input-layout] > [data-caluler-input-field],
+  html:root body[data-caluler-category] .caluler-date-inputs .form-grid[data-caluler-input-layout] > [data-caluler-input-field] {
+    grid-area:auto!important;
+    grid-column:auto / span 2!important;
+    min-width:0!important;
+    width:100%!important;
+    max-width:100%!important;
+    justify-self:stretch!important;
+  }
+  html:root body[data-caluler-category] .calculator .form-grid[data-caluler-input-layout] > [data-caluler-input-first],
+  html:root body[data-caluler-category] .caluler-date-inputs .form-grid[data-caluler-input-layout] > [data-caluler-input-first] {
+    grid-column:2 / span 2!important;
+  }
+  html:root body[data-caluler-category] .calculator [data-caluler-single-input] {
+    width:calc(25% - 29px)!important;
+    max-width:calc(25% - 29px)!important;
+    margin-inline:auto!important;
+  }
+  html:root body[data-caluler-category] .caluler-date-inputs [data-caluler-single-input] {
+    width:calc((100% - 16px)/2)!important;
+    max-width:calc((100% - 16px)/2)!important;
+    margin-inline:auto!important;
+  }
+}
+/* END CALULER-VISIBLE-INPUT-PAIRS-V1 */
+@media (max-width:760px) {
+  html:root body[data-caluler-category] .calculator .form-grid[data-caluler-input-layout],
+  html:root body[data-caluler-category] .caluler-date-inputs .form-grid[data-caluler-input-layout] {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    max-width:100%!important;
+    grid-template-areas:none!important;
+  }
+  html:root body[data-caluler-category] .calculator .form-grid[data-caluler-input-layout] > [data-caluler-input-field],
+  html:root body[data-caluler-category] .caluler-date-inputs .form-grid[data-caluler-input-layout] > [data-caluler-input-field] {
+    grid-area:auto!important;
+    grid-column:1!important;
+    min-width:0!important;
+    width:100%!important;
+    max-width:100%!important;
+  }
+  html:root body[data-caluler-category] .calculator [data-caluler-single-input],
+  html:root body[data-caluler-category] .caluler-date-inputs [data-caluler-single-input] {
+    width:100%!important;
+    max-width:100%!important;
+    margin-inline:0!important;
+  }
+}
+/* CALULER-DIAGRAM-INPUT-GROUP-VERTICAL-CENTER-V1 */
+@media (min-width:1200px) {
+  html:root body[data-caluler-category] .calculator:has(> :is(.finance-live-diagram,.health-tool-diagram,.chemistry-diagram)) > :is(form,.caluler-health-form,.chem-inputs) {
+    align-self:center!important;
+  }
+  html:root[data-caluler-finance-font="true"] body[data-caluler-category="Finance Calculators"] .tool-layout > main > .calculator.emi-action-layout:has(> .finance-live-diagram) > .form-grid,
+  html:root[data-caluler-finance-font="true"] body[data-caluler-category="Finance Calculators"] .tool-layout > main > .calculator.emi-action-layout:has(> .finance-live-diagram) > .emi-action-row {
+    align-self:center!important;
+  }
+}
+/* END CALULER-DIAGRAM-INPUT-GROUP-VERTICAL-CENTER-V1 */
+
+/* CALULER-PILOT-FORM-CONTROL-SIZE-V1: match approved force-wire controls. */
+@media (min-width:761px) {
+  html:root body[data-caluler-category] .calculator .form-grid[data-caluler-input-layout] > [data-caluler-input-field] {
+    width:85%!important;
+    max-width:100%!important;
+    justify-self:center!important;
+  }
+  html:root body[data-caluler-category] .calculator [data-caluler-single-input] {
+    width:85%!important;
+    max-width:85%!important;
+    margin-inline:auto!important;
+  }
+}
+html:root body[data-caluler-category] .calculator :is(.form-grid[data-caluler-input-layout] > [data-caluler-input-field],[data-caluler-single-input]) :is(input:not([readonly]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]),select:not(.caluler-custom-select-source),.caluler-custom-select-trigger) {
+  box-sizing:border-box!important;
+  min-height:40px!important;
+  height:40px!important;
+  padding-block:7px!important;
+}
+html:root body[data-caluler-category] .calculator > button.btn:first-of-type:is(#calculateBtn,[type="submit"]),
+html:root body[data-caluler-category] .calculator > form > button.btn:first-of-type:is(#calculateBtn,[type="submit"]),
+html:root body[data-caluler-category] .calculator > .form-grid > button.btn:is(#calculateBtn,[type="submit"]),
+html:root body[data-caluler-category] .calculator > form > .form-grid > button.btn:is(#calculateBtn,[type="submit"]),
+html:root body[data-caluler-category] .calculator .phys-form > #calculateBtn {
+  box-sizing:border-box!important;
+  width:min(190px,100%)!important;
+  min-height:44px!important;
+  height:44px!important;
+  padding:7px 12px!important;
+  margin-inline:auto!important;
+}
+/* END CALULER-PILOT-FORM-CONTROL-SIZE-V1 */
+
+/* CALULER-DIAGRAM-NUMERIC-REGION-CURSOR-V1: override page-local help cursors only on diagram value targets. */
+body[data-caluler-category="Finance Calculators"] .finance-live-diagram [data-caluler-value-label],
+body[data-caluler-category="Finance Calculators"] [data-premium-finance] svg [data-caluler-value-label],
+body[data-caluler-category="Finance Calculators"] #inflation-snapshot [data-caluler-value-label],
+body[data-caluler-category="Finance Calculators"] #ownership-tower g[tabindex],
+body[data-caluler-category="Chemistry"] .chemistry-diagram [tabindex],
+body[data-caluler-category="Mathematics"] .math-diagram .math-hoverable,
+.phys-diagram .phys-interactive,
+.health-premium-panel .health-interactive,
+.ee-panel .ee-interactive,
+.ee-lc-panel .ee-lc-wave-marker {
+  cursor:pointer!important;
+}
+/* END CALULER-DIAGRAM-NUMERIC-REGION-CURSOR-V1 */
+
+/* CALULER-GLOBAL-CALCULATE-BUTTON-STANDARD-V1
+   Match Tip Calculator's compact primary action across active calculator tools.
+   Only the first primary Calculate control is targeted; secondary/diagram actions are excluded. */
+html:root body[data-caluler-category] .calculator > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category] .calculator > form > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category] .calculator .biz-diagram-inputs > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category] .calculator > form > input[type="submit"]:first-of-type,
+html:root body[data-caluler-category] .calculator > .form-grid > button.btn[aria-label^="Calculate"]:not(.secondary),
+html:root body[data-caluler-category] .calculator > .form-grid > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category] .calculator > .edu-input-group > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category] .calculator > .chem-inputs > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category] .calculator.emi-action-layout > .emi-action-row > #amCalculateBtn,
+html:root body[data-caluler-category] .calculator button#calculateBtn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: min(190px, 100%) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 7px 12px !important;
+    margin: 24px auto 0 !important;
+    border-radius: 14px !important;
+    font-size: 15.5px !important;
+    font-weight: 650 !important;
+    line-height: 1.35 !important;
+    background: var(--caluler-brand-gradient) !important;
+    color: #fff !important;
+    border-color: rgba(255,255,255,.18) !important;
+    box-shadow: 0 7px 18px rgba(17,111,159,.20) !important;
+}
+
+html:root body[data-caluler-category] .calculator > button.btn:first-of-type:not(.secondary):hover:not(:disabled),
+html:root body[data-caluler-category] .calculator > form > button.btn:first-of-type:not(.secondary):hover:not(:disabled),
+html:root body[data-caluler-category] .calculator .biz-diagram-inputs > button.btn:first-of-type:not(.secondary):hover:not(:disabled),
+html:root body[data-caluler-category] .calculator > form > input[type="submit"]:first-of-type:hover:not(:disabled),
+html:root body[data-caluler-category] .calculator > .form-grid > button.btn[aria-label^="Calculate"]:not(.secondary):hover:not(:disabled),
+html:root body[data-caluler-category] .calculator > .form-grid > button.btn:first-of-type:not(.secondary):hover:not(:disabled),
+html:root body[data-caluler-category] .calculator > .edu-input-group > button.btn:first-of-type:not(.secondary):hover:not(:disabled),
+html:root body[data-caluler-category] .calculator > .chem-inputs > button.btn:first-of-type:not(.secondary):hover:not(:disabled),
+html:root body[data-caluler-category] .calculator.emi-action-layout > .emi-action-row > #amCalculateBtn:hover:not(:disabled) {
+    background: linear-gradient(100deg, var(--caluler-brand-secondary), var(--caluler-brand-primary)) !important;
+    box-shadow: 0 9px 20px rgba(17,111,159,.24) !important;
+}
+
+html:root body[data-caluler-category] .calculator > button.btn:first-of-type:not(.secondary):focus-visible,
+html:root body[data-caluler-category] .calculator > form > button.btn:first-of-type:not(.secondary):focus-visible,
+html:root body[data-caluler-category] .calculator .biz-diagram-inputs > button.btn:first-of-type:not(.secondary):focus-visible,
+html:root body[data-caluler-category] .calculator > form > input[type="submit"]:first-of-type:focus-visible,
+html:root body[data-caluler-category] .calculator > .form-grid > button.btn[aria-label^="Calculate"]:not(.secondary):focus-visible,
+html:root body[data-caluler-category] .calculator > .form-grid > button.btn:first-of-type:not(.secondary):focus-visible,
+html:root body[data-caluler-category] .calculator > .edu-input-group > button.btn:first-of-type:not(.secondary):focus-visible,
+html:root body[data-caluler-category] .calculator > .chem-inputs > button.btn:first-of-type:not(.secondary):focus-visible,
+html:root body[data-caluler-category] .calculator.emi-action-layout > .emi-action-row > #amCalculateBtn:focus-visible {
+    outline: 3px solid var(--caluler-brand-accent) !important;
+    outline-offset: 3px !important;
+}
+
+@media (max-width: 768px) {
+    html:root body[data-caluler-category] .calculator > button.btn:first-of-type:not(.secondary),
+    html:root body[data-caluler-category] .calculator > form > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category] .calculator .biz-diagram-inputs > button.btn:first-of-type:not(.secondary),
+    html:root body[data-caluler-category] .calculator > form > input[type="submit"]:first-of-type,
+    html:root body[data-caluler-category] .calculator > .form-grid > button.btn[aria-label^="Calculate"]:not(.secondary),
+html:root body[data-caluler-category] .calculator > .form-grid > button.btn:first-of-type:not(.secondary),
+    html:root body[data-caluler-category] .calculator > .edu-input-group > button.btn:first-of-type:not(.secondary),
+    html:root body[data-caluler-category] .calculator > .chem-inputs > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category] .calculator.emi-action-layout > .emi-action-row > #amCalculateBtn,
+html:root body[data-caluler-category] .calculator button#calculateBtn {
+        padding: 7px 12px !important;
+        font-size: 16px !important;
+    }
+}
+/* Grouped Calculate controls retain the single parent gutter. */
+html:root body[data-caluler-category] .calculator > .form-grid > button.btn[aria-label^="Calculate"]:not(.secondary) {
+    margin: 0 auto !important;
+}/* END CALULER-GLOBAL-CALCULATE-BUTTON-STANDARD-V1 */
+
+/* CALULER-CALCULATOR-CONTROL-SIZING-FINAL-V1
+   Keep the form grid at the pilot's full-width capped model, then size each field
+   within its own paired column. Higher specificity defeats later master/page rules. */
+@media (min-width:761px) {
+  html:root body[data-caluler-category][data-caluler-category] .calculator .form-grid[data-caluler-input-layout] > [data-caluler-input-field],
+  html:root body[data-caluler-category][data-caluler-category] .calculator [data-caluler-single-input],
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs[data-field-count="3"][data-field-count="3"] .form-grid > .field {
+    width:85%!important;
+    max-width:100%!important;
+    justify-self:center!important;
+    margin-inline:auto!important;
+  }
+}
+html:root body[data-caluler-category][data-caluler-category] .calculator > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category][data-caluler-category] .calculator > form > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category][data-caluler-category] .calculator > .form-grid > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category][data-caluler-category] .calculator > .form-grid > button.btn[aria-label^="Calculate"]:not(.secondary),
+html:root body[data-caluler-category][data-caluler-category] .calculator > form > .form-grid > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category][data-caluler-category] .calculator > form > input[type="submit"]:first-of-type,
+html:root body[data-caluler-category][data-caluler-category] .calculator .biz-diagram-inputs > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category][data-caluler-category] .calculator .edu-input-group > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category][data-caluler-category] .calculator > .chem-inputs > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category="Health Calculators"][data-caluler-category="Health Calculators"] .calculator.caluler-health-layout > .caluler-health-form > button.btn:first-of-type:not(.secondary),
+html:root body[data-caluler-category][data-caluler-category] .calculator.emi-action-layout > .emi-action-row > #amCalculateBtn,
+html:root body[data-caluler-category][data-caluler-category] .calculator :is(#calculateBtn,#calcBtn,#amCalculateBtn,#ohmsCalculate) {
+  box-sizing:border-box!important;
+  width:min(190px,100%)!important;
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:44px!important;
+  height:44px!important;
+}
+html:root body[data-caluler-category][data-caluler-category] .calculator :is(.form-grid[data-caluler-input-layout] > [data-caluler-input-field],[data-caluler-single-input]) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]),select:not(.caluler-custom-select-source),.caluler-custom-select-trigger) {
+  box-sizing:border-box!important;
+  min-height:40px!important;
+  height:40px!important;
+}
+/* END CALULER-CALCULATOR-CONTROL-SIZING-FINAL-V1 */
+
+/* Global premium type system for shared pages and calculator controls. */
+html body :is(h1,h2,h3,h4) {
+  font-family:var(--caluler-font-heading);
+  font-synthesis:none;
+  font-stretch:normal;
+  letter-spacing:normal!important;
+}
+html body .hero :is(h1,h2,h3,h4),
+html body .section-title :is(h1,h2,h3,h4),
+html body .content-box :is(h1,h2,h3,h4),
+html body .calculator :is(h1,h2,h3,h4) {
+  font-family:var(--caluler-font-heading)!important;
+  font-synthesis:none;
+  font-stretch:normal;
+  letter-spacing:normal!important;
+}
+html body :is(button,input,select,textarea) {
+  font-family:var(--caluler-font-body);
+  font-synthesis:none;
+}
+html body :is(input[type="number"],output,.result,.finance-result-item strong) {
+  font-variant-numeric:tabular-nums;
+}
+
+/* CALULER-DIAGRAM-HEADER-NEUTRAL-SURFACE-V1: scope header surfaces to exported diagram panels only. */
+html:root body[data-caluler-category] .calculator
+  .caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel
+  > :is(.caluler-diagram-export-heading,.caluler-diagram-export-header,.biz-diagram-heading,.edu-heading,.chem-heading,.premium-diagram-heading,.caluler-date-diagram__head,header,h1,h2,h3,h4,h5,h6) {
+  color:var(--text,#0F172A)!important;
+  background:var(--card,#FFFFFF)!important;
+  background-image:none!important;
+}
+html:root body[data-caluler-category] .calculator
+  .caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel
+  .caluler-diagram-export-header {
+  color:var(--text,#0F172A)!important;
+  background:var(--card,#FFFFFF)!important;
+  background-image:none!important;
+}
+html:root body[data-caluler-category] .calculator
+  .caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel
+  .caluler-diagram-export-header :is(h1,h2,h3,h4,h5,h6,p,[class*="subtitle"],[class*="preview"],[role="status"]) {
+  color:var(--text,#0F172A)!important;
+}
+html:root body[data-caluler-category] .calculator
+  .caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel
+  .caluler-diagram-export-header .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) {
+  color:var(--caluler-brand-primary,#116F9F)!important;
+}
+:is(html[data-theme="dark"] body[data-caluler-category],body.dark-mode[data-caluler-category]) .calculator
+  .caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel
+  .caluler-diagram-export-header .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) {
+  color:var(--caluler-brand-accent,#58D9FF)!important;
+}
+html:root body[data-caluler-category] .calculator
+  .caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel.caluler-diagram-export-panel
+  > header.biz-diagram-heading::after {
+  display:none!important;
+}
+/* Date/time diagrams use a page-local toolbar and are not registered with the shared exporter. */
+html:root body[data-caluler-category] .calculator.caluler-date-workspace
+  > .caluler-date-diagram > .caluler-date-diagram__head {
+  color:var(--text,#0F172A)!important;
+  background:var(--card,#FFFFFF)!important;
+  background-image:none!important;
+}
+html:root body[data-caluler-category] .calculator.caluler-date-workspace
+  > .caluler-date-diagram > .caluler-date-diagram__head
+  .caluler-date-diagram__heading :is(h2,p,.caluler-date-diagram__status) {
+  color:var(--text,#0F172A)!important;
+}
+html:root body[data-caluler-category] .calculator.caluler-date-workspace
+  > .caluler-date-diagram > .caluler-date-diagram__head .caluler-date-diagram__actions button {
+  color:var(--caluler-brand-primary,#116F9F)!important;
+}
+:is(html[data-theme="dark"] body[data-caluler-category],body.dark-mode[data-caluler-category]) .calculator.caluler-date-workspace
+  > .caluler-date-diagram > .caluler-date-diagram__head .caluler-date-diagram__actions button {
+  color:var(--caluler-brand-accent,#58D9FF)!important;
+}
+html:root body[data-caluler-category] .calculator.caluler-date-workspace
+  > .caluler-date-diagram > .caluler-date-diagram__head .caluler-date-diagram__actions button:hover {
+  border-color:rgba(17,111,159,.22)!important;
+  background:rgba(17,111,159,.08)!important;
+}
+html:root body[data-caluler-category] .calculator.caluler-date-workspace
+  > .caluler-date-diagram > .caluler-date-diagram__head .caluler-date-diagram__actions button:focus-visible {
+  outline:2px solid var(--caluler-brand-accent,#58D9FF)!important;
+  outline-offset:2px!important;
+}
+/* END CALULER-DIAGRAM-HEADER-NEUTRAL-SURFACE-V1 */
+
+/* CALULER-SHARED-FOOTER-BUSINESS-EMAIL-V1 */
+html:root body footer.footer .footer-brand > .footer-business-email {
+  margin: 12px 0 16px !important;
+  line-height: 1.45 !important;
+}
+html:root body footer.footer .footer-business-email a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  color: #e8f5fb !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  overflow-wrap: anywhere;
+  text-decoration: none !important;
+}
+html:root body footer.footer .footer-business-email a:hover,
+html:root body footer.footer .footer-business-email a:focus-visible {
+  color: #58d9ff !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+.footer-business-email__icon {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 600px) {
+  html:root body footer.footer .footer-brand > .footer-business-email { margin: 10px 0 14px !important; }
+  html:root body footer.footer .footer-business-email a { font-size: 14px !important; }
+}
+/* END CALULER-SHARED-FOOTER-BUSINESS-EMAIL-V1 */

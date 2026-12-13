@@ -5,11 +5,31 @@
 <!-- CALULER-MASTER-DESIGN-V1-PAGE-END -->
 
 <script type="application/ld+json" id="caluler-page-seo">{"@context":"https://schema.org","@type":"WebPage","@id":"https://caluler.work/tools/molecular-weight-calculator.html#webpage","url":"https://caluler.work/tools/molecular-weight-calculator.html","name":"Molecular Weight Calculator | Caluler","description":"Calculate total molar mass from number of atoms and atomic mass for a single element. Use this free online tool with instant results and formula guidance.","inLanguage":"en","isPartOf":{"@id":"https://caluler.work/#website"}}</script>
+<style id="chemistry-diagram-style">
+.chemistry-diagram { min-width:0; margin-top:20px; padding:16px; border:1px solid var(--border); border-radius:16px; background:var(--card); }
+.chemistry-diagram .chem-heading { min-height:40px; padding-inline-end:100px; }
+.chemistry-diagram h3 { margin:0; color:var(--text); font-size:1.05rem; line-height:1.4; }
+.chemistry-diagram .chem-helper { color:var(--muted); font-size:.8rem; }
+.chemistry-diagram .chem-svg { display:block; width:100%; height:auto; max-width:480px; margin:auto; }
+.chemistry-diagram .chem-note { margin:4px 0 0; color:var(--muted); font-size:.8rem; line-height:1.4; }
+.chemistry-diagram [tabindex] { cursor:help; -webkit-tap-highlight-color:transparent; }
+.chemistry-diagram [tabindex]:focus-visible { outline:2px solid var(--caluler-brand-accent); }
+.chem-error { color:var(--text); font-size:.9rem; line-height:1.5; }
+.chem-tooltip { position:fixed; z-index:10000; max-width:min(320px,calc(100vw - 16px)); padding:8px 11px; border:2px solid var(--chem-tooltip-color,var(--caluler-brand-accent)); border-left-width:5px; border-radius:9px; background:var(--card); color:var(--text); font-size:13px; overflow-wrap:anywhere; pointer-events:none; }
+.chem-tooltip-point { position:fixed; z-index:10001; width:14px; height:14px; box-sizing:border-box; transform:translate(-50%,-50%); border:2px solid var(--chem-tooltip-color,var(--caluler-brand-accent)); border-radius:50%; background:var(--card); box-shadow:0 0 0 2px color-mix(in srgb,var(--card) 70%,transparent); pointer-events:none; }
+.chem-inputs > #calculateBtn { display:block; margin:24px auto 0; }
+@media(min-width:1200px) {
+  html:root body[data-caluler-category="Chemistry"] .calculator.chem-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:start; }
+  .chem-layout > .chem-inputs { grid-column:1; grid-row:1; }
+  .chem-layout > .chemistry-diagram { grid-column:2; grid-row:1; margin-top:0; }
+  .chem-layout > :not(.chem-inputs):not(.chemistry-diagram) { grid-column:1 / -1; }
+}
+</style>
 </head><body data-caluler-category="Chemistry"><nav class="nav" aria-label="Primary navigation"><div class="container nav-inner"><a class="logo" href="../index.html" aria-label="Caluler home"><img src="../assets/caluler-logo.webp" alt="Caluler" class="logo-nav"></a><div class="caluler-utility-controls notranslate" translate="no" aria-label="Website settings"><button type="button" class="caluler-theme-toggle" id="calulerThemeToggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙</button><label class="caluler-language-label" for="calulerLanguage">Language</label><select id="calulerLanguage" class="caluler-language-select notranslate" translate="no" aria-label="Choose website language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="nl">Nederlands</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="fa">فارسی</option><option value="ta">தமிழ்</option></select></div><div id="google_translate_element" class="caluler-google-translate notranslate" translate="no" aria-hidden="true"></div><button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button">☰</button><div class="nav-links" id="mobileMenu" data-mobile-menu data-open="false"><a href="../tools.html">Tools</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></div></div></nav><section class="page-hero"><div class="container"><h1><span class="caluler-page-title-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true" data-caluler-icon="atom" data-lucide-icon="atom"><circle cx="12" cy="12" r="1" />
   <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z" />
   <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z" /></svg></span> Molecular Weight Calculator</h1><p>Calculate total molar mass from number of atoms and atomic mass for a single element.</p></div></section>
 <div class="caluler-hero-ad-space" role="complementary" aria-label="Advertisement">Advertisement</div>
-<section class="section"><div class="container tool-layout"><main><div class="calculator"><div class="form-grid"><div class="field"><label for="v0">Atom count <span class="unit">(atoms)</span></label><input id="v0" type="number" step="any" inputmode="decimal" required></div><div class="field"><label for="v1">Atomic molar mass <span class="unit">(g/mol)</span></label><input id="v1" type="number" step="any" inputmode="decimal" required></div></div><button class="btn" id="calculateBtn" type="button">Calculate</button><div class="result" id="calcResult" aria-live="polite">Enter your values to calculate.</div></div><div class="ad-slot">Advertisement</div><div class="content-box"><h2>Formula and method</h2><p>Calculate total molar mass from number of atoms and atomic mass for a single element.</p><p></p><h3>How to use</h3><ol><li>Use the fields labelled: Atom count (atoms), Atomic molar mass (g/mol). Enter valid values or choose required options, following the units and optional-field notes shown beside each field.</li><li>Select Calculate to run Molecular Weight Calculator and display the result.</li><li>Check the result and units, then compare the output with the formula or method notes before applying the result.</li></ol><h3>Important note</h3><p>Educational estimates may use idealized assumptions. For electrical, engineering, health, financial or religious decisions, verify inputs and consult an appropriate qualified source where needed.</p><p><a href="../tools.html">Browse all Caluler calculators</a></p><section class="tool-faq" aria-labelledby="faq-heading"><h3 id="faq-heading">Frequently Asked Questions</h3><details><summary>What does the Molecular Weight Calculator do?</summary><p>Calculate total molar mass from number of atoms and atomic mass for a single element. It is part of Caluler’s Chemistry collection.</p></details><details><summary>How do I use this tool?</summary><p>For Molecular Weight Calculator, use the fields labelled: Atom count (atoms), Atomic molar mass (g/mol). Enter valid values in the displayed units, choose any required options, and select Calculate to view the result.</p></details><details><summary>Are the results saved or sent anywhere?</summary><p>The calculation is designed to run in your browser. Avoid entering private or sensitive information into any online tool unless you have reviewed the site’s privacy information.</p></details><details><summary>What should I check if the result looks wrong?</summary><p>For Molecular Weight Calculator, check these fields: Atom count (atoms), Atomic molar mass (g/mol). Confirm required values are valid, selected options are correct and units match the labels. Then compare the result with the formula or method notes.</p></details></section></div></main><aside class="tool-sidebar"><div class="sidebar-box"><h3>Related Tools</h3><div class="related"><a href="dilution-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true" data-caluler-icon="pipette" data-lucide-icon="pipette"><path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12" />
+<section class="section"><div class="container tool-layout"><main><div class="calculator chem-layout"><div class="chem-inputs"><div class="form-grid"><div class="field"><label for="v0">Atom count <span class="unit">(atoms)</span></label><input id="v0" type="number" step="any" inputmode="decimal" required></div><div class="field"><label for="v1">Atomic molar mass <span class="unit">(g/mol)</span></label><input id="v1" type="number" step="any" inputmode="decimal" required></div></div><button class="btn" id="calculateBtn" type="button">Calculate</button></div><p class="chem-error" role="alert" hidden></p><div class="result" id="calcResult" aria-live="polite">Enter your values to calculate.</div><section class="chemistry-diagram finance-tool-diagram" data-caluler-diagram-panel aria-labelledby="chem-heading"><div class="chem-heading"><h3 id="chem-heading">Atomic Composition</h3><span class="chem-helper">Updates on Calculate</span></div><div class="chem-items"></div><p class="chem-note">This calculator supplies one element contribution only. No element identity is available from these inputs.</p></section></div><div class="ad-slot">Advertisement</div><div class="content-box"><h2>Formula and method</h2><p>Calculate total molar mass from number of atoms and atomic mass for a single element.</p><p></p><h3>How to use</h3><ol><li>Use the fields labelled: Atom count (atoms), Atomic molar mass (g/mol). Enter valid values or choose required options, following the units and optional-field notes shown beside each field.</li><li>Select Calculate to run Molecular Weight Calculator and display the result.</li><li>Check the result and units, then compare the output with the formula or method notes before applying the result.</li></ol><h3>Important note</h3><p>Educational estimates may use idealized assumptions. For electrical, engineering, health, financial or religious decisions, verify inputs and consult an appropriate qualified source where needed.</p><p><a href="../tools.html">Browse all Caluler calculators</a></p><section class="tool-faq" aria-labelledby="faq-heading"><h3 id="faq-heading">Frequently Asked Questions</h3><details><summary>What does the Molecular Weight Calculator do?</summary><p>Calculate total molar mass from number of atoms and atomic mass for a single element. It is part of Caluler’s Chemistry collection.</p></details><details><summary>How do I use this tool?</summary><p>For Molecular Weight Calculator, use the fields labelled: Atom count (atoms), Atomic molar mass (g/mol). Enter valid values in the displayed units, choose any required options, and select Calculate to view the result.</p></details><details><summary>Are the results saved or sent anywhere?</summary><p>The calculation is designed to run in your browser. Avoid entering private or sensitive information into any online tool unless you have reviewed the site’s privacy information.</p></details><details><summary>What should I check if the result looks wrong?</summary><p>For Molecular Weight Calculator, check these fields: Atom count (atoms), Atomic molar mass (g/mol). Confirm required values are valid, selected options are correct and units match the labels. Then compare the result with the formula or method notes.</p></details></section></div></main><aside class="tool-sidebar"><div class="sidebar-box"><h3>Related Tools</h3><div class="related"><a href="dilution-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true" data-caluler-icon="pipette" data-lucide-icon="pipette"><path d="m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12" />
   <path d="m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z" />
   <path d="m2 22 .414-.414" /></svg></span><span>Dilution Calculator</span></a><a href="molarity-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true" data-caluler-icon="flask-conical" data-lucide-icon="flask-conical"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
   <path d="M6.453 15h11.094" />
@@ -40,6 +60,137 @@
 </svg>
 </span>
 </div></div><div class="footer-links"><h3>Explore</h3><a href="../tools.html">All 212 Tools</a><a href="../tools/age-calculator.html">Age Calculator</a><a href="../tools/bmi-calculator.html">BMI Calculator</a><a href="../tools/percentage-calculator.html">Percentage Calculator</a></div><div class="footer-links"><h3>Company &amp; Legal</h3><a href="../about.html">About Caluler</a><a href="../contact.html">Contact</a><a href="../disclaimer.html">Disclaimer</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms &amp; Conditions</a></div></div><div class="footer-bottom"><span>© 2026 Caluler. All rights reserved.</span><span class="footer-note">Free · Fast · Browser based · Mobile friendly</span></div></div></footer><script>
-(function(){const button=document.getElementById('calculateBtn');button.addEventListener('click',function(){const vals=[parseFloat(document.getElementById('v0').value),parseFloat(document.getElementById('v1').value)];if(vals.some(v=>!Number.isFinite(v))){document.getElementById('calcResult').textContent='Please enter valid numbers in every field.';return;}const [a,b,c,d,e,f]=vals;let result;try{result=(a*b);}catch(err){result=NaN;}if(typeof result==='number'&&!Number.isFinite(result)){document.getElementById('calcResult').textContent='Cannot calculate with these values. Check for zero denominators and valid inputs.';return;}let display=typeof result==='number'?Number(result.toPrecision(8)).toLocaleString(undefined,{maximumFractionDigits:8}):String(result);document.getElementById('calcResult').innerHTML='<strong>Result:</strong> '+display+' g/mol total contribution';});})();
+(function(){const button=document.getElementById('calculateBtn');function calculate(initial=false){const vals=[parseFloat(document.getElementById('v0').value),parseFloat(document.getElementById('v1').value)];if(vals.some(v=>!Number.isFinite(v))){if(initial)throw new Error('Please enter valid numbers in every field.');window.calulerChemistryDiagram.error('Please enter valid numbers in every field.');return;}const [a,b,c,d,e,f]=vals;let result;try{result=(a*b);}catch(err){result=NaN;}if(typeof result==='number'&&!Number.isFinite(result)){if(initial)throw new Error('Cannot calculate with these values. Check for zero denominators and valid inputs.');window.calulerChemistryDiagram.error('Cannot calculate with these values. Check for zero denominators and valid inputs.');return;}if(initial)return {values:vals,result};window.calulerChemistryDiagram.commit(vals,result);let display=typeof result==='number'?Number(result.toPrecision(8)).toLocaleString(undefined,{maximumFractionDigits:8}):String(result);document.getElementById('calcResult').innerHTML='<strong>Result:</strong> '+display+' g/mol total contribution';} window.calulerReadChemistry=()=>calculate(true);button.addEventListener('click',()=>calculate());})();
+</script>
+<script id="chemistry-diagram-script">
+(() => {
+  'use strict';
+  const panel=document.querySelector('.chemistry-diagram');
+  const items=panel.querySelector('.chem-items');
+  const errorBox=document.querySelector('.chem-error');
+  const host={};
+  let motion,active=null;
+  const tooltip=document.createElement('div');
+  tooltip.className='chem-tooltip';tooltip.hidden=true;tooltip.setAttribute('role','tooltip');
+  tooltip.setAttribute('aria-hidden','true');
+  tooltip.id='chem-value-tooltip';document.body.appendChild(tooltip);
+  const pointerMarker=document.createElement('span');pointerMarker.className='chem-tooltip-point';pointerMarker.hidden=true;pointerMarker.setAttribute('aria-hidden','true');document.body.appendChild(pointerMarker);
+  const fmt=value=>Math.abs(value)>=1e7||(value!==0&&Math.abs(value)<.0001)
+    ? value.toExponential(3) : value.toLocaleString(undefined,{maximumFractionDigits:4});
+  function render(state) {
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    function add(tag,attrs={},parent=svg,value){
+      const node=document.createElementNS(svg.namespaceURI,tag);
+      Object.entries(attrs).forEach(([key,v])=>node.setAttribute(key,v));
+      if(value!==undefined)node.textContent=value;
+      parent.appendChild(node);return node;
+    }
+    svg.setAttribute('class','chem-svg');svg.setAttribute('viewBox','0 0 340 230');
+    svg.setAttribute('role','group');svg.setAttribute('aria-labelledby','chem-heading');svg.setAttribute('aria-describedby','chem-desc');
+    add('desc',{id:'chem-desc'},svg,"Atomic molar mass multiplied by atom count gives this single-element mass contribution. Element identity is not supplied by the inputs.");
+    const blue='var(--caluler-brand-accent)',teal='#35ADA5',amber='#DA9843',purple='#9880CB';
+    const muted='var(--muted)',border='var(--border)',ink='var(--text)';
+    const box=(x,y,width,height,fill,parent=svg,rx=6)=>add('rect',{x,y,width,height,rx,fill},parent);
+    const dot=(cx,cy,r,fill,parent=svg)=>add('circle',{cx,cy,r,fill},parent);
+    const line=(x1,y1,x2,y2,stroke=border,parent=svg,width=1)=>add('line',{x1,y1,x2,y2,stroke,'stroke-width':width},parent);
+    const text=(x,y,value,size=13,fill=ink,anchor='start',parent=svg)=>add('text',{x,y,fill,'font-size':size,'font-weight':500,'text-anchor':anchor},parent,value);
+    function metric(label,value,color) {
+      return add('g',{tabindex:0,role:'img','aria-label':label+': '+value,'data-chem-label':label,'data-chem-value':value,'data-chem-color':color});
+    }
+    const [a,b,c]=state.values;
+    const result=state.result;
+    const physical=a>=0&&b>=0;
+    if(state.neutral||!physical){
+      add('path',{d:'M 125 56 V 152 Q 125 167 140 167 H 200 Q 215 167 215 152 V 56',fill:'none',stroke:blue,'stroke-width':2});
+      text(170,113,state.neutral?'Enter values':'Outside physical domain',14,ink,'middle');
+      text(170,197,state.neutral?'Calculate to reveal the diagram':'Numeric result is shown in Results',12,muted,'middle');
+      return svg;
+    }
+    const atom=metric('Entered atomic molar mass',fmt(b)+' g/mol',purple);
+    dot(84,93,45,'var(--card)',atom).setAttribute('stroke',purple);
+    dot(84,93,24,purple,atom).setAttribute('opacity','.18');
+    const atomicMass=fmt(b);
+    text(84,81,atomicMass,Math.min(13,76/(atomicMass.length*.58)),purple,'middle',atom);
+    text(84,98,'g/mol',10,purple,'middle',atom);
+    text(84,116,'Atomic mass',10,ink,'middle',atom);
+    text(165,98,'×',22,muted,'middle');
+    const atomCount=fmt(a);
+    const count=metric('Entered atom count',atomCount+' atoms',blue);
+    text(246,83,atomCount,Math.min(22,118/(atomCount.length*.58)),blue,'middle',count);
+    text(246,105,'atoms',13,ink,'middle',count);
+    const total=metric('Single-element molar mass contribution',fmt(result)+' g/mol',teal);
+    box(36,146,268,18,border,total,8);
+    box(38,148,result>0?264:0,14,teal,total,7);
+    line(84,139,84,146,purple,atom);line(246,124,246,146,blue,count);
+    text(170,184,result>0?'100% contribution':'No mass contribution',12,muted,'middle',total);
+    text(170,208,fmt(result)+' g/mol',17,teal,'middle',total);
+    return svg;
+  }
+  let pointerFrame=0,lastPoint={x:0,y:0,mode:'focus'};
+  function place(){
+    if(!active)return;
+    const margin=8,tip=tooltip.getBoundingClientRect(),svg=active.ownerSVGElement,chart=svg?.getBoundingClientRect(),card=panel.getBoundingClientRect();
+    const mobile=matchMedia('(max-width:640px)').matches,x=lastPoint.x,y=lastPoint.y,mode=lastPoint.mode;
+    const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+    let left,top;
+    if(mode==='touch'&&mobile){
+      left=clamp(card.left+card.width/2-tip.width/2,margin,innerWidth-tip.width-margin);
+      top=card.bottom+margin;
+      if(top+tip.height>innerHeight-margin)top=card.top-tip.height-margin;
+      if(top<margin||top+tip.height>innerHeight-margin){left=x+16;top=y+16;}
+    }else if(chart){
+      const candidates=[];
+      if(mode==='pointer')candidates.push([x+16,y+16],[x-tip.width-16,y+16],[x+16,y-tip.height-16],[x-tip.width-16,y-tip.height-16]);
+      if(chart.right+12+tip.width<=innerWidth-margin)candidates.push([chart.right+12,y-tip.height/2]);
+      if(chart.left-tip.width-12>=margin)candidates.push([chart.left-tip.width-12,y-tip.height/2]);
+      if(mode!=='pointer')candidates.push([card.right+10,y-tip.height/2],[card.left-tip.width-10,y-tip.height/2]);
+      const fits=([l,t])=>l>=margin&&t>=margin&&l+tip.width<=innerWidth-margin&&t+tip.height<=innerHeight-margin;
+      const avoidsLabels=([l,t])=>!Array.from(svg?.querySelectorAll('text')||[]).some(el=>{const r=el.getBoundingClientRect();return l<r.right&&l+tip.width>r.left&&t<r.bottom&&t+tip.height>r.top;});
+      const clear=([l,t])=>fits([l,t])&&avoidsLabels([l,t])&&!(l<card.right&&l+tip.width>card.left&&t<card.bottom&&t+tip.height>card.top);
+      const choice=(mode==='pointer'&&candidates.find(c=>fits(c)&&avoidsLabels(c)))||candidates.find(clear)||candidates.find(c=>fits(c)&&avoidsLabels(c))||candidates.find(fits)||candidates[0]||[x+16,y+16];
+      left=clamp(choice[0],margin,innerWidth-tip.width-margin);top=clamp(choice[1],margin,innerHeight-tip.height-margin);
+    }else{left=x+16;top=y+16;}
+    tooltip.style.left=clamp(left,margin,innerWidth-tip.width-margin)+'px';
+    tooltip.style.top=clamp(top,margin,innerHeight-tip.height-margin)+'px';
+    if(Number.isFinite(x)&&Number.isFinite(y)){pointerMarker.hidden=false;pointerMarker.style.left=x+'px';pointerMarker.style.top=y+'px';}
+  }
+  function show(node,x,y,mode='focus'){
+    if(!node)return;
+    if(active&&active!==node)active.removeAttribute('aria-describedby');
+    active=node;tooltip.textContent=node.dataset.chemLabel+': '+node.dataset.chemValue;
+    const color=node.dataset.chemColor||'var(--caluler-brand-accent)';
+    tooltip.style.setProperty('--chem-tooltip-color',color);pointerMarker.style.setProperty('--chem-tooltip-color',color);
+    tooltip.hidden=false;tooltip.setAttribute('aria-hidden','false');node.setAttribute('aria-describedby',tooltip.id);
+    if(!Number.isFinite(x)||!Number.isFinite(y)){const b=node.getBoundingClientRect();x=b.left+b.width/2;y=b.top+b.height/2;}
+    lastPoint={x,y,mode};place();
+  }
+  function hide(){if(active)active.removeAttribute('aria-describedby');active=null;tooltip.hidden=true;tooltip.setAttribute('aria-hidden','true');pointerMarker.hidden=true;}
+  panel.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){const node=e.target.closest('[data-chem-value]');if(node)show(node,e.clientX,e.clientY,'pointer');}});
+  panel.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&active&&e.target.closest('[data-chem-value]')===active){lastPoint={x:e.clientX,y:e.clientY,mode:'pointer'};if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;place();});}});
+  panel.addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&!e.relatedTarget?.closest?.('[data-chem-value]'))hide();});
+  panel.addEventListener('pointerdown',e=>{const node=e.target.closest('[data-chem-value]');if(node)show(node,e.clientX,e.clientY,e.pointerType==='mouse'?'pointer':'touch');else if(e.pointerType!=='mouse')hide();});
+  panel.addEventListener('focusin',e=>show(e.target.closest('[data-chem-value]')));
+  panel.addEventListener('focusout',e=>{if(!e.relatedTarget?.closest?.('[data-chem-value]'))hide();});
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+  host.calulerFinanceRender=(state,destination)=>destination.appendChild(render(state));
+  host.calulerFinanceAfterFrame=()=>{if(active?.isConnected&&!tooltip.hidden)show(active);};
+  window.calulerChemistryDiagram={
+    commit(values,result){
+      if(!motion)throw new Error('The diagram is still loading. Try Calculate again.');
+      motion.commit({values,result,neutral:false});errorBox.hidden=true;
+    },
+    error(message){errorBox.textContent=message;errorBox.hidden=false;}
+  };
+  function initialize(){
+    motion=window.calulerFinanceMotion.create(panel,host,items);
+    try{motion.commit({...window.calulerReadChemistry(),neutral:false},true);}
+    catch{motion.commit({values:[0,1],result:0,neutral:true},true);}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});
+  else initialize();
+  document.querySelectorAll('.chem-inputs input').forEach(input=>input.addEventListener('keydown',event=>{
+    if(event.key==='Enter'&&!event.isComposing){event.preventDefault();document.getElementById('calculateBtn').click();}
+  }));
+})();
 </script><script src="../assets/caluler-mobile-drawer-socials.js" defer data-caluler-drawer-socials="shared-v1"></script>
 </body></html>

@@ -1605,6 +1605,19 @@
 }
 </style>
 
+<style>
+/* Allow the caption to move below the title while keeping the Print/PNG corner free. */
+#ownership-tower .ownership-heading {
+  box-sizing:border-box; display:flex; flex-wrap:wrap; align-items:baseline; align-content:center;
+  gap:2px 12px; min-height:40px; padding-inline-end:100px;
+}
+#ownership-tower .ownership-heading h3 { margin:0 !important; }
+#ownership-tower .ownership-helper { font-size:.8rem; line-height:1.35; color:var(--muted); white-space:nowrap; }
+#ownership-tower .finance-live-items { margin-top:8px !important; }
+#ownership-tower .finance-live-items > svg.finance-visual-svg { display:block !important; width:100% !important; max-width:510px !important; height:auto !important; min-height:0 !important; }
+#ownership-tower g[tabindex] { cursor:help; -webkit-tap-highlight-color:transparent; }
+#ownership-tower g[tabindex]:focus-visible { outline:2px solid var(--caluler-brand-accent); }
+</style>
 <style id="caluler-finance-diagram-heading-weight-v3">
 /* CALULER-FINANCE-DIAGRAM-HEADING-WEIGHT-V3 */
 /* Outer HTML diagram headings only. */
@@ -1860,7 +1873,7 @@ html body .nav .nav-inner > .caluler-site-menu .caluler-menu-hamburger span {
   <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg></span> Net Worth Calculator</h1><p>Assets minus liabilities with category subtotals.</p></div></section>
 <div class="caluler-hero-ad-space" role="complementary" aria-label="Advertisement">Advertisement</div>
 <section class="section"><div class="container tool-layout"><main><div class="calculator" data-calc-type="net-worth"><form id="financeForm" novalidate><div class="form-grid"><div class="field" data-caluler-affix="$"><label for="cash">Cash and deposits</label><input type="number" id="cash" name="cash" value="5000" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="investments">Investments and retirement accounts</label><input type="number" id="investments" name="investments" value="12000" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="property">Property and vehicles (estimated value)</label><input type="number" id="property" name="property" value="150000" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="otherAssets">Other assets</label><input type="number" id="otherAssets" name="otherAssets" value="3000" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="mortgages">Mortgage and property loans</label><input type="number" id="mortgages" name="mortgages" value="90000" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="loans">Other loans</label><input type="number" id="loans" name="loans" value="8000" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="cards">Credit card balances</label><input type="number" id="cards" name="cards" value="1500" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="otherLiabilities">Other liabilities</label><input type="number" id="otherLiabilities" name="otherLiabilities" value="500" step="any" min="0" required inputmode="decimal" autocomplete="off"></div></div><button class="btn" type="submit">Calculate</button></form><div class="result" id="result" aria-live="polite">Enter your assumptions and select Calculate.</div><!-- CALULER-FINANCE-LIVE-DIAGRAM-V1 -->
-<section class="finance-live-diagram" data-finance-live-kind="net-worth" data-caluler-submit-only="true" data-caluler-color-tooltips="true" aria-labelledby="finance-live-title"><h3 id="finance-live-title">Assets versus liabilities</h3><p class="finance-live-intro">Select Calculate to update this diagram and its values.</p><div class="finance-live-items" aria-label="Live financial comparison"></div><p class="finance-live-note" role="status">The diagram shows the last valid calculation.</p></section></div><aside><div class="sidebar-box"><h3>Related Tools</h3><div class="related"><a href="cash-flow-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-caluler-icon="arrow-down-up" data-lucide-icon="arrow-down-up"><path d="m3 16 4 4 4-4" />
+<section id="ownership-tower" class="finance-live-diagram" data-finance-live-kind="net-worth" data-caluler-submit-only="true" data-caluler-color-tooltips="true" aria-labelledby="finance-live-title"><div class="ownership-heading"><h3 id="finance-live-title">Ownership Tower</h3><span class="ownership-helper">Updates on Calculate</span></div><div class="finance-live-items" aria-label="Ownership Tower"></div></section></div><aside><div class="sidebar-box"><h3>Related Tools</h3><div class="related"><a href="cash-flow-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-caluler-icon="arrow-down-up" data-lucide-icon="arrow-down-up"><path d="m3 16 4 4 4-4" />
   <path d="M7 20V4" />
   <path d="m21 8-4-4-4 4" />
   <path d="M17 4v16" /></svg></span><span>Cash Flow Calculator</span></a><a href="budget-allocation-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-caluler-icon="chart-pie" data-lucide-icon="chart-pie"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" />
@@ -2246,7 +2259,10 @@ form.querySelectorAll('input,select').forEach(el=>el.addEventListener('keydown',
       }
       case 'net-worth': {
         const assets=n('cash')+n('investments')+n('property')+n('otherAssets'), liabilities=n('mortgages')+n('loans')+n('cards')+n('otherLiabilities');
-        return {rows:[row('Total assets',assets),row('Total liabilities',liabilities),row('Estimated net worth',assets-liabilities)],note:'Asset and liability bars update independently as you change each balance.'};
+        if (![assets, liabilities].every(value => Number.isFinite(value) && value >= 0)) {
+          throw new Error('Check the asset and liability totals.');
+        }
+        return {rows:[row('Total assets',assets),row('Total liabilities',liabilities),row('Estimated net worth',assets-liabilities)],note:''};
       }
       case 'budget-allocation': {
         const income=n('income'), needs=n('needsRate'), wants=n('wantsRate'), savings=n('savingsRate');
@@ -2447,8 +2463,74 @@ form.querySelectorAll('input,select').forEach(el=>el.addEventListener('keydown',
         pointLine(pts,55,196,610,120,C.purple,'rgba(124,107,208,.12)');txt(55,222,'Today',12,C.muted,600);txt(665,222,'Future',12,C.muted,600,'end');card(470,78,216,53,'Future equivalent',disp(get('future equivalent',1)),C.purple);break;
       }
       case 'net-worth': {
-        head('Assets and liabilities balance','Your net worth is the difference between what you own and owe');
-        line(360,88,360,187,C.navy,5);line(235,110,485,110,C.navy,5);path('M 360 108 L 336 191 L 384 191 Z',C.navy,2,C.pale);line(226,112,180,169,C.blue,2);line(226,112,272,169,C.blue,2);path('M 170 169 Q 226 195 282 169',C.blue,3,'none');line(494,112,448,169,C.gold,2);line(494,112,540,169,C.gold,2);path('M 438 169 Q 494 195 550 169',C.gold,3,'none');card(62,80,150,54,'Total assets',disp(get('total assets',0)),C.blue);card(508,80,150,54,'Liabilities',disp(get('total liabilities',1)),C.gold);rect(235,200,250,34,'#e8f7f2',10,C.green,1.2);txt(360,222,'Net worth: '+disp(get('estimated net worth',2)),15,C.green,800,'middle');break;
+        const [assets, liabilities, net] = rows.map(metric => metric.value);
+        const hasAssets = assets > 0;
+        const remaining = Math.max(0, net);
+        const coveredDebt = Math.min(assets, liabilities);
+        const remainingShare = hasAssets ? remaining / assets : 0;
+        const debtShare = hasAssets ? coveredDebt / assets : 0;
+        const top = 14, height = 152, left = 74, width = 101;
+        const boundary = top + height * remainingShare;
+        const bottom = top + height;
+        const state = net < 0 ? 'Negative net worth' : net > 0 ? 'Positive net worth'
+          : hasAssets ? 'Break-even' : 'No assets or liabilities';
+        const amount = value => value.toLocaleString(undefined, {maximumSignificantDigits: 17});
+        const shortAmount = value => value >= 1e8 || (value > 0 && value < .01)
+          ? value.toExponential(2) : money(value);
+        const remainingBasisPoints = Math.round(remainingShare * 10000);
+        function shareLabel(share, basisPoints) {
+          const percent = share * 100;
+          if (percent > 0 && percent < .01) return '<0.01%';
+          if (percent < 100 && percent > 99.99) return '>99.99%';
+          return money(basisPoints / 100) + '%';
+        }
+
+        svg.setAttribute('viewBox', '0 0 360 202');
+        svg.setAttribute('role', 'group');
+        svg.removeAttribute('aria-label');
+        svg.setAttribute('aria-labelledby', 'ownership-title');
+        svg.setAttribute('aria-describedby', 'ownership-desc');
+        financeScene.removeAttribute('transform');
+        add('title', {id:'ownership-title'}, svg, 'Ownership Tower');
+        add('desc', {id:'ownership-desc'}, svg,
+          'The tower compares remaining net worth and debt covered by total assets. ' +
+          state + (net < 0 ? '. Excess debt: ' + amount(-net) : '') + '.');
+        const defs = add('defs');
+        const clip = add('clipPath', {id:'ownership-clip'}, defs);
+        add('rect', {x:left, y:top, width, height, rx:12}, clip);
+        rect(left, top, width, height, 'var(--border)', 12, 'none', 0);
+        line(left - 12, top, left - 12, bottom, hasAssets ? C.muted : 'none', 1);
+        txt(left - 19, top + 9, hasAssets ? '100%' : '', 12, C.muted, 500, 'end');
+        txt(left - 19, bottom, hasAssets ? '0%' : '', 12, C.muted, 500, 'end');
+        function segment(label, detail, value, share, basisPoints, y, segmentHeight, markerY, color) {
+          const display = hasAssets ? shareLabel(share, basisPoints) : '—';
+          const group = add('g', {tabindex:0, role:'img', 'aria-label':label + ': ' + amount(value),
+            'data-caluler-value-label':label, 'data-caluler-value':amount(value),
+            'data-caluler-color-source':'selector:.ownership-swatch'});
+          add('rect', {class:'ownership-swatch', x:left, y, width, height:segmentHeight,
+            fill:color, 'clip-path':'url(#ownership-clip)'}, group);
+          const inside = segmentHeight >= 29;
+          txt(left + width/2, y + segmentHeight/2, inside ? display : '',
+            display.length > 6 ? 16 : 19, '#132331', 700, 'middle', group).setAttribute('dominant-baseline', 'central');
+          add('rect', {x:179, y:markerY - 17, width:173, height:38, fill:'transparent'}, group);
+          add('path', {d:'M 181 ' + (markerY - 4) + ' h 16', stroke:color, 'stroke-width':3}, group);
+          txt(204, markerY + 1, label, 16, C.ink, 650, 'start', group);
+          txt(204, markerY + 17, hasAssets && !inside ? display + ' · ' + detail : detail,
+            12, C.muted, 500, 'start', group);
+        }
+        segment('Remaining', 'after debt', remaining, remainingShare, remainingBasisPoints, top, height * remainingShare,
+          Math.max(top + 17, (top + boundary)/2), '#37BAAF');
+        segment(hasAssets && net < 0 ? 'Debt covered' : 'Liabilities', hasAssets ? 'share of assets' : 'no asset coverage',
+          hasAssets ? coveredDebt : liabilities, debtShare, 10000 - remainingBasisPoints, boundary, height * debtShare,
+          Math.min(bottom - 16, (boundary + bottom)/2), '#E9A659');
+        add('line', {x1:left, x2:left + width, y1:boundary, y2:boundary,
+          stroke:C.surface, 'stroke-width':Math.min(2, height * remainingShare, height * debtShare),
+          'pointer-events':'none', 'clip-path':'url(#ownership-clip)'});
+        txt(left + width/2, top + height/2 + 5, hasAssets ? '' : 'No assets', 14, C.ink, 650, 'middle');
+        add('text', {x:180, y:189, 'text-anchor':'middle', 'font-size':12,
+          'font-weight':700, fill:net < 0 ? C.red : 'var(--caluler-brand-accent)'}, financeScene,
+          'Net worth: ' + (net < 0 ? '−' + shortAmount(-net) : shortAmount(net)));
+        return svg;
       }
       case 'budget-allocation': {
         head('Monthly budget allocation','Each share represents a proportion of entered take-home income');
@@ -2632,7 +2714,7 @@ form.querySelectorAll('input,select').forEach(el=>el.addEventListener('keydown',
   submitHost.calulerFinanceRead=()=>({inputs:financeCollectInputs(),data:calculateRows()});
   submitHost.calulerFinanceRender=(state,destination)=>{
     financeFrameInputs=state.inputs;
-    try{destination.appendChild(renderFinanceVisual(panel.dataset.financeLiveKind,state.data.rows));destination.appendChild(renderMobileBreakdown(state.data.rows));}
+    try{destination.appendChild(renderFinanceVisual(panel.dataset.financeLiveKind,state.data.rows));if(panel.dataset.financeLiveKind!=='net-worth')destination.appendChild(renderMobileBreakdown(state.data.rows));}
     finally{financeFrameInputs=null;}
   };
   // Shared initialization renders valid defaults without submitting Results.

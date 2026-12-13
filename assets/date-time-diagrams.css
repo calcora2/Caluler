@@ -1,0 +1,813 @@
+.caluler-date-workspace.calculator {
+  display: grid;
+  box-sizing: border-box !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "inputs diagram" "result result";
+  align-items: stretch;
+  gap: 18px 24px;
+  margin: 0 0 24px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  --caluler-result-section-width: 75% !important;
+  min-width: 0;
+}
+.caluler-date-workspace > .caluler-date-inputs {
+  grid-area: inputs;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  padding: clamp(18px, 2vw, 28px) !important;
+  border: 1px solid transparent !important;
+  border-radius: 22px !important;
+  background: transparent !important;
+  color: var(--text, #102a43) !important;
+  box-shadow: none !important;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.caluler-date-inputs > .btn {
+  display: flex;
+  width: min(220px, 100%);
+  min-height: 46px;
+  margin: 22px auto 0;
+  background: var(--caluler-brand-gradient, linear-gradient(100deg, #116f9f, #1686b5));
+}
+.caluler-date-workspace > .caluler-date-diagram {
+  grid-area: diagram;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 100%;
+}
+.caluler-date-workspace > .result {
+  grid-area: result;
+  align-self: start;
+  min-width: 0;
+  margin: 0 !important;
+}
+.caluler-date-diagram {
+  --date-ink: #102a43;
+  --date-muted: #5b7083;
+  --date-surface: #ffffff;
+  --date-soft: #eef7fc;
+  --date-border: #cfe0ed;
+  --date-blue: #116f9f;
+  --date-blue-2: #1686b5;
+  --date-teal: #0e9385;
+  --date-orange: #db850f;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--date-border);
+  border-radius: 22px;
+  background: var(--date-surface);
+  box-shadow: 0 12px 28px rgba(24, 73, 102, .11);
+}
+html[data-theme="dark"] .caluler-date-diagram,
+html.dark-mode .caluler-date-diagram,
+body.dark-mode .caluler-date-diagram {
+  --date-ink: #e8f2fa;
+  --date-muted: #b4c5d2;
+  --date-surface: #13293a;
+  --date-soft: #19384c;
+  --date-border: #31546a;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .28);
+}
+.caluler-date-diagram__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 78px;
+  padding: 14px 18px;
+  color: #fff;
+  background: linear-gradient(115deg, var(--caluler-brand-primary, #116f9f), var(--caluler-brand-secondary, #1686b5));
+}
+.caluler-date-diagram__heading { min-width: 0; }
+.caluler-date-diagram[data-diagram-kind="date-difference"] .caluler-date-diagram__heading--journey {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.caluler-date-diagram__journey-icon {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  color: var(--caluler-brand-primary, #116f9f);
+}
+.caluler-date-diagram__heading-copy { min-width: 0; }
+html:root body[data-caluler-category] .calculator.caluler-date-workspace
+  > .caluler-date-diagram[data-diagram-kind="date-difference"] .caluler-date-diagram__head
+  .caluler-date-diagram__journey-accent {
+  color: var(--caluler-brand-primary, #116f9f) !important;
+}
+html[data-theme="dark"] .caluler-date-diagram__journey-icon,
+body.dark-mode .caluler-date-diagram__journey-icon {
+  color: var(--caluler-brand-accent, #58d9ff);
+}
+html[data-theme="dark"] body[data-caluler-category] .calculator.caluler-date-workspace
+  > .caluler-date-diagram[data-diagram-kind="date-difference"] .caluler-date-diagram__head .caluler-date-diagram__journey-accent,
+body.dark-mode[data-caluler-category] .calculator.caluler-date-workspace
+  > .caluler-date-diagram[data-diagram-kind="date-difference"] .caluler-date-diagram__head .caluler-date-diagram__journey-accent {
+  color: var(--caluler-brand-accent, #58d9ff) !important;
+}
+
+.caluler-date-diagram__heading h2 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--caluler-font-heading, Manrope, sans-serif);
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.caluler-date-diagram__heading p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  margin: 5px 0 0;
+  color: rgba(255,255,255,.88);
+  font-family: var(--caluler-font-body, Inter, sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.caluler-date-diagram__status { white-space: nowrap; font-size: 12px; }
+.caluler-date-diagram[data-diagram-kind="date-difference"] .caluler-date-diagram__status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid rgba(17,111,159,.18);
+  border-radius: 999px;
+  color: var(--caluler-brand-primary,#116F9F);
+  background: rgba(17,111,159,.07);
+  font-weight: 650;
+  line-height: 1.2;
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="date-difference"] .caluler-date-diagram__status,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="date-difference"] .caluler-date-diagram__status {
+  border-color: rgba(88,217,255,.24);
+  color: var(--caluler-brand-accent,#58D9FF);
+  background: rgba(88,217,255,.1);
+}
+.caluler-date-diagram__actions { display: flex; flex: 0 0 auto; gap: 8px; }
+.caluler-date-diagram__actions button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.caluler-date-diagram__actions button:hover {
+  border-color: rgba(255,255,255,.34);
+  background: rgba(255,255,255,.14);
+}
+.caluler-date-diagram__actions button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.caluler-date-diagram__actions svg { width: 22px; height: 22px; stroke: currentColor; }
+.caluler-date-diagram__body { padding: 10px 12px 14px; }
+.caluler-date-diagram__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.caluler-date-diagram__svg .dt-hot {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.caluler-date-diagram__svg .dt-progress {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.caluler-date-diagram__svg .dt-hot:focus-visible {
+  outline: 3px solid #f1a33a;
+  outline-offset: 4px;
+}
+.caluler-date-diagram__svg[data-animate="true"] .dt-progress,
+.caluler-date-diagram__svg[data-animate="true"] .dt-hot {
+  animation: caluler-date-focus 1.8s cubic-bezier(.2,.75,.25,1) both;
+}
+.caluler-date-diagram[data-diagram-kind="seconds"] .caluler-date-diagram__svg[data-animate="true"] .dt-progress { animation: none; }
+.caluler-date-diagram__svg .dt-tooltip { pointer-events: none; }
+.caluler-date-diagram__message {
+  min-height: 18px;
+  padding: 0 16px 12px;
+  color: var(--date-muted);
+  font: 500 12px/1.4 var(--caluler-font-body, Inter, sans-serif);
+}
+@keyframes caluler-date-focus {
+  0% { transform: scale(.985); }
+  55% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+@media (max-width: 760px) {
+  .caluler-date-inputs .form-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .caluler-date-workspace.calculator { --caluler-result-section-width: 100% !important; }
+  .caluler-date-workspace.calculator {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "inputs" "diagram" "result";
+    gap: 16px;
+  }
+  .caluler-date-workspace > .caluler-date-inputs { align-self: auto; }
+}
+@media (max-width: 560px) {
+  .caluler-date-diagram { border-radius: 18px; }
+  .caluler-date-diagram__head { min-height: 68px; padding: 12px; gap: 8px; }
+  .caluler-date-diagram__heading h2 { font-size: 18px; }
+  .caluler-date-diagram__heading p { font-size: 12px; }
+  .caluler-date-diagram__actions { gap: 4px; }
+  .caluler-date-diagram__actions button { width: 36px; height: 36px; }
+  .caluler-date-diagram__body { padding: 8px 8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caluler-date-diagram__actions button { transition: none; }
+  .caluler-date-diagram__svg[data-animate="true"] .dt-progress,
+  .caluler-date-diagram__svg[data-animate="true"] .dt-hot { animation: none; }
+}
+@media print {
+  body.caluler-date-print * { visibility: hidden !important; }
+  body.caluler-date-print .caluler-date-diagram,
+  body.caluler-date-print .caluler-date-diagram * { visibility: visible !important; }
+  body.caluler-date-print .caluler-date-diagram {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  body.caluler-date-print .caluler-date-diagram__actions,
+  body.caluler-date-print .caluler-date-diagram__message { display: none !important; }
+}
+/* Business Days: keep legend and count labels distinct in both themes. */
+.caluler-date-diagram[data-diagram-kind="business-days"] .dt-calendar-counts.dt-calendar-work-text { fill: #087f70 !important; font-weight: 700; }
+.caluler-date-diagram[data-diagram-kind="business-days"] .dt-calendar-counts.dt-calendar-weekend-text { fill: #5b7083 !important; font-weight: 600; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="business-days"] .dt-calendar-work,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="business-days"] .dt-calendar-work { fill: #145e54 !important; stroke: #58d9ff !important; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="business-days"] .dt-calendar-weekend,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="business-days"] .dt-calendar-weekend { fill: #354b59 !important; stroke: #77909d !important; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="business-days"] .dt-calendar-counts.dt-calendar-work-text,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="business-days"] .dt-calendar-counts.dt-calendar-work-text { fill: #70dec7 !important; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="business-days"] .dt-calendar-counts.dt-calendar-weekend-text,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="business-days"] .dt-calendar-counts.dt-calendar-weekend-text { fill: #d4dfe6 !important; }
+
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-dial { fill: #10233a; stroke: #31546a; stroke-width: 2; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-tick { stroke: #55758a; stroke-width: 1.2; stroke-linecap: round; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-tick--major { stroke: #58d9ff; stroke-width: 1.8; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-arc { fill: none; stroke-width: 8; stroke-linecap: round; opacity: .98; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-arc--teal { stroke: #22b6a2; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-arc--cyan { stroke: #58d9ff; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-arc--amber { stroke: #e4a43b; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-core { fill: #13293a; stroke: #31546a; stroke-width: 1.5; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-years { fill: #f5fbff; font-family: var(--caluler-font-heading, Manrope, sans-serif); font-weight: 800; font-variant-numeric: tabular-nums; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-center-label { fill: #a8c5d4; font-family: var(--caluler-font-body, Inter, sans-serif); font-weight: 700; letter-spacing: .12em; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-remainder { fill: #dcecf3; font-family: var(--caluler-font-body, Inter, sans-serif); font-weight: 600; font-variant-numeric: tabular-nums; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-date-card { fill: #eef7fb; stroke: #b9d5e5; stroke-width: 2; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-date-label { fill: #5b7083; font-family: var(--caluler-font-body, Inter, sans-serif); font-weight: 700; letter-spacing: .1em; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-date-value { fill: #102a43; font-family: var(--caluler-font-body, Inter, sans-serif); font-weight: 700; font-variant-numeric: tabular-nums; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-connector { stroke: #1686b5; stroke-width: 2; stroke-linecap: round; }
+.caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-endpoint { fill: #fff; stroke: #1686b5; stroke-width: 2; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-date-card,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-date-card { fill: #19384c; stroke: #31546a; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-date-label,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-date-label { fill: #b4c5d2; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-date-value,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-date-value { fill: #e8f2fa; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-connector,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-connector { stroke: #58d9ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-endpoint,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="age-at-date"] .dt-age-endpoint { fill: #13293a; stroke: #58d9ff; }
+
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-card { fill: #edf8fc; stroke: #a9d5e4; stroke-width: 2; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-ring { fill: #116f9f; stroke: #58bdda; stroke-width: 2; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-core { fill: #116f9f; stroke: #58bdda; stroke-width: 2; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-glyph { fill: #fff; font-family: var(--caluler-font-heading, Manrope, sans-serif); font-weight: 800; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-label,
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-value { fill: #fff; font-family: var(--caluler-font-body, Inter, sans-serif); font-weight: 750; font-variant-numeric: tabular-nums; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-card { fill: #fff7e8; stroke: #e7c98f; stroke-width: 2; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-ring { fill: #dc941d; stroke: #f1bd61; stroke-width: 2; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-core { fill: #dc941d; stroke: #f1bd61; stroke-width: 2; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-glyph { fill: #fff; font-family: var(--caluler-font-heading, Manrope, sans-serif); font-weight: 800; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-label,
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-value { fill: #fff; font-family: var(--caluler-font-body, Inter, sans-serif); font-weight: 750; font-variant-numeric: tabular-nums; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-arrow { stroke: #1686b5; stroke-width: 3; stroke-linecap: round; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-operator { fill: #e7f4fa; stroke: #b5d9e7; stroke-width: 1.5; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-operator-text { fill: #116f9f; font-family: var(--caluler-font-heading, Manrope, sans-serif); font-weight: 800; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-card { fill: #f2f9fc; stroke: #c5e1ec; stroke-width: 1.5; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-clock { fill: #e0f2f8; stroke: #1686b5; stroke-width: 2; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-hand { stroke: #116f9f; stroke-width: 2; stroke-linecap: round; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-text { fill: #24445d; font-family: var(--caluler-font-body, Inter, sans-serif); font-weight: 700; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-equals { fill: #1686b5; font-family: var(--caluler-font-heading, Manrope, sans-serif); font-weight: 800; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-card,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-card { fill: #17364a; stroke: #376076; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-ring,
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-core,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-ring,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-hours-core { fill: #0d6684; stroke: #58d9ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-card,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-card { fill: #382b1d; stroke: #78582c; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-ring,
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-core,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-ring,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-minutes-core { fill: #995e14; stroke: #f2bd61; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-arrow,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-arrow { stroke: #58d9ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-operator,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-operator { fill: #19384c; stroke: #31546a; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-operator-text,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-operator-text { fill: #e8f2fa; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-card,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-card { fill: #17364a; stroke: #31546a; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-clock,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-clock { fill: #19384c; stroke: #58d9ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-hand,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-hand,
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-equals,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-equals { stroke: #58d9ff; fill: #58d9ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-text,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-formula-text { fill: #e8f2fa; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-total-card { fill: #e8f6fb; stroke: #a8d5e4; stroke-width: 1.5; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-total-label { fill: #116f9f; font-family: var(--caluler-font-body, Inter, sans-serif); font-size: 18px; font-weight: 700; letter-spacing: .6px; }
+.caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-total-value { fill: #123b5a; font-family: var(--caluler-font-heading, Manrope, sans-serif); font-weight: 800; font-variant-numeric: tabular-nums; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-total-card,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-total-card { fill: #17364a; stroke: #58d9ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-total-label,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-total-label { fill: #8ce5ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-total-value,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="hours-minutes"] .dt-conversion-total-value { fill: #f4fbff; }
+
+/* Epoch Decoder light mode: pale surfaces and dark readable type. */
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__head {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__heading--epoch {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-icon {
+  display: block !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  margin: 0;
+  align-self: center;
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__heading-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-title {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: #102a43;
+  background: none;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  line-height: 1.2;
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 9px;
+  margin: 5px 0 0;
+  line-height: 1.3;
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__status { flex: 0 0 auto; align-self: center; }
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__actions { flex: 0 0 auto; align-self: center; margin-left: auto; }
+.caluler-date-diagram[data-diagram-kind="unix"] {
+  --date-ink: #102a43;
+  --date-muted: #526b7c;
+  --date-surface: #f8fbff;
+  --date-soft: #edf8fc;
+  --date-border: #a9cbd9;
+  background: #f8fbff;
+  border-color: #a9cbd9;
+  box-shadow: 0 10px 28px rgba(24, 73, 102, .12);
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__head {
+  color: #102a43;
+  background: #f8fbff;
+  border-bottom-color: #d4e5ed;
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-icon { color: #116f9f; filter: drop-shadow(0 0 4px rgba(17, 111, 159, .16)); }
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-title {
+  color: #102a43;
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-subtitle { color: #526b7c; }
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__status {
+  border-color: rgba(17, 111, 159, .24);
+  color: #116f9f;
+  background: #e9f5fa;
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__actions button {
+  color: #116f9f;
+  border-color: #c5dce6;
+  background: #f2f8fb;
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__actions button:hover {
+  border-color: #1686b5;
+  background: #e5f3f8;
+}
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__actions button:focus-visible { outline-color: #6d52aa; }
+.caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__body { background: #f8fbff; }
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-surface { fill: #f8fbff; stroke: #a9cbd9; filter: drop-shadow(0 0 4px rgba(17, 111, 159, .12)); }
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-input-card { fill: #edf8fc; stroke: #116f9f; filter: drop-shadow(0 0 7px rgba(17, 111, 159, .12)); }
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-output-card { fill: #ffffff; stroke: #c8dbe6; }
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-kicker { fill: #116f9f; }
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-timestamp,
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-weekday,
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-date,
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-time { fill: #102a43; }
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-note { fill: #526b7c; }
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-decode { fill: #eee9fb; stroke: #8871c9; filter: drop-shadow(0 0 6px rgba(109, 82, 170, .14)); }
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-decode-text { fill: #4f3d83; }
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-connector,
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-branch,
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-arrow,
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-icon-line { stroke: #1686b5; }
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-icon-frame { stroke: #116f9f; }
+.caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-icon-dot { fill: #7456b8; }
+
+/* Keep the approved navy/cyan appearance when the site is in dark mode. */
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"],
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] {
+  --date-ink: #edf8ff;
+  --date-muted: #a9bfd2;
+  --date-surface: #0b1730;
+  --date-soft: #101f3c;
+  --date-border: #43d7ff;
+  background: #0b1730;
+  border-color: #43d7ff;
+  box-shadow: 0 0 0 1px rgba(67, 215, 255, .18), 0 10px 28px rgba(6, 24, 44, .3);
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__head,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__head { color: #fff; background: #0b1730; border-bottom-color: rgba(88, 217, 255, .2); }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-icon,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-icon { color: #58d9ff; filter: drop-shadow(0 0 5px rgba(88, 217, 255, .3)); }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-title,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-title {
+  color: #58d9ff;
+  background: linear-gradient(100deg, #58d9ff 10%, #a38bff 92%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-subtitle,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__epoch-subtitle { color: #b8c9df; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__status,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__status { border-color: rgba(88, 217, 255, .3); color: #a9eeff; background: rgba(88, 217, 255, .1); }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__actions button,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__actions button { color: #58d9ff; border-color: rgba(88, 217, 255, .25); background: rgba(88, 217, 255, .06); }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__actions button:hover,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__actions button:hover { border-color: rgba(88, 217, 255, .55); background: rgba(88, 217, 255, .14); }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__actions button:focus-visible,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__actions button:focus-visible { outline-color: #a38bff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__body,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .caluler-date-diagram__body { background: #0b1730; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-surface,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-surface { fill: #0b1730; stroke: #35c8f2; filter: drop-shadow(0 0 4px rgba(53, 200, 242, .34)); }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-input-card,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-input-card { fill: #102744; stroke: #58d9ff; filter: drop-shadow(0 0 7px rgba(88, 217, 255, .22)); }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-output-card,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-output-card { fill: #111f3c; stroke: #3e6682; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-kicker,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-kicker { fill: #79e5ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-timestamp,
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-weekday,
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-date,
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-time,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-timestamp,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-weekday,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-date,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-time { fill: #f1f7ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-note,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-note { fill: #a9bfd2; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-decode,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-decode { fill: #302654; stroke: #aa91ff; filter: drop-shadow(0 0 6px rgba(163, 139, 255, .28)); }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-decode-text,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-decode-text { fill: #e8e0ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-connector,
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-branch,
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-arrow,
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-icon-line,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-connector,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-branch,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-arrow,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-icon-line { stroke: #58d9ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-icon-frame,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-icon-frame { stroke: #58d9ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-icon-dot,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="unix"] .dt-unix-icon-dot { fill: #a38bff; }
+
+/* Age Passport keeps the reference's deep navy ticket finish in both site themes. */
+.caluler-date-diagram[data-diagram-kind="age"] {
+  --date-surface: #062630;
+  --date-border: #16c9c7;
+  overflow: hidden;
+  color: #f3f6ed;
+  background: #ffffff;
+  border: 1px solid #cfe0ed;
+  border-radius: 22px;
+  box-shadow: 0 12px 28px rgba(24, 73, 102, .11);
+}
+.caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__head {
+  position: relative;
+  justify-content: flex-end;
+  min-height: 56px;
+  padding: 8px 14px;
+  color: #102a43;
+  background: #ffffff;
+  border: 0;
+  border-bottom: 1px solid #e2edf2;
+}
+.caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__heading { display: none; }
+.caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions { gap: 7px; }
+.caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button {
+  width: 38px;
+  height: 38px;
+  color: #116f9f;
+  border-color: #d3e5ec;
+  background: #f7fbfc;
+}
+.caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button:hover {
+  border-color: #1686b5;
+  background: #eaf6fa;
+}
+.caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button:focus-visible {
+  outline-color: #116f9f;
+}
+.caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__body {
+  padding: 0;
+  background: #062630;
+}
+.caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+.caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__message {
+  min-height: 0;
+  margin: 4px 8px 0;
+  padding: 0 4px 2px;
+  color: #9eb6bb;
+}
+.caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__message:empty { display: none; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="age"],
+html.dark-mode .caluler-date-diagram[data-diagram-kind="age"],
+body.dark-mode .caluler-date-diagram[data-diagram-kind="age"] {
+  --date-surface: #062630;
+  --date-border: #16c9c7;
+  color: #f3f6ed;
+  background: #092d37;
+  border-color: #235e66;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .28);
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__head,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__head,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__head {
+  color: #edf8ff;
+  background: #092d37;
+  border-bottom-color: #235e66;
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button {
+  color: #58d9ff;
+  border-color: rgba(88, 217, 255, .25);
+  background: rgba(88, 217, 255, .06);
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button:hover,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button:hover,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button:hover {
+  border-color: rgba(88, 217, 255, .55);
+  background: rgba(88, 217, 255, .14);
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button:focus-visible,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button:focus-visible,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button:focus-visible {
+  outline-color: #f2d477;
+}
+@media (max-width: 560px) {
+  .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__head {
+    min-height: 52px;
+    padding: 6px 10px;
+  }
+  .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__actions button {
+    width: 36px;
+    height: 36px;
+  }
+  .caluler-date-diagram[data-diagram-kind="age"] .caluler-date-diagram__body {
+    padding: 0;
+  }
+}
+
+/* Calendar Span: actions stay in a compact toolbar above the SVG artwork. */
+.caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__head {
+  min-height: 52px;
+  padding: 6px 14px;
+  justify-content: flex-end;
+  color: var(--caluler-brand-primary, #116f9f);
+  background: #fff;
+  border-bottom: 1px solid #e3f0f5;
+}
+.caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__actions button {
+  color: var(--caluler-brand-primary, #116f9f);
+  border-color: rgba(17, 111, 159, .15);
+  background: #f7fbfd;
+}
+.caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__actions button:hover {
+  border-color: rgba(17, 111, 159, .32);
+  background: #eaf6fa;
+}
+.caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__body { padding: 8px; }
+.caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__svg[data-animate="true"] .dt-span-connector {
+  animation: caluler-date-span-connection 1.8s cubic-bezier(.2,.75,.25,1) both;
+}
+.caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__svg[data-animate="true"] .dt-span-result-value {
+  animation: caluler-date-span-result 1.8s ease-out both;
+}
+@keyframes caluler-date-span-connection {
+  from { stroke-dashoffset: 190; opacity: .3; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes caluler-date-span-result {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__head,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__head,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__head {
+  color: var(--caluler-brand-accent, #58d9ff);
+  background: #102b3a;
+  border-bottom-color: #28495a;
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__actions button,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__actions button,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__actions button {
+  color: var(--caluler-brand-accent, #58d9ff);
+  border-color: rgba(88, 217, 255, .22);
+  background: rgba(88, 217, 255, .06);
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__actions button:hover,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__actions button:hover,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__actions button:hover {
+  border-color: rgba(88, 217, 255, .5);
+  background: rgba(88, 217, 255, .13);
+}
+@media (prefers-reduced-motion: reduce) {
+  .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__svg[data-animate="true"] .dt-span-connector,
+  .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__svg[data-animate="true"] .dt-span-result-value { animation: none; }
+}
+@media (max-width: 560px) {
+  .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__head { min-height: 44px; padding: 4px 8px; }
+  .caluler-date-diagram[data-diagram-kind="date-span"] .caluler-date-diagram__actions button { width: 36px; height: 36px; }
+}
+
+/* 24-Hour Time Arc: keep its title and export controls together above the artwork. */
+.caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__head {
+  min-height: 76px;
+  padding: 10px 18px;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--caluler-brand-primary, #116f9f);
+  background: #fff;
+  border-bottom: 1px solid #e3f0f5;
+}
+.caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__time-icon {
+  display: block;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  color: var(--caluler-brand-primary, #116f9f);
+}
+.caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time .caluler-date-diagram__heading-copy {
+  min-width: 0;
+}
+.caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time h2 {
+  overflow: hidden;
+  color: #092f48;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time p {
+  margin-top: 3px;
+  color: #526b7c;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__actions {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+.caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__actions button {
+  color: var(--caluler-brand-primary, #116f9f);
+  border-color: rgba(17, 111, 159, .15);
+  background: #f7fbfd;
+}
+.caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__actions button:hover {
+  border-color: rgba(17, 111, 159, .32);
+  background: #eaf6fa;
+}
+.caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__body { padding: 8px; }
+.caluler-date-diagram[data-diagram-kind="time-span"] .dt-time-24h {
+  fill: #092f48;
+  font-family: var(--caluler-font-heading, Manrope, sans-serif);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, .55);
+  stroke-width: .7px;
+}
+.caluler-date-diagram[data-diagram-kind="time-span"] .dt-time-joint-shadow { fill: #052c3b; opacity: .36; }
+.caluler-date-diagram[data-diagram-kind="time-span"] .dt-time-joint-outer { fill: #0b5265; stroke: #073a4c; stroke-width: 1.8; }
+.caluler-date-diagram[data-diagram-kind="time-span"] .dt-time-joint-gold { fill: url(#dtTimeGold); stroke: #fff1bb; stroke-width: 1.5; }
+.caluler-date-diagram[data-diagram-kind="time-span"] .dt-time-joint-core { fill: #eaf8fa; stroke: #147e92; stroke-width: 1.8; }
+.caluler-date-diagram[data-diagram-kind="time-span"] .dt-time-joint-center { fill: #58d9ff; stroke: #fff5cb; stroke-width: 1; }
+.caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__svg[data-animate="true"] .dt-time-arc-progress {
+  animation: caluler-time-arc-reveal 1.8s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes caluler-time-arc-reveal {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__head,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__head,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__head {
+  color: var(--caluler-brand-accent, #58d9ff);
+  background: #102b3a;
+  border-bottom-color: #28495a;
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time h2,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time h2,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time h2 { color: #eaf7ff; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time p,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time p,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time p { color: #c5dce8; }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__time-icon,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__time-icon,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__time-icon { color: var(--caluler-brand-accent, #58d9ff); }
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__actions button,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__actions button,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__actions button {
+  color: var(--caluler-brand-accent, #58d9ff);
+  border-color: rgba(88, 217, 255, .22);
+  background: rgba(88, 217, 255, .06);
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__actions button:hover,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__actions button:hover,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__actions button:hover {
+  border-color: rgba(88, 217, 255, .5);
+  background: rgba(88, 217, 255, .13);
+}
+@media (max-width: 560px) {
+  .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__head { min-height: 64px; padding: 8px 10px; gap: 7px; }
+  .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time { gap: 7px; }
+  .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__time-icon { flex-basis: 32px; width: 32px; height: 32px; }
+  .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time h2 { font-size: clamp(16px, 4.3vw, 19px); }
+  .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__heading--time p { display: block; margin-top: 2px; font-size: 11px; line-height: 1.2; }
+  .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__actions button { width: 36px; height: 36px; }
+}
+html[data-theme="dark"] .caluler-date-diagram[data-diagram-kind="time-span"] .dt-time-24h,
+html.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .dt-time-24h,
+body.dark-mode .caluler-date-diagram[data-diagram-kind="time-span"] .dt-time-24h { fill: #082f49; }
+@media (prefers-reduced-motion: reduce) {
+  .caluler-date-diagram[data-diagram-kind="time-span"] .caluler-date-diagram__svg[data-animate="true"] .dt-time-arc-progress { animation: none; }
+}

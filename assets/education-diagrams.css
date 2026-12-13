@@ -1,0 +1,304 @@
+.edu-live-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  min-width: 0;
+}
+.edu-live-layout > .edu-input-group,
+.edu-live-layout > .education-diagram { min-width: 0; width: 100%; margin-block: 0; }
+.edu-input-group > .btn {
+  display: table;
+  width: fit-content;
+  max-width: 100%;
+  margin: 18px auto 0;
+}
+/* Keep the existing result and its generated feedback/actions below both columns. */
+body[data-caluler-category="Education Tools"] .edu-calculator > .result {
+  margin-top: var(--caluler-result-section-gap, 18px);
+}
+.education-diagram {
+  --edu-blue: var(--caluler-brand-primary);
+  position: relative;
+  box-sizing: border-box;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 8px 26px rgb(17 111 159 / .05);
+}
+.edu-value-tip { --edu-blue: var(--caluler-brand-primary); }
+html[data-theme="dark"] .education-diagram,
+body.dark-mode .education-diagram,
+html[data-theme="dark"] .edu-value-tip,
+body.dark-mode .edu-value-tip { --edu-blue: var(--caluler-brand-accent); }
+.education-diagram .edu-heading { min-height: 42px; padding-inline-end: 100px; }
+.education-diagram h2 { margin: 0; color: var(--text); font-size: 1.08rem; line-height: 1.4; }
+.education-diagram .edu-helper,
+.education-diagram .edu-note { color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.education-diagram .edu-helper { display: block; margin-top: 2px; }
+.education-diagram .edu-note { margin: 8px 0 0; }
+.education-diagram .edu-svg { display: block; width: 100%; height: auto; max-width: 520px; margin: 12px auto 0; overflow: hidden; }
+.education-diagram .edu-svg text { font-family: inherit; font-variant-numeric: tabular-nums; }
+.education-diagram[data-edu-tool="final-grade"] {
+  --edu-final-teal: #18857e;
+  --edu-final-amber: #9f621e;
+}
+html[data-theme="dark"] .education-diagram[data-edu-tool="final-grade"],
+body.dark-mode .education-diagram[data-edu-tool="final-grade"] {
+  --edu-final-teal: #61ddd2;
+  --edu-final-amber: #f2b760;
+}
+.education-diagram[data-edu-tool="final-grade"] .edu-svg { max-width: 460px; margin-top: 6px; }
+.education-diagram[data-edu-tool="final-grade"] .edu-svg .edu-blue { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="final-grade"] .edu-final-hero-panel { fill: color-mix(in srgb, var(--edu-blue) 6%, var(--card)); stroke: color-mix(in srgb, var(--edu-blue) 18%, var(--border)); stroke-width: 1; }
+.education-diagram[data-edu-tool="final-grade"] .edu-final-bar-track { fill: var(--card); stroke: var(--border); stroke-width: 1.2; }
+.education-diagram[data-edu-tool="final-grade"] .edu-final-teal-fill,
+.education-diagram[data-edu-tool="final-grade"] .edu-final-teal-text { fill: var(--edu-final-teal); }
+.education-diagram[data-edu-tool="final-grade"] .edu-final-rail { stroke: var(--border); stroke-width: 6; }
+.education-diagram[data-edu-tool="final-grade"] .edu-final-tick { stroke: var(--muted); stroke-width: 1; }
+.education-diagram[data-edu-tool="final-grade"] .edu-final-score-pill { fill: color-mix(in srgb, var(--edu-final-amber) 8%, var(--card)); stroke: var(--edu-final-amber); stroke-width: 1.4; }
+.education-diagram[data-edu-tool="final-grade"] .edu-final-marker,
+.education-diagram[data-edu-tool="final-grade"] .edu-final-score-text,
+.education-diagram[data-edu-tool="final-grade"] .edu-final-warning { fill: var(--edu-final-amber); }
+.education-diagram[data-edu-tool="final-grade"] .edu-final-pill-stem,
+.education-diagram[data-edu-tool="final-grade"] .edu-final-off-arrow { fill: none; stroke: var(--edu-final-amber); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.education-diagram[data-edu-tool="grade-percentage"] { --edu-score-amber: #9f621e; --edu-score-teal: #18857e; }
+html[data-theme="dark"] .education-diagram[data-edu-tool="grade-percentage"],
+body.dark-mode .education-diagram[data-edu-tool="grade-percentage"] { --edu-score-amber: #f2b760; --edu-score-teal: #61ddd2; }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-heading { min-height: 0; }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-svg { max-width: 460px; margin-top: 8px; overflow: visible; }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-note { margin-top: 4px; font-size: .75rem; }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-score-hero-panel { fill: color-mix(in srgb, var(--edu-blue) 6%, var(--card)); stroke: color-mix(in srgb, var(--edu-blue) 18%, var(--border)); stroke-width: 1; }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-score-hero { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-score-track { fill: var(--card); stroke: var(--border); stroke-width: 1.2; }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-score-earned { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-score-remaining { fill: var(--edu-score-amber); opacity: .36; }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-score-tick { stroke: var(--muted); stroke-width: 1; }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-score-marker,
+.education-diagram[data-edu-tool="grade-percentage"] .edu-score-arrow,
+.education-diagram[data-edu-tool="grade-percentage"] .edu-score-offscale { stroke: var(--edu-blue); fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-score-marker { stroke-width: 1.2; pointer-events: none; }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-score-offscale { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-value-tip { padding: 5px 8px; font-size: 12px; transition: none; }
+.education-diagram[data-edu-tool="grade-percentage"] .edu-hover-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.education-diagram[data-edu-tool="weighted-grade"] { --edu-weighted-teal: #18857e; }
+html[data-theme="dark"] .education-diagram[data-edu-tool="weighted-grade"],
+body.dark-mode .education-diagram[data-edu-tool="weighted-grade"] { --edu-weighted-teal: #61ddd2; }
+.education-diagram[data-edu-tool="weighted-grade"] .edu-heading { min-height: 0; }
+.education-diagram[data-edu-tool="weighted-grade"] .edu-svg { max-width: 460px; margin-top: 8px; }
+.education-diagram[data-edu-tool="weighted-grade"] .edu-note { margin-top: 4px; font-size: .75rem; }
+.education-diagram[data-edu-tool="weighted-grade"] .edu-weighted-blue { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="weighted-grade"] .edu-weighted-teal { fill: var(--edu-weighted-teal); }
+.education-diagram[data-edu-tool="weighted-grade"] .edu-weighted-track { fill: color-mix(in srgb, var(--edu-blue) 5%, var(--card)); stroke: var(--border); stroke-width: 1; }
+.education-diagram[data-edu-tool="weighted-grade"] .edu-weighted-zero { stroke: var(--muted); stroke-width: 1; opacity: .6; pointer-events: none; }
+.education-diagram[data-edu-tool="weighted-grade"] .edu-weighted-separator { stroke: var(--border); stroke-width: 1; }
+.education-diagram[data-edu-tool="weighted-grade"] .edu-value-tip { padding: 5px 8px; font-size: 12px; transition: none; }
+.education-diagram[data-edu-tool="weighted-grade"] .edu-hover-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.education-diagram[data-edu-tool="attendance"] { --edu-attendance-teal: #18857e; --edu-attendance-amber: #9f621e; }
+html[data-theme="dark"] .education-diagram[data-edu-tool="attendance"],
+body.dark-mode .education-diagram[data-edu-tool="attendance"] { --edu-attendance-teal: #61ddd2; --edu-attendance-amber: #f2b760; }
+.education-diagram[data-edu-tool="attendance"] .edu-heading { min-height: 0; }
+.education-diagram[data-edu-tool="attendance"] .edu-svg { max-width: 460px; margin-top: 8px; }
+.education-diagram[data-edu-tool="attendance"] .edu-attendance-teal { fill: var(--edu-attendance-teal); }
+.education-diagram[data-edu-tool="attendance"] .edu-attendance-amber { fill: var(--edu-attendance-amber); }
+.education-diagram[data-edu-tool="attendance"] .edu-attendance-blue { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="attendance"] .edu-attendance-track { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+.education-diagram[data-edu-tool="attendance"] .edu-attendance-target { fill: none; stroke: var(--edu-blue); stroke-width: 1.5; }
+.education-diagram[data-edu-tool="attendance"] .edu-attendance-current { fill: none; stroke: var(--edu-attendance-teal); stroke-width: 1.5; }
+.education-diagram[data-edu-tool="attendance"] .edu-attendance-tick { stroke: var(--muted); stroke-width: 1; }
+.education-diagram[data-edu-tool="attendance"] .edu-attendance-rule { stroke: var(--border); stroke-width: 1; }
+.education-diagram[data-edu-tool="attendance"] .edu-value-tip { padding: 5px 8px; font-size: 12px; transition: none; }
+.education-diagram[data-edu-tool="attendance"] .edu-hover-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.education-diagram[data-edu-tool="study-time"] { --edu-study-teal: #18857e; }
+html[data-theme="dark"] .education-diagram[data-edu-tool="study-time"],
+body.dark-mode .education-diagram[data-edu-tool="study-time"] { --edu-study-teal: #61ddd2; }
+.education-diagram[data-edu-tool="study-time"] .edu-heading { min-height: 0; }
+.education-diagram[data-edu-tool="study-time"] .edu-svg { max-width: 460px; margin-top: 8px; }
+.education-diagram[data-edu-tool="study-time"] .edu-note { margin-top: 4px; font-size: .75rem; }
+.education-diagram[data-edu-tool="study-time"] .edu-study-track { fill: color-mix(in srgb, var(--edu-blue) 4%, var(--card)); stroke: var(--border); stroke-width: 1; }
+.education-diagram[data-edu-tool="study-time"] .edu-study-blue { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="study-time"] .edu-study-teal { fill: var(--edu-study-teal); }
+.education-diagram[data-edu-tool="study-time"] .edu-value-tip { padding: 5px 8px; font-size: 12px; transition: none; }
+.education-diagram[data-edu-tool="study-time"] .edu-hover-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.education-diagram[data-edu-tool="exam-score"] { --edu-exam-remaining: #9f621e; --edu-exam-fill-top: var(--caluler-brand-secondary); --edu-exam-fill-bottom: var(--caluler-brand-primary); --edu-exam-sheen: rgb(255 255 255 / .65); background: linear-gradient(145deg, color-mix(in srgb, var(--edu-blue) 3%, var(--card)), var(--card) 65%); box-shadow: inset 0 1px 0 var(--edu-exam-sheen), 0 8px 24px rgb(17 111 159 / .07); }
+html[data-theme="dark"] .education-diagram[data-edu-tool="exam-score"],
+body.dark-mode .education-diagram[data-edu-tool="exam-score"] { --edu-exam-remaining: #f2b760; --edu-exam-fill-top: var(--caluler-brand-accent); --edu-exam-fill-bottom: color-mix(in srgb, var(--caluler-brand-accent) 78%, var(--card)); --edu-exam-sheen: rgb(255 255 255 / .07); }
+.education-diagram[data-edu-tool="exam-score"] .edu-heading { min-height: 0; }
+.education-diagram[data-edu-tool="exam-score"] h2 { font-weight: 750; letter-spacing: -.01em; line-height: 1.3; }
+.education-diagram[data-edu-tool="exam-score"] .edu-helper { font-size: .75rem; opacity: .85; }
+.education-diagram[data-edu-tool="exam-score"] .edu-svg { max-width: 460px; margin-top: 8px; }
+.education-diagram[data-edu-tool="exam-score"] .edu-note { margin-top: 2px; font-size: .75rem; }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-blue { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-earned { fill: url(#edu-exam-earned-depth); }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-remaining { fill: url(#edu-exam-remaining-depth); }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-track { fill: url(#edu-exam-track-depth); stroke: var(--border); stroke-width: 1; }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-grade-badge { fill: url(#edu-exam-badge-depth); stroke: color-mix(in srgb, var(--edu-blue) 25%, var(--border)); stroke-width: 1; }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-depth-shadow { fill: rgb(0 0 0 / .08); pointer-events: none; }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-bevel { fill: none; stroke: rgb(255 255 255 / .30); stroke-width: 1; }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-bevel-bottom { fill: none; stroke: rgb(0 0 0 / .10); stroke-width: 1; }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-marker { fill: none; stroke: var(--edu-blue); stroke-width: 1.4; }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-tick { stroke: var(--muted); stroke-width: 1; }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-band-cell { fill: url(#edu-exam-strip-depth); stroke: var(--border); stroke-width: 1; }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-band-frame { fill: none; stroke: var(--border); stroke-width: 1; pointer-events: none; }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-band-label { fill: var(--muted); }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-band-highlight { fill: url(#edu-exam-band-depth); stroke: var(--edu-blue); stroke-width: 1.5; pointer-events: none; }
+.education-diagram[data-edu-tool="exam-score"] .edu-exam-band-active .edu-exam-band-label { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="exam-score"] .edu-value-tip { padding: 5px 8px; font-size: 12px; transition: none; }
+.education-diagram[data-edu-tool="exam-score"] .edu-hover-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.education-diagram[data-edu-tool="exam-score"] .edu-hover-overlay { border-radius: inherit; }
+.education-diagram[data-edu-tool="reading-time"] { --edu-reading-teal: #18857e; --edu-reading-violet: #8065ad; --edu-reading-fill-top: var(--caluler-brand-secondary); }
+html[data-theme="dark"] .education-diagram[data-edu-tool="reading-time"],
+body.dark-mode .education-diagram[data-edu-tool="reading-time"] { --edu-reading-teal: #61ddd2; --edu-reading-violet: #c4b2ef; --edu-reading-fill-top: color-mix(in srgb, var(--caluler-brand-accent) 82%, var(--card)); }
+.education-diagram[data-edu-tool="reading-time"] .edu-heading { min-height: 0; }
+.education-diagram[data-edu-tool="reading-time"] .edu-svg { max-width: 460px; margin-top: 8px; }
+.education-diagram[data-edu-tool="reading-time"] .edu-note { margin-top: 4px; font-size: .75rem; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-blue { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-teal { fill: var(--edu-reading-teal); }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-violet { fill: var(--edu-reading-violet); }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-cover { fill: color-mix(in srgb, var(--edu-reading-teal) 10%, var(--card)); stroke: var(--edu-reading-teal); stroke-width: 1.2; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-page-layer { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-page { fill: url(#edu-reading-page); stroke: var(--border); stroke-width: 1.4; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-spine { fill: none; stroke: var(--edu-reading-teal); stroke-width: 1.3; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-ink { fill: none; stroke: var(--edu-reading-teal); stroke-width: 2; stroke-linecap: round; opacity: .7; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-connector { fill: none; stroke: var(--edu-blue); stroke-width: 1.6; opacity: .65; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-shadow { fill: rgb(0 0 0 / .07); pointer-events: none; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-bezel { fill: color-mix(in srgb, var(--edu-reading-violet) 9%, var(--card)); stroke: color-mix(in srgb, var(--edu-reading-violet) 35%, var(--border)); stroke-width: 1.3; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-face { fill: url(#edu-reading-face); stroke: color-mix(in srgb, var(--muted) 15%, var(--card)); stroke-width: 1; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-hands { fill: none; stroke: var(--edu-reading-violet); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-clock-tick { fill: none; stroke: var(--edu-reading-violet); stroke-width: 1; opacity: .6; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-track { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-fill { fill: url(#edu-reading-time); }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-segment { stroke: var(--card); stroke-width: 1; opacity: .65; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-end { stroke: var(--edu-blue); stroke-width: 2; }
+.education-diagram[data-edu-tool="reading-time"] .edu-reading-axis { stroke: var(--muted); stroke-width: 1; }
+.education-diagram[data-edu-tool="reading-time"] .edu-value-tip { padding: 5px 8px; font-size: 12px; transition: none; }
+.education-diagram[data-edu-tool="reading-time"] .edu-hover-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.education-diagram[data-edu-tool="reading-time"] .edu-hover-overlay { border-radius: inherit; }
+.education-diagram[data-edu-tool="gpa-scale"] { --edu-gpa-teal: #18857e; --edu-gpa-blue-end: var(--caluler-brand-secondary); background: linear-gradient(145deg, color-mix(in srgb, var(--edu-blue) 3%, var(--card)), var(--card) 65%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 8px 24px rgb(17 111 159 / .06); }
+html[data-theme="dark"] .education-diagram[data-edu-tool="gpa-scale"],
+body.dark-mode .education-diagram[data-edu-tool="gpa-scale"] { --edu-gpa-teal: #61ddd2; --edu-gpa-blue-end: color-mix(in srgb, var(--caluler-brand-accent) 82%, var(--card)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 8px 24px rgb(0 0 0 / .12); }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-heading { min-height: 0; }
+.education-diagram[data-edu-tool="gpa-scale"] h2 { font-weight: 750; letter-spacing: -.01em; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-helper { font-size: .75rem; opacity: .85; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-svg { max-width: 460px; margin-top: 8px; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-note { margin-top: 2px; font-size: .75rem; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-gpa-blue { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-gpa-teal { fill: var(--edu-gpa-teal); }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-gpa-track { fill: url(#edu-gpa-track); stroke: var(--border); stroke-width: 1; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-gpa-shadow { fill: rgb(0 0 0 / .07); pointer-events: none; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-gpa-marker { fill: var(--card); stroke-width: 2; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-gpa-bridge { fill: none; stroke: var(--muted); stroke-width: 1.5; opacity: .75; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-gpa-direction { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-gpa-tick { stroke: var(--muted); stroke-width: 1; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-value-tip { padding: 5px 8px; font-size: 12px; transition: none; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-hover-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.education-diagram[data-edu-tool="gpa-scale"] .edu-hover-overlay { border-radius: inherit; }
+.education-diagram[data-edu-tool="cgpa"] { --edu-cgpa-teal: #18857e; --edu-cgpa-amber: #9f621e; --edu-cgpa-blue-end: var(--caluler-brand-secondary); background: linear-gradient(145deg, color-mix(in srgb, var(--edu-blue) 3%, var(--card)), var(--card) 65%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 8px 24px rgb(17 111 159 / .06); }
+html[data-theme="dark"] .education-diagram[data-edu-tool="cgpa"],
+body.dark-mode .education-diagram[data-edu-tool="cgpa"] { --edu-cgpa-teal: #61ddd2; --edu-cgpa-amber: #f2b760; --edu-cgpa-blue-end: color-mix(in srgb, var(--caluler-brand-accent) 82%, var(--card)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06), 0 8px 24px rgb(0 0 0 / .12); }
+.education-diagram[data-edu-tool="cgpa"] .edu-heading { min-height: 0; }
+.education-diagram[data-edu-tool="cgpa"] h2 { font-weight: 750; letter-spacing: -.01em; }
+.education-diagram[data-edu-tool="cgpa"] .edu-helper { font-size: .75rem; opacity: .85; }
+.education-diagram[data-edu-tool="cgpa"] .edu-svg { max-width: 460px; margin-top: 8px; }
+.education-diagram[data-edu-tool="cgpa"] .edu-note { margin-top: 2px; font-size: .75rem; }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-card { fill: url(#edu-cgpa-card); stroke-width: 1; }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-previous .edu-cgpa-card { stroke: color-mix(in srgb, var(--edu-blue) 30%, var(--border)); }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-semester .edu-cgpa-card { stroke: color-mix(in srgb, var(--edu-cgpa-teal) 30%, var(--border)); }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-previous-text { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-semester-text { fill: var(--edu-cgpa-teal); }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-result-text { fill: var(--edu-cgpa-amber); }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-result-panel { fill: url(#edu-cgpa-result); stroke: color-mix(in srgb, var(--edu-cgpa-amber) 30%, var(--border)); stroke-width: 1; }
+.education-diagram[data-edu-tool="cgpa"] { --edu-cgpa-credit-teal: #147d60; --edu-cgpa-credit-shadow: rgb(0 0 0 / .10); }
+html[data-theme="dark"] .education-diagram[data-edu-tool="cgpa"],
+body.dark-mode .education-diagram[data-edu-tool="cgpa"] { --edu-cgpa-credit-teal: #55d6a0; --edu-cgpa-credit-shadow: rgb(0 0 0 / .18); }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-credit-shadow { fill: var(--edu-cgpa-credit-shadow); }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-credit-edge { fill: none; stroke: rgb(0 0 0 / .12); stroke-width: 1; }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-credit-highlight { fill: none; stroke: rgb(255 255 255 / .40); stroke-width: 1; stroke-linecap: round; }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-credit-inset { fill: none; stroke: rgb(0 0 0 / .16); stroke-width: 1.3; stroke-linecap: round; }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-credit-seam { stroke: rgb(255 255 255 / .78); }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-track { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-shadow { fill: rgb(0 0 0 / .07); pointer-events: none; }
+.education-diagram[data-edu-tool="cgpa"] .edu-cgpa-connection { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.education-diagram[data-edu-tool="cgpa"] .edu-value-tip { padding: 5px 8px; font-size: 12px; transition: none; }
+.education-diagram[data-edu-tool="cgpa"] .edu-hover-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.education-diagram[data-edu-tool="cgpa"] .edu-hover-overlay { border-radius: inherit; }
+.education-diagram[data-edu-tool="gpa"] { --edu-sky-teal: #148a79; --edu-sky-violet: #8061ad; --edu-sky-blue-top: var(--caluler-brand-secondary); background: linear-gradient(145deg, color-mix(in srgb, var(--edu-blue) 3%, var(--card)), var(--card) 65%); }
+html[data-theme="dark"] .education-diagram[data-edu-tool="gpa"],
+body.dark-mode .education-diagram[data-edu-tool="gpa"] { --edu-sky-teal: #4de0b7; --edu-sky-violet: #c1a2f4; --edu-sky-blue-top: color-mix(in srgb, var(--caluler-brand-accent) 85%, var(--card)); }
+.education-diagram[data-edu-tool="gpa"] .edu-heading { min-height: 0; }
+.education-diagram[data-edu-tool="gpa"] h2 { font-weight: 750; letter-spacing: -.01em; }
+.education-diagram[data-edu-tool="gpa"] .edu-helper { font-size: .75rem; opacity: .85; }
+.education-diagram[data-edu-tool="gpa"] .edu-svg { max-width: 460px; margin-top: 8px; }
+.education-diagram[data-edu-tool="gpa"] .edu-note { margin-top: 2px; font-size: .75rem; }
+.education-diagram[data-edu-tool="gpa"] .edu-sky-blue { fill: var(--edu-blue); }
+.education-diagram[data-edu-tool="gpa"] .edu-sky-shadow { fill: rgb(0 0 0 / .09); }
+.education-diagram[data-edu-tool="gpa"] .edu-sky-highlight { fill: none; stroke: rgb(255 255 255 / .38); stroke-width: 1; stroke-linecap: round; }
+.education-diagram[data-edu-tool="gpa"] .edu-sky-inset { fill: none; stroke: rgb(0 0 0 / .14); stroke-width: 1.3; }
+.education-diagram[data-edu-tool="gpa"] .edu-sky-baseline { stroke: var(--border); stroke-width: 1.3; }
+.education-diagram[data-edu-tool="gpa"] .edu-sky-average { stroke: var(--text); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.education-diagram[data-edu-tool="gpa"] .edu-sky-average-label-bg { fill: var(--card); opacity: .94; }
+.education-diagram[data-edu-tool="gpa"] .edu-sky-average-halo { stroke: var(--card); stroke-width: 3.5; opacity: .8; }
+.education-diagram[data-edu-tool="gpa"] .edu-value-tip { padding: 5px 8px; font-size: 12px; transition: none; }
+.education-diagram[data-edu-tool="gpa"] .edu-hover-link { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.education-diagram[data-edu-tool="gpa"] .edu-hover-overlay { border-radius: inherit; }
+.education-diagram .edu-muted { fill: var(--muted); }
+.education-diagram .edu-text { fill: var(--text); }
+.education-diagram .edu-outline { fill: var(--card); stroke: var(--border); }
+.education-diagram .edu-blue { fill: var(--edu-blue); }
+.education-diagram .edu-cyan { fill: var(--caluler-brand-accent); }
+.education-diagram .edu-teal { fill: #35ADA5; }
+.education-diagram .edu-amber { fill: #DA9843; }
+.education-diagram .edu-purple { fill: #8974B8; }
+.education-diagram .edu-line { stroke: var(--border); }
+.education-diagram [data-edu-value] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.education-diagram [data-edu-value]:focus-visible { outline: 2px solid var(--caluler-brand-accent); outline-offset: 2px; }
+.edu-hover-overlay {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.edu-value-tip {
+  position: absolute;
+  max-width: min(240px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 8px 11px;
+  border: 2px solid var(--edu-tip-color, var(--caluler-brand-accent));
+  border-left-width: 5px;
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  box-shadow: 0 5px 18px rgb(0 0 0 / .16);
+  pointer-events: none;
+  transition: left 70ms ease-out, top 70ms ease-out;
+}
+@media (min-width: 768px) {
+  .edu-live-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 20px; }
+}
+@media (max-width: 767px) {
+  .education-diagram { padding: 14px; border-radius: 16px; }
+  .education-diagram .edu-heading { padding-inline-end: 90px; }
+  .education-diagram h2 { font-size: 1rem; overflow-wrap: anywhere; }
+}
+@media print {
+  .education-diagram[data-edu-tool="gpa"] .edu-hover-overlay { display: none !important; }
+  .education-diagram[data-edu-tool="cgpa"] .edu-hover-overlay { display: none !important; }
+  .education-diagram[data-edu-tool="gpa-scale"] .edu-hover-overlay { display: none !important; }
+  .education-diagram[data-edu-tool="reading-time"] .edu-hover-overlay { display: none !important; }
+  .education-diagram[data-edu-tool="exam-score"] .edu-hover-overlay { display: none !important; }
+  .education-diagram[data-edu-tool="study-time"] .edu-hover-overlay { display: none !important; }
+  .education-diagram[data-edu-tool="attendance"] .edu-hover-overlay { display: none !important; }
+  .education-diagram[data-edu-tool="weighted-grade"] .edu-hover-overlay { display: none !important; }
+  .education-diagram[data-edu-tool="grade-percentage"] .edu-hover-overlay { display: none !important; }
+  .edu-value-tip { display: none !important; }
+  .education-diagram { break-inside: avoid; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .education-diagram *, .edu-value-tip { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
+}

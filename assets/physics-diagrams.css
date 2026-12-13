@@ -44,6 +44,11 @@ html:root body[data-caluler-category="Physics & Electromagnetism"] .calculator.p
 .phys-diagram .phys-note { min-height:4.2em; font-size:13px; line-height:1.4; color:var(--muted); margin:10px 0 0; }
 .phys-diagram .phys-validation { font-size:14px; color:var(--phys-negative); margin:8px 0 0; }
 .phys-diagram [hidden] { display:none!important; }
+.phys-diagram.phys-scene-electric-potential-from-charge .phys-interactive { cursor:crosshair; }
+.phys-diagram.phys-scene-electric-potential-from-charge .phys-calculated-context {
+  fill:var(--phys-positive); font-size:11px; font-weight:700; letter-spacing:.015em;
+  font-variant-numeric:tabular-nums;
+}
 .phys-tooltip {
   position:fixed; z-index:12000; box-sizing:border-box; max-width:min(300px,calc(100vw - 16px));
   padding:9px 12px; border:2px solid var(--phys-tip); border-radius:12px;
@@ -51,6 +56,13 @@ html:root body[data-caluler-category="Physics & Electromagnetism"] .calculator.p
   font:600 14px/1.45 Arial,Helvetica,sans-serif; white-space:pre-line; overflow-wrap:anywhere; pointer-events:none;
 }
 .phys-tooltip[hidden] { display:none!important; }
+.phys-tooltip--pointed { --phys-arrow-x:50%; }
+.phys-tooltip--pointed::after {
+  position:absolute; left:var(--phys-arrow-x); width:0; height:0; border:7px solid transparent;
+  content:""; filter:drop-shadow(0 1px 1px rgba(0,0,0,.12));
+}
+.phys-tooltip--pointed[data-arrow-side="bottom"]::after { top:100%; border-top-color:var(--phys-tip); transform:translateX(-50%); }
+.phys-tooltip--pointed[data-arrow-side="top"]::after { bottom:100%; border-bottom-color:var(--phys-tip); transform:translateX(-50%); }
 :root[data-theme="dark"] .phys-diagram,body.dark-mode .phys-diagram {
   --phys-current:var(--caluler-brand-accent); --phys-field:var(--caluler-brand-accent); --phys-positive:#68E0A0;
   --phys-secondary:#FFC166; --phys-negative:#FF929B; --phys-material:#D3AEFF;
@@ -72,6 +84,11 @@ html:root body[data-caluler-category="Physics & Electromagnetism"] .calculator.p
   .phys-diagram > h2 { font-size:18px; }
   .phys-diagram .phys-svg text,.phys-diagram .phys-svg .phys-small { font-size:18px; }
   .phys-diagram .phys-readout strong { font-size:18px; }
+}
+@media(max-width:560px) {
+  .phys-diagram.phys-scene-electric-potential-from-charge .phys-calculated-context { font-size:9px!important; }
+  .phys-diagram.phys-scene-electric-potential-from-charge .phys-svg text { font-size:13px; }
+  .phys-diagram.phys-scene-electric-potential-from-charge .phys-svg .phys-small { font-size:12px; }
 }
 
 /* Coulomb's Law only: the other scientific scenes retain their existing styles. */

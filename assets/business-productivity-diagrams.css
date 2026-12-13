@@ -1,0 +1,735 @@
+/* CALULER BUSINESS & PRODUCTIVITY DIAGRAMS V1 */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 2vw, 30px);
+  min-width: 0;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-inputs,
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel { min-width: 0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-inputs .form-grid { display:grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap:13px 16px !important; align-items:start !important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-inputs .form-grid > .field { display:flex !important; flex-direction:column !important; align-items:stretch !important; justify-content:flex-start !important; gap:6px !important; min-width:0 !important; margin:0 !important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs .field input:not([readonly]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs .field select,
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs .field textarea { box-sizing:border-box !important; width:100% !important; min-width:0 !important; max-width:100% !important; min-height:var(--caluler-form-control-height,46px) !important; height:auto !important; padding:var(--caluler-form-pad-block,10px) var(--caluler-form-pad-inline,14px) !important; border-radius:16px !important; font-size:16px !important; line-height:1.4 !important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs .field[data-caluler-affix] input { padding-right:46px !important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-inputs > .btn { display:block !important; box-sizing:border-box !important; width:min(100%,330px) !important; max-width:330px !important; min-height:var(--caluler-form-control-height,46px) !important; height:auto !important; margin:var(--caluler-calculate-gap,24px) auto 0 !important; padding:10px 16px !important; border-radius:14px !important; font-size:15.5px !important; line-height:1.35 !important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel {
+  --biz-panel-bg: var(--card, #FFFFFF);
+  --biz-panel-border: var(--border, #E2E8F0);
+  --biz-ink: var(--text, #0F172A);
+  --biz-muted: var(--muted, #60738B);
+  --biz-grid: #DCE6EF;
+  box-sizing:border-box !important;
+  width:100% !important;
+  margin:0 !important;
+  padding:16px !important;
+  border:1px solid var(--biz-panel-border) !important;
+  border-radius:16px !important;
+  background:var(--biz-panel-bg) !important;
+  box-shadow:none !important;
+  color: var(--biz-ink);
+  overflow: hidden;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-heading { box-sizing:border-box; display:flex; align-items:center; justify-content:flex-start; gap:10px; min-height:0; padding-inline-end:100px; margin:0 0 8px; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-title { min-width:0; margin:0; color:var(--biz-ink); font-size:1.15rem; line-height:1.4; font-weight:700; letter-spacing:0; overflow-wrap:anywhere; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-note { margin:0 0 14px; color:var(--biz-muted); font-size:1rem; line-height:1.65; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel .finance-live-items { width:100%; min-width:0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel svg.finance-visual-svg { display:block; width:100%; height:auto; max-width:100%; overflow:visible; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel svg text { font-family:Inter, Arial, Helvetica, sans-serif; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel [data-caluler-value-label] { cursor:pointer; outline:none; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel [data-caluler-value-label]:focus-visible { stroke:var(--caluler-brand-primary); stroke-width:3; stroke-dasharray:4 3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel g[data-key="revenue-region"][data-caluler-tooltip-interpolation]:focus-visible .biz-be-hit-region { stroke:var(--caluler-brand-accent); stroke-width:9; stroke-opacity:.2; stroke-dasharray:none; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel g[data-key="cost-region"][data-caluler-tooltip-interpolation]:focus-visible .biz-be-hit-region { stroke:#D98A19; stroke-width:9; stroke-opacity:.2; stroke-dasharray:none; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel g[data-caluler-value-label]:focus-visible .biz-markup-line { stroke:var(--caluler-brand-primary); stroke-width:10; stroke-dasharray:3 3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel svg.finance-visual-svg path.biz-markup-cost-region[data-caluler-value-label]:focus-visible { stroke:var(--caluler-brand-accent); stroke-width:4; stroke-dasharray:3 3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel svg.finance-visual-svg path.biz-markup-addition-region[data-caluler-value-label]:focus-visible { stroke:#D98A19; stroke-width:4; stroke-dasharray:3 3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] > header.biz-diagram-heading {
+  position:relative!important; isolation:isolate; display:flex; align-items:center; justify-content:flex-start; gap:13px;
+  box-sizing:border-box; width:calc(100% + 32px)!important; max-width:none!important; min-height:72px!important;
+  margin:-16px -16px 4px!important; padding:10px 108px 10px 18px!important; overflow:hidden;
+  border-radius:15px 15px 0 0; color:#FFFFFF; background:var(--caluler-brand-gradient)!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] > header.biz-diagram-heading::after {
+  content:""; position:absolute; z-index:0; inset:-2px 0 0 auto; width:62%;
+  background:linear-gradient(145deg,transparent 43%,rgba(255,255,255,.12) 43.3%,rgba(255,255,255,.04) 77%,transparent 77.3%);
+  clip-path:ellipse(78% 138% at 82% -18%); pointer-events:none;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] .biz-markup-heading-icon {
+  position:relative; z-index:1; flex:0 0 44px; display:grid; place-items:center; width:44px; height:44px;
+  border:1px solid rgba(255,255,255,.38); border-radius:12px; background:linear-gradient(150deg,rgba(88,217,255,.42),rgba(17,111,159,.54));
+  box-shadow:inset 0 1px rgba(255,255,255,.26),0 4px 10px rgba(4,29,55,.2);
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] .biz-markup-heading-icon svg { display:block; width:25px; height:25px; fill:none; stroke:#FFFFFF; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] .biz-diagram-title { position:relative; z-index:1; min-width:0; margin:0; color:#FFFFFF; font-family:var(--caluler-font-heading); font-size:1.22rem; line-height:1.2; font-weight:700; letter-spacing:normal; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] > header.biz-diagram-heading > .caluler-diagram-export-actions {
+  position:absolute!important; inset-block-start:50%!important; inset-inline-end:12px!important; inset-block-end:auto!important;
+  display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:flex-end!important;
+  gap:8px!important; width:88px!important; min-width:88px!important; height:40px!important; margin:0!important; padding:0!important;
+  transform:translateY(-50%)!important; z-index:2;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) {
+  color:#FFFFFF!important; border-color:transparent!important; background:transparent!important; box-shadow:none!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):is(:hover,:focus-visible) {
+  color:#FFFFFF!important; border-color:rgba(255,255,255,.42)!important; background:rgba(255,255,255,.15)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.18)!important; outline-color:rgba(255,255,255,.82);
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):active:not(:disabled) { background:rgba(255,255,255,.22)!important; }
+@media (max-width: 600px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] > header.biz-diagram-heading { width:calc(100% + 20px)!important; min-height:58px!important; margin:-10px -10px 4px!important; padding:7px 92px 7px 12px!important; gap:9px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] .biz-markup-heading-icon { flex-basis:34px; width:34px; height:34px; border-radius:10px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] .biz-markup-heading-icon svg { width:21px; height:21px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] .biz-diagram-title { font-size:1.02rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] > header.biz-diagram-heading > .caluler-diagram-export-actions { inset-inline-end:7px!important; gap:3px!important; width:76px!important; min-width:76px!important; height:36px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="markup"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex-basis:36px!important; width:36px!important; height:36px!important; min-width:36px!important; min-height:36px!important; max-width:36px!important; max-height:36px!important; padding:7px!important; }
+}
+
+/* Operating Profit Waterfall: page-scoped premium treatment. */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] {
+  --biz-op-baseline:#6F879A; --biz-op-connector:#91A6B8; --biz-op-green:#16864B; --biz-op-red:#C74650; --biz-op-neutral:#526A7C;
+  --biz-op-revenue-label-bg:#EAF7FD; --biz-op-revenue-label-border:#AFDDEE;
+  --biz-op-costs-label-bg:#FFF5DE; --biz-op-costs-label-border:#E9C982;
+  --biz-op-adjustment-label-bg:#E7F7EE; --biz-op-adjustment-label-border:#A9DDBB;
+  --biz-op-income-label-bg:#E7F7EE; --biz-op-income-label-border:#A9DDBB;
+  --biz-op-loss-label-bg:#FCEBED; --biz-op-loss-label-border:#E7B0B4;
+  --biz-op-neutral-label-bg:#EEF3F7; --biz-op-neutral-label-border:#C7D4DE;
+  --biz-op-strip-top:#F1FAFE; --biz-op-strip-bottom:#DCEFF8; --biz-op-strip-border:#A9D9EB; --biz-op-strip-ink:#183E5B;
+}
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"],
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"],
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] {
+  --biz-op-baseline:#A8BDCA; --biz-op-connector:#7F98A9; --biz-op-green:#65D393; --biz-op-red:#FF929A; --biz-op-neutral:#B8C9D5;
+  --biz-op-revenue-label-bg:#183B50; --biz-op-revenue-label-border:#2E6F8E;
+  --biz-op-costs-label-bg:#493A23; --biz-op-costs-label-border:#9C7134;
+  --biz-op-adjustment-label-bg:#193F30; --biz-op-adjustment-label-border:#317A55;
+  --biz-op-income-label-bg:#193F30; --biz-op-income-label-border:#317A55;
+  --biz-op-loss-label-bg:#48282D; --biz-op-loss-label-border:#9A4D55;
+  --biz-op-neutral-label-bg:#283B49; --biz-op-neutral-label-border:#506879;
+  --biz-op-strip-top:#203C4C; --biz-op-strip-bottom:#192F3C; --biz-op-strip-border:#3A6B82; --biz-op-strip-ink:#D6EBF5;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] > header.biz-diagram-heading {
+  position:relative!important; isolation:isolate; display:flex!important; align-items:center!important; justify-content:flex-start!important; gap:12px!important;
+  box-sizing:border-box; width:calc(100% + 32px)!important; max-width:none!important; min-height:76px!important; margin:-16px -16px 4px!important;
+  padding:10px 108px 10px 18px!important; overflow:hidden; border-radius:15px 15px 0 0; color:#FFFFFF; background:var(--caluler-brand-gradient)!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] > header.biz-diagram-heading::after {
+  content:""; position:absolute; z-index:0; inset:0 0 -1px auto; width:58%; background:linear-gradient(150deg,transparent 45%,rgba(255,255,255,.10) 45.3%,rgba(255,255,255,.035) 76%,transparent 76.3%); clip-path:polygon(22% 0,100% 0,100% 100%,0 100%); pointer-events:none;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-margin-heading-icon { position:relative; z-index:1; flex:0 0 44px; display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.4); border-radius:50%; background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.34),transparent 43%),linear-gradient(145deg,#58D9FF 0%,#1686B5 58%,#116F9F 100%); box-shadow:inset 0 1px rgba(255,255,255,.28),0 4px 10px rgba(4,29,55,.2); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-margin-heading-icon svg { display:block; width:27px; height:27px; fill:none; stroke:#FFFFFF; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-margin-heading-copy { position:relative; z-index:1; min-width:0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-diagram-title { margin:0; color:#FFFFFF; font-family:var(--caluler-font-heading),Manrope,Arial,sans-serif; font-size:1.22rem; line-height:1.16; font-weight:700; letter-spacing:normal; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-margin-subtitle { margin:3px 0 0; color:rgba(255,255,255,.92); font-family:var(--caluler-font-body),Inter,Arial,sans-serif; font-size:.84rem; line-height:1.28; font-weight:500; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-margin-status { display:inline-block; margin-inline-start:.28em; color:rgba(255,255,255,.78); font-size:.78em; white-space:nowrap; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions { position:absolute!important; inset-block-start:50%!important; inset-inline-end:12px!important; inset-block-end:auto!important; display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:flex-end!important; gap:8px!important; width:88px!important; min-width:88px!important; height:40px!important; margin:0!important; padding:0!important; transform:translateY(-50%)!important; z-index:2; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { color:#FFFFFF!important; border-color:transparent!important; background:transparent!important; box-shadow:none!important; opacity:1!important; filter:none!important; flex:0 0 40px!important; width:40px!important; min-width:40px!important; max-width:40px!important; height:40px!important; min-height:40px!important; max-height:40px!important; border-radius:8px!important; transition:background-color .18s ease,border-color .18s ease,outline-color .18s ease!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):hover { color:#FFFFFF!important; border-color:rgba(255,255,255,.38)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important;  opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):focus-visible { color:#FFFFFF!important; border-color:rgba(255,255,255,.48)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; opacity:1!important; filter:none!important; outline:2px solid #FFFFFF!important; outline-offset:-3px!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):active:not(:disabled) { color:#FFFFFF!important; border-color:rgba(255,255,255,.52)!important; background:rgba(255,255,255,.24)!important; box-shadow:none!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] svg.finance-visual-svg { display:block; width:100%; max-width:100%; height:auto; overflow:visible; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] svg text { font-family:var(--caluler-font-body),Inter,Arial,Helvetica,sans-serif; font-variant-numeric:tabular-nums; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-connector { stroke:var(--biz-op-connector); stroke-width:2; stroke-dasharray:5 4; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-revenue { color:var(--caluler-brand-primary); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-costs { color:#D98A19; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-adjustment { color:var(--biz-op-green); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-income { color:var(--biz-op-green); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-loss { color:var(--biz-op-red); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-neutral { color:var(--biz-op-neutral); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] [data-key^="op-"]:focus-visible { outline:none; filter:drop-shadow(0 0 3px var(--caluler-brand-accent)); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-column:focus-visible { stroke:#FFFFFF; stroke-width:3; stroke-dasharray:4 3; }
+@media (max-width: 600px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] > header.biz-diagram-heading { width:calc(100% + 20px)!important; min-height:72px!important; margin:-10px -10px 4px!important; padding:8px 82px 8px 10px!important; gap:8px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-margin-heading-icon { flex-basis:38px; width:38px; height:38px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-margin-heading-icon svg { width:23px; height:23px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-diagram-title { font-size:1rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] .biz-op-margin-subtitle { font-size:.68rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions { inset-inline-end:6px!important; gap:4px!important; width:76px!important; min-width:76px!important; height:36px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="operating-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex-basis:36px!important; width:36px!important; min-width:36px!important; max-width:36px!important; height:36px!important; min-height:36px!important; max-height:36px!important; padding:7px!important; }
+}
+
+/* Revenue-to-Margin Split: approved gross-margin diagram. */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] {
+  --biz-gm-ink:#102D46; --biz-gm-muted:#49657C; --biz-gm-profit:#168A45; --biz-gm-loss:#C74650; --biz-gm-neutral:#587189;
+  --biz-gm-badge-positive-top:#F0FFF0; --biz-gm-badge-positive-bottom:#D6F6D5; --biz-gm-badge-loss-top:#FFF2F2; --biz-gm-badge-loss-bottom:#F9DEDF; --biz-gm-badge-neutral-top:#F2F8FC; --biz-gm-badge-neutral-bottom:#E1EBF2;
+  --biz-gm-profit-text:#075B2B; --biz-gm-loss-text:#922D38; --biz-gm-neutral-text:#344E63;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] > header.biz-diagram-heading {
+  position:relative!important; isolation:isolate; display:flex!important; align-items:center!important; justify-content:flex-start!important; gap:13px;
+  box-sizing:border-box; width:calc(100% + 32px)!important; max-width:none!important; min-height:82px!important; margin:-16px -16px 8px!important; padding:11px 112px 11px 18px!important; overflow:hidden;
+  border-radius:15px 15px 0 0; color:#FFFFFF; background:var(--caluler-brand-gradient)!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] > header.biz-diagram-heading::after {
+  content:""; position:absolute; z-index:0; inset:0 0 -1px auto; width:58%; background:linear-gradient(150deg,transparent 45%,rgba(255,255,255,.10) 45.3%,rgba(255,255,255,.035) 76%,transparent 76.3%); clip-path:polygon(22% 0,100% 0,100% 100%,0 100%); pointer-events:none;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-heading-icon {
+  position:relative; z-index:1; flex:0 0 48px; display:grid; place-items:center; width:48px; height:48px; border:1px solid rgba(255,255,255,.38); border-radius:50%;
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.34),transparent 42%),linear-gradient(145deg,#58D9FF 0%,#1686B5 58%,#116F9F 100%); box-shadow:inset 0 1px rgba(255,255,255,.26),0 4px 10px rgba(4,29,55,.2);
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-heading-icon svg { display:block; width:27px; height:27px; fill:none; stroke:#FFFFFF; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1px rgba(5,51,77,.25)); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-heading-copy { position:relative; z-index:1; min-width:0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-diagram-title { color:#FFFFFF; font-family:var(--caluler-font-heading),Manrope,Arial,sans-serif; font-size:1.35rem; line-height:1.15; font-weight:750; letter-spacing:normal; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-subtitle { margin:4px 0 0; color:rgba(255,255,255,.92); font-family:var(--caluler-font-body),Inter,Arial,sans-serif; font-size:.9rem; line-height:1.3; font-weight:500; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-preview-note { display:inline-block; margin-inline-start:.3em; vertical-align:baseline; color:rgba(255,255,255,.78); font-size:.78em; white-space:nowrap; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] svg text { font-family:var(--caluler-font-body),Inter,Arial,Helvetica,sans-serif; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-sales { color:var(--caluler-brand-primary); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-cost { color:#D98A19; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-profit { color:var(--biz-gm-profit); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-loss { color:var(--biz-gm-loss); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] [data-key^="gm-"]:focus-visible { outline:none; filter:drop-shadow(0 0 3px var(--caluler-brand-accent)); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] [data-key^="gm-"]:focus-visible rect { stroke:#FFFFFF; stroke-width:2.8; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions { position:absolute!important; inset-block-start:50%!important; inset-inline-end:12px!important; inset-block-end:auto!important; display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:flex-end!important; gap:8px!important; width:88px!important; min-width:88px!important; height:40px!important; margin:0!important; padding:0!important; transform:translateY(-50%)!important; z-index:2; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { display:grid!important; place-items:center!important; flex:0 0 40px!important; width:40px!important; min-width:40px!important; max-width:40px!important; height:40px!important; min-height:40px!important; max-height:40px!important; padding:9px!important; color:#FFFFFF!important; border:1px solid transparent!important; border-radius:8px!important; background:transparent!important; box-shadow:none!important; opacity:1!important; filter:none!important; transition:background-color .18s ease,border-color .18s ease,outline-color .18s ease!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):hover { color:#FFFFFF!important; border-color:rgba(255,255,255,.38)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; outline:none!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):focus-visible { color:#FFFFFF!important; border-color:rgba(255,255,255,.48)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; outline:2px solid #FFFFFF!important; outline-offset:-3px!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):active:not(:disabled) { color:#FFFFFF!important; border-color:rgba(255,255,255,.52)!important; background:rgba(255,255,255,.24)!important; box-shadow:none!important; opacity:1!important; filter:none!important; }
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"],
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"],
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] {
+  --biz-gm-ink:#EAF5FC; --biz-gm-muted:#C0D4E3; --biz-gm-profit:#44D17A; --biz-gm-loss:#FF777F; --biz-gm-neutral:#B7C7D4;
+  --biz-gm-badge-positive-top:#183C2B; --biz-gm-badge-positive-bottom:#123321; --biz-gm-badge-loss-top:#48272C; --biz-gm-badge-loss-bottom:#351D22; --biz-gm-badge-neutral-top:#273746; --biz-gm-badge-neutral-bottom:#1C2B38;
+  --biz-gm-profit-text:#B7F4C6; --biz-gm-loss-text:#FFC0C4; --biz-gm-neutral-text:#D7E4ED;
+}
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-cost,
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-cost,
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-cost { color:#F2B24D; }
+@media (max-width: 600px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] > header.biz-diagram-heading { width:calc(100% + 20px)!important; min-height:76px!important; margin:-10px -10px 8px!important; padding:8px 82px 8px 10px!important; gap:8px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-heading-icon { flex-basis:38px; width:38px; height:38px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-heading-icon svg { width:22px; height:22px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-diagram-title { font-size:1rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] .biz-gm-subtitle { margin-top:3px; font-size:.72rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions { inset-inline-end:6px!important; gap:3px!important; width:70px!important; min-width:70px!important; height:34px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="gross-margin"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex-basis:32px!important; width:32px!important; min-width:32px!important; max-width:32px!important; height:32px!important; min-height:32px!important; max-height:32px!important; padding:6px!important; }
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .caluler-finance-value-tooltip {
+  position:fixed; z-index:100000; box-sizing:border-box; width:max-content; max-width:calc(100vw - 16px);
+  padding:8px 11px; border:1px solid var(--border,#CBD5E1); border-radius:9px;
+  background:var(--card,#FFFFFF); color:var(--text,#0F172A); box-shadow:0 8px 24px rgba(15,23,42,.22);
+  font-size:.9rem; font-weight:650; line-height:1.4; overflow-wrap:anywhere; pointer-events:none;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .caluler-finance-value-tooltip[hidden] { display:none !important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] #caluler-finance-value-tooltip[data-caluler-color-match="true"] {
+  border-color:var(--caluler-tooltip-color); border-inline-start:4px solid var(--caluler-tooltip-color);
+  color:var(--caluler-tooltip-ink); max-height:calc(100dvh - 16px); overflow:hidden;
+}
+/* Inventory Turnover premium stock rotation diagram. */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] {
+  --biz-turnover-card-label:#31566F; --biz-turnover-card-value:#123F60; --biz-turnover-cycle-ink:#087E75; --biz-turnover-cycle-muted:#4B6479; --biz-turnover-loss:#C7424D; --biz-turnover-cycle-color:#168F83; --biz-turnover-ring-base:12; --biz-turnover-ring-peak:15;
+  --biz-turnover-cogs-top:#F1FAFF; --biz-turnover-cogs-bottom:#D4ECF8; --biz-turnover-cogs-border:#A5D7ED; --biz-turnover-cogs-icon:#E5F5FC;
+  --biz-turnover-stock-top:#FFF8E8; --biz-turnover-stock-bottom:#F8E6BF; --biz-turnover-stock-border:#E9C677; --biz-turnover-stock-icon:#FFF0D2;
+  --biz-turnover-center-top:#FFFFFF; --biz-turnover-center-bottom:#E9F7F5; --biz-turnover-arc-muted:#B5DCE8;
+}
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"],
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"],
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] {
+  --biz-turnover-card-label:#D7EAF4; --biz-turnover-card-value:#F0FAFF; --biz-turnover-cycle-ink:#75E0D0; --biz-turnover-cycle-muted:#B8CED8; --biz-turnover-loss:#FF8990; --biz-turnover-cycle-color:#4ED2C0;
+  --biz-turnover-cogs-top:#183B50; --biz-turnover-cogs-bottom:#123247; --biz-turnover-cogs-border:#286C8E; --biz-turnover-cogs-icon:#214B61;
+  --biz-turnover-stock-top:#493A23; --biz-turnover-stock-bottom:#382B1A; --biz-turnover-stock-border:#9C7134; --biz-turnover-stock-icon:#5B4525;
+  --biz-turnover-center-top:#203B48; --biz-turnover-center-bottom:#18343D; --biz-turnover-arc-muted:#4E9B9C;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] > header.biz-diagram-heading {
+  position:relative!important; isolation:isolate; display:flex!important; align-items:center!important; justify-content:flex-start!important; gap:12px!important;
+  box-sizing:border-box; width:calc(100% + 32px)!important; max-width:none!important; min-height:66px!important; margin:-16px -16px 5px!important;
+  padding:8px 108px 8px 18px!important; overflow:hidden; border-radius:15px 15px 0 0; color:#FFFFFF; background:var(--caluler-brand-gradient)!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] > header.biz-diagram-heading::after {
+  content:""; position:absolute; z-index:0; inset:0 0 -1px auto; width:58%; background:linear-gradient(150deg,transparent 45%,rgba(255,255,255,.10) 45.3%,rgba(255,255,255,.035) 76%,transparent 76.3%); clip-path:polygon(22% 0,100% 0,100% 100%,0 100%); pointer-events:none;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-turnover-heading-icon {
+  position:relative; z-index:1; flex:0 0 44px; display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.4); border-radius:50%;
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.34),transparent 43%),linear-gradient(145deg,#58D9FF 0%,#1686B5 58%,#116F9F 100%); box-shadow:inset 0 1px rgba(255,255,255,.28),0 4px 10px rgba(4,29,55,.2);
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-turnover-heading-icon svg { display:block; width:30px; height:30px; fill:none; stroke:#FFFFFF; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1px rgba(5,51,77,.25)); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-turnover-heading-copy { position:relative; z-index:1; min-width:0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-diagram-title { margin:0; color:#FFFFFF; font-family:var(--caluler-font-heading),Manrope,Arial,sans-serif; font-size:1.18rem; line-height:1.16; font-weight:700; letter-spacing:normal; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-turnover-subtitle { margin:3px 0 0; color:rgba(255,255,255,.92); font-family:var(--caluler-font-body),Inter,Arial,sans-serif; font-size:.82rem; line-height:1.28; font-weight:500; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-turnover-preview-note { display:inline-block; margin-inline-start:.3em; color:rgba(255,255,255,.78); font-size:.78em; white-space:nowrap; vertical-align:baseline; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] > header.biz-diagram-heading > .caluler-diagram-export-actions {
+  position:absolute!important; inset-block-start:50%!important; inset-inline-end:12px!important; inset-block-end:auto!important; display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:flex-end!important;
+  gap:8px!important; width:88px!important; min-width:88px!important; height:40px!important; margin:0!important; padding:0!important; transform:translateY(-50%)!important; z-index:2;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) {
+  color:#FFFFFF!important; border-color:transparent!important; background:transparent!important; box-shadow:none!important; opacity:1!important; filter:none!important; flex:0 0 40px!important; width:40px!important; min-width:40px!important; max-width:40px!important; height:40px!important; min-height:40px!important; max-height:40px!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):hover {
+  color:#FFFFFF!important; border-color:rgba(255,255,255,.38)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):focus-visible {
+  color:#FFFFFF!important; border-color:rgba(255,255,255,.48)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; opacity:1!important; filter:none!important; outline:2px solid #FFFFFF!important; outline-offset:-3px!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):active:not(:disabled) {
+  color:#FFFFFF!important; border-color:rgba(255,255,255,.52)!important; background:rgba(255,255,255,.24)!important; box-shadow:none!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):disabled { color:#FFFFFF!important; border-color:transparent!important; background:transparent!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] svg.finance-visual-svg { display:block; width:100%; max-width:100%; height:auto; overflow:visible; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] svg text { font-family:var(--caluler-font-body),Inter,Arial,Helvetica,sans-serif; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-turnover-cogs { color:var(--caluler-brand-primary); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-turnover-stock { color:#C57D18; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-turnover-cycle { color:var(--biz-turnover-cycle-color); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] [data-key^="turnover-"]:focus-visible { outline:none; filter:drop-shadow(0 0 3px var(--caluler-brand-accent)); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] [data-key^="turnover-"]:focus-visible rect { stroke:#FFFFFF; stroke-width:2.8; }
+
+
+@media (max-width: 600px) {
+
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] > header.biz-diagram-heading { width:calc(100% + 20px)!important; min-height:62px!important; margin:-10px -10px 4px!important; padding:7px 92px 7px 12px!important; gap:9px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-turnover-heading-icon { flex-basis:36px; width:36px; height:36px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-turnover-heading-icon svg { width:25px; height:25px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-diagram-title { font-size:.98rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] .biz-turnover-subtitle { margin-top:2px; font-size:.68rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] > header.biz-diagram-heading > .caluler-diagram-export-actions { inset-inline-end:8px!important; gap:4px!important; width:76px!important; min-width:76px!important; height:36px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="turnover"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex-basis:36px!important; width:36px!important; min-width:36px!important; max-width:36px!important; height:36px!important; min-height:36px!important; max-height:36px!important; }
+}
+
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .caluler-business-tooltip-pointer {
+  position:fixed; inset:0; z-index:99999; width:100vw; height:100vh; overflow:visible; pointer-events:none;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .caluler-business-tooltip-pointer path {
+  stroke:var(--caluler-tooltip-color,#116F9F); filter:drop-shadow(0 1px 1px rgba(15,23,42,.16));
+}
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .caluler-finance-value-tooltip,
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .caluler-finance-value-tooltip,
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .caluler-finance-value-tooltip {
+  border-color:var(--caluler-brand-accent,#58D9FF); background:var(--card,#10283A); color:var(--text,#EAF7FF);
+}
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel,
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel,
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel {
+  --biz-panel-bg:var(--card, #10283A); --biz-panel-border:var(--border, #29475D); --biz-ink:var(--text, #EAF7FF); --biz-muted:var(--muted, #B4C7D8); --biz-grid:#315067;
+}
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-grid,
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-grid { opacity:.78; }
+/* Break-Even compact header; the renderer reallocates freed space to the plot. */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading {
+  position:relative!important; isolation:isolate; display:flex; align-items:center; justify-content:flex-start; gap:12px;
+  box-sizing:border-box; width:calc(100% + 32px)!important; max-width:none!important;
+  min-height:64px!important; margin:-16px -16px 4px!important; padding:8px 108px 8px 18px!important;
+  overflow:hidden; border-radius:15px 15px 0 0; color:#FFFFFF; background:var(--caluler-brand-gradient)!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading::after {
+  content:""; position:absolute; z-index:0; inset:0 0 -1px auto; width:58%;
+  background:linear-gradient(150deg,transparent 45%,rgba(255,255,255,.10) 45.3%,rgba(255,255,255,.035) 76%,transparent 76.3%);
+  clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-heading-icon {
+  position:relative; z-index:1; flex:0 0 40px; display:grid; place-items:center; width:40px; height:40px; border:1px solid rgba(255,255,255,.34); border-radius:11px;
+  background:linear-gradient(150deg,rgba(88,217,255,.38),rgba(17,111,159,.55)); box-shadow:inset 0 1px rgba(255,255,255,.24),0 3px 8px rgba(4,29,55,.18);
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-heading-icon svg { display:block; width:22px; height:22px; fill:none; stroke:#FFFFFF; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-diagram-heading-copy { position:relative; z-index:1; min-width:0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-diagram-title { color:#FFFFFF; font-size:1.08rem; line-height:1.2; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-subtitle { margin:2px 0 0; color:rgba(255,255,255,.9); font-size:.78rem; line-height:1.3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-preview-note { color:rgba(255,255,255,.78); font-size:.72em; white-space:nowrap; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-callout { pointer-events:none; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) {
+  color:#FFFFFF!important; border-color:transparent!important; background:transparent!important; box-shadow:none!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading > .caluler-diagram-export-actions {
+  position:absolute!important; inset-block-start:50%!important; inset-inline-end:12px!important; inset-block-end:auto!important;
+  display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:flex-end!important;
+  gap:8px!important; width:88px!important; min-width:88px!important; height:40px!important; margin:0!important; padding:0!important;
+  transform:translateY(-50%)!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) {
+  flex:0 0 40px!important; width:40px!important; min-width:40px!important; max-width:40px!important;
+  height:40px!important; min-height:40px!important; max-height:40px!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):hover {
+  color:#FFFFFF!important; border-color:rgba(255,255,255,.38)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):focus-visible {
+  color:#FFFFFF!important; border-color:rgba(255,255,255,.48)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; opacity:1!important; filter:none!important;
+  outline:2px solid #FFFFFF!important; outline-offset:-3px!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):active:not(:disabled) {
+  color:#FFFFFF!important; border-color:rgba(255,255,255,.52)!important; background:rgba(255,255,255,.24)!important; box-shadow:none!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):disabled {
+  color:#FFFFFF!important; border-color:transparent!important; background:transparent!important; opacity:1!important; filter:none!important;
+}
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-heading-icon,
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-heading-icon,
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-heading-icon { border-color:rgba(88,217,255,.42); background:linear-gradient(150deg,rgba(88,217,255,.44),rgba(17,111,159,.48)); }
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.loss text,
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.loss text,
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.loss text { fill:#FFB8BC!important; }
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.loss path,
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.loss path,
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.loss path { stroke:#FFB8BC!important; }
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.profit text,
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.profit text,
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.profit text { fill:#91E5C3!important; }
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.profit path,
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.profit path,
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-zone-pill.profit path { stroke:#91E5C3!important; }
+@media (max-width: 600px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading { width:calc(100% + 20px)!important; min-height:58px!important; margin:-10px -10px 4px!important; padding:7px 100px 7px 12px!important; gap:8px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-heading-icon { flex-basis:32px; width:32px; height:32px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-heading-icon svg { width:19px; height:19px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-diagram-title { font-size:.98rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-subtitle { font-size:.7rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] .biz-be-preview-note { font-size:.68em; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading > .caluler-diagram-export-actions { inset-inline-end:8px!important; width:80px!important; min-width:80px!important; height:36px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="break-even"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex-basis:36px!important; width:36px!important; min-width:36px!important; max-width:36px!important; height:36px!important; min-height:36px!important; max-height:36px!important; padding:7px!important; }
+}
+@media (max-width: 1199px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-workspace { grid-template-columns:minmax(0,1fr); }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel { width:100%; box-sizing:border-box; }
+}
+@media (max-width: 600px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel { padding:10px !important; border-radius:12px !important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-inputs .form-grid { gap:12px !important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-inputs .form-grid > .field { gap:5px !important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-heading { align-items:flex-start; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel svg.biz-visual-narrow text { transform:scaleX(2); transform-box:fill-box; transform-origin:center; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel svg.biz-visual-narrow text.biz-be-axis-title { transform:rotate(-90deg)!important; transform-box:fill-box; transform-origin:center; }
+}
+@media (max-width: 640px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-inputs .form-grid { grid-template-columns:minmax(0,1fr) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel * { transition-duration:.01ms!important; animation-duration:.01ms!important; }
+}
+@media print {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-workspace { grid-template-columns:1fr 1fr; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel { box-shadow:none; break-inside:avoid; }
+}
+/* Profit Margin Analysis header and responsive meter styling. */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] { --biz-profit-cost-ink:#A85D00; --biz-profit-outcome:#168A52; --biz-profit-loss:#D94B55; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] > header.biz-diagram-heading {
+  position:relative!important; isolation:isolate; display:flex; align-items:center; justify-content:flex-start; gap:12px;
+  box-sizing:border-box; width:calc(100% + 32px)!important; max-width:none!important; min-height:72px!important;
+  margin:-16px -16px 8px!important; padding:10px 108px 10px 18px!important; overflow:hidden;
+  border-radius:15px 15px 0 0; color:#FFFFFF; background:var(--caluler-brand-gradient)!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] > header.biz-diagram-heading::after {
+  content:""; position:absolute; z-index:0; inset:0 0 -1px auto; width:58%;
+  background:linear-gradient(150deg,transparent 45%,rgba(255,255,255,.10) 45.3%,rgba(255,255,255,.035) 76%,transparent 76.3%);
+  clip-path:polygon(22% 0,100% 0,100% 100%,0 100%); pointer-events:none;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-profit-heading-icon {
+  position:relative; z-index:1; flex:0 0 48px; display:grid; place-items:center; width:48px; height:48px;
+  border:1px solid rgba(255,255,255,.38); border-radius:14px;
+  background:linear-gradient(145deg,rgba(88,217,255,.42),rgba(17,111,159,.55));
+  box-shadow:inset 0 1px rgba(255,255,255,.25),0 4px 10px rgba(4,29,55,.2);
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-profit-heading-icon svg { display:block; width:29px; height:29px; fill:none; stroke:#FFFFFF; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-profit-heading-copy { position:relative; z-index:1; min-width:0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-diagram-title { color:#FFFFFF; font-family:var(--caluler-font-heading); font-size:1.2rem; line-height:1.2; font-weight:700; letter-spacing:normal; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-profit-subtitle { margin:3px 0 0; color:rgba(255,255,255,.92); font-size:.82rem; line-height:1.3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-profit-preview-note { color:rgba(255,255,255,.76); font-size:.86em; white-space:nowrap; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] > header.biz-diagram-heading > .caluler-diagram-export-actions {
+  position:absolute!important; inset-block-start:50%!important; inset-inline-end:12px!important; inset-block-end:auto!important;
+  display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:flex-end!important;
+  gap:8px!important; width:88px!important; min-width:88px!important; height:40px!important; margin:0!important; padding:0!important;
+  transform:translateY(-50%)!important; z-index:2;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) {
+  flex:0 0 40px!important; width:40px!important; min-width:40px!important; max-width:40px!important;
+  height:40px!important; min-height:40px!important; max-height:40px!important; color:#FFFFFF!important;
+  border-color:transparent!important; background:transparent!important; box-shadow:none!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):is(:hover,:focus-visible) {
+  color:#FFFFFF!important; border-color:rgba(255,255,255,.38)!important; background:rgba(255,255,255,.16)!important;
+  box-shadow:none!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):hover:not(:focus-visible) { outline:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):focus-visible {
+  border-color:rgba(255,255,255,.48)!important; outline:2px solid #FFFFFF!important; outline-offset:-3px!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):active:not(:disabled) {
+  border-color:rgba(255,255,255,.52)!important; background:rgba(255,255,255,.24)!important; box-shadow:none!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-profit-needle-region:focus-visible { outline:none; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-profit-needle-region:focus-visible .biz-profit-needle { stroke-width:4; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-profit-summary-row:focus-visible { filter:drop-shadow(0 0 4px var(--caluler-brand-accent)); }
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"],
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"],
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] { --biz-grid:#315067; --biz-profit-cost-ink:#F6C474; --biz-profit-outcome:#65D6A0; --biz-profit-loss:#FF9FA7; }
+@media (max-width: 600px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] > header.biz-diagram-heading { width:calc(100% + 20px)!important; min-height:60px!important; margin:-10px -10px 6px!important; padding:7px 92px 7px 12px!important; gap:9px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-profit-heading-icon { flex-basis:38px; width:38px; height:38px; border-radius:11px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-profit-heading-icon svg { width:24px; height:24px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-diagram-title { font-size:1.02rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] .biz-profit-subtitle { font-size:.7rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] > header.biz-diagram-heading > .caluler-diagram-export-actions { inset-inline-end:7px!important; gap:3px!important; width:76px!important; min-width:76px!important; height:36px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="profit"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex-basis:36px!important; width:36px!important; min-width:36px!important; max-width:36px!important; height:36px!important; min-height:36px!important; max-height:36px!important; padding:7px!important; }
+}
+/* END CALULER BUSINESS & PRODUCTIVITY DIAGRAMS V1 */
+
+/* Margin–Markup Bridge: premium conversion diagram, scoped to this tool only. */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] {
+  --biz-mmb-markup-ink:#9A5600; --biz-mmb-margin-ink:#087A48;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] > header.biz-diagram-heading {
+  position:relative!important; isolation:isolate; display:flex!important; align-items:center!important; justify-content:flex-start!important; gap:13px;
+  box-sizing:border-box; width:calc(100% + 32px)!important; max-width:none!important; min-height:72px!important;
+  margin:-16px -16px 8px!important; padding:10px 112px 10px 18px!important; overflow:hidden;
+  border-radius:15px 15px 0 0; color:#FFFFFF; background:var(--caluler-brand-gradient)!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] > header.biz-diagram-heading::after {
+  content:""; position:absolute; z-index:0; inset:0 0 -1px auto; width:58%;
+  background:linear-gradient(150deg,transparent 45%,rgba(255,255,255,.11) 45.3%,rgba(255,255,255,.035) 76%,transparent 76.3%);
+  clip-path:polygon(22% 0,100% 0,100% 100%,0 100%); pointer-events:none;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] .biz-margin-bridge-icon {
+  position:relative; z-index:1; flex:0 0 48px; display:grid; place-items:center; width:48px; height:48px;
+  border:1px solid rgba(255,255,255,.48); border-radius:50%; color:#FFFFFF;
+  background:linear-gradient(145deg,#58D9FF 0%,#1686B5 62%,#116F9F 100%);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.45),0 4px 12px rgba(4,35,57,.25);
+  font-family:var(--caluler-font-heading); font-size:25px; font-weight:800; line-height:1;
+  text-shadow:0 1px 2px rgba(4,35,57,.25);
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] .biz-margin-bridge-copy { position:relative; z-index:1; min-width:0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] .biz-diagram-title {
+  min-width:0; margin:0; color:#FFFFFF; font-family:var(--caluler-font-heading); font-size:1.2rem; line-height:1.2; font-weight:750; letter-spacing:normal;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] .biz-margin-bridge-subtitle { margin:3px 0 0; color:rgba(255,255,255,.92); font-size:.84rem; line-height:1.3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] .biz-margin-bridge-status {
+  position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important;
+  clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] > header.biz-diagram-heading > .caluler-diagram-export-actions {
+  position:absolute!important; inset-block-start:50%!important; inset-inline-end:12px!important; inset-block-end:auto!important;
+  display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:flex-end!important;
+  gap:8px!important; width:88px!important; min-width:88px!important; height:40px!important; margin:0!important; padding:0!important;
+  transform:translateY(-50%)!important; z-index:2;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) {
+  flex:0 0 40px!important; width:40px!important; min-width:40px!important; max-width:40px!important; height:40px!important; min-height:40px!important; max-height:40px!important;
+  padding:9px!important; color:#FFFFFF!important; border:1px solid transparent!important; border-radius:8px!important; background:transparent!important;
+  box-shadow:none!important; opacity:1!important; filter:none!important; transition:background-color .18s ease,border-color .18s ease,outline-color .18s ease!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):hover:not(:focus-visible) {
+  color:#FFFFFF!important; border-color:rgba(255,255,255,.38)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; outline:none!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):focus-visible {
+  color:#FFFFFF!important; border-color:rgba(255,255,255,.48)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important;
+  outline:2px solid #FFFFFF!important; outline-offset:-3px!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):active:not(:disabled) {
+  color:#FFFFFF!important; border-color:rgba(255,255,255,.52)!important; background:rgba(255,255,255,.24)!important; box-shadow:none!important; opacity:1!important; filter:none!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] svg.finance-visual-svg text { font-family:var(--caluler-font-body),Arial,Helvetica,sans-serif; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] svg.biz-visual-narrow .biz-mmb-icon { transform:scaleX(2); transform-box:fill-box; transform-origin:center; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] .biz-mmb-cost-shape:focus-visible,
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] .biz-mmb-margin-shape:focus-visible { stroke:#FFFFFF; stroke-width:3; stroke-dasharray:5 3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] .biz-mmb-small-value:focus-visible { stroke:var(--biz-panel-bg)!important; stroke-width:4!important; stroke-dasharray:none!important; paint-order:stroke!important; }
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"],
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"],
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] { --biz-mmb-markup-ink:#F6C474; --biz-mmb-margin-ink:#43C981; }
+@media (max-width: 600px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] > header.biz-diagram-heading { width:calc(100% + 20px)!important; min-height:60px!important; margin:-10px -10px 6px!important; padding:7px 94px 7px 12px!important; gap:9px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] .biz-margin-bridge-icon { flex-basis:38px; width:38px; height:38px; font-size:21px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] .biz-diagram-title { font-size:1.02rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] .biz-margin-bridge-subtitle { font-size:.7rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] > header.biz-diagram-heading > .caluler-diagram-export-actions { inset-inline-end:7px!important; gap:3px!important; width:76px!important; min-width:76px!important; height:36px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="margin-bridge"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex-basis:36px!important; width:36px!important; min-width:36px!important; max-width:36px!important; height:36px!important; min-height:36px!important; max-height:36px!important; padding:7px!important; }
+}
+
+/* Meeting Cost Analysis: premium person-share diagram, scoped to this tool. */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] { --biz-meeting-total-top:#ECF8FF; --biz-meeting-total-bottom:#C7E9FB; --biz-meeting-total-border:#8DD4F4; --biz-meeting-total-ink:#12447A; --biz-meeting-person-top:#F0FBEF; --biz-meeting-person-bottom:#CFF0D3; --biz-meeting-person-border:#A5E4B0; --biz-meeting-person-ink:#126334; --biz-meeting-person-icon:#2DBA43; --biz-meeting-strip-top:#F8FBFF; --biz-meeting-strip-bottom:#E6F1FC; --biz-meeting-strip-border:#C8DDF3; --biz-meeting-strip-separator:#C8DDF3; --biz-meeting-strip-icon:#1686B5; --biz-meeting-strip-ink:#102D52; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] > header.biz-diagram-heading { position:relative!important; isolation:isolate; display:flex!important; align-items:center!important; justify-content:flex-start!important; gap:14px; box-sizing:border-box; width:calc(100% + 32px)!important; max-width:none!important; min-height:72px!important; margin:-16px -16px 8px!important; padding:9px 108px 9px 18px!important; overflow:hidden; border-radius:15px 15px 0 0; color:#FFFFFF; background:var(--caluler-brand-gradient)!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] > header.biz-diagram-heading::after { content:""; position:absolute; z-index:0; inset:0 0 -1px auto; width:58%; pointer-events:none; background:linear-gradient(150deg,transparent 45%,rgba(255,255,255,.11) 45.3%,rgba(255,255,255,.035) 76%,transparent 76.3%); clip-path:polygon(22% 0,100% 0,100% 100%,0 100%); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] .biz-meeting-heading-icon { position:relative; z-index:1; flex:0 0 52px; display:grid; place-items:center; width:52px; height:52px; border:1px solid rgba(255,255,255,.58); border-radius:50%; color:#FFFFFF; background:radial-gradient(circle at 31% 22%,rgba(255,255,255,.48),transparent 34%),linear-gradient(145deg,#58D9FF 0%,#1686B5 60%,#116F9F 100%); box-shadow:inset 0 1px 2px rgba(255,255,255,.5),inset 0 -3px 7px rgba(4,35,57,.18),0 4px 12px rgba(4,35,57,.24); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] .biz-meeting-heading-icon svg { display:block; width:31px; height:31px; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] .biz-meeting-heading-copy { position:relative; z-index:1; min-width:0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] .biz-diagram-title { color:#FFFFFF; font-family:var(--caluler-font-heading),Manrope,Arial,sans-serif; font-size:1.2rem; line-height:1.2; font-weight:750; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] .biz-meeting-subtitle { margin:3px 0 0; color:rgba(255,255,255,.92); font-size:.84rem; line-height:1.3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] .biz-meeting-preview-note { color:rgba(255,255,255,.78); font-size:.8em; white-space:nowrap; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] > header.biz-diagram-heading > .caluler-diagram-export-actions { position:absolute!important; inset-block-start:50%!important; inset-inline-end:12px!important; inset-block-end:auto!important; display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:flex-end!important; gap:8px!important; width:88px!important; min-width:88px!important; height:40px!important; margin:0!important; padding:0!important; transform:translateY(-50%)!important; z-index:2; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex:0 0 40px!important; width:40px!important; min-width:40px!important; max-width:40px!important; height:40px!important; min-height:40px!important; max-height:40px!important; padding:9px!important; color:#FFFFFF!important; border:1px solid transparent!important; border-radius:8px!important; background:transparent!important; box-shadow:none!important; opacity:1!important; filter:none!important; transition:background-color .18s ease,border-color .18s ease,outline-color .18s ease!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):hover { color:#FFFFFF!important; border-color:rgba(255,255,255,.38)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):focus-visible { color:#FFFFFF!important; border-color:rgba(255,255,255,.48)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; outline:2px solid #FFFFFF!important; outline-offset:-3px!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):active:not(:disabled) { color:#FFFFFF!important; border-color:rgba(255,255,255,.52)!important; background:rgba(255,255,255,.24)!important; box-shadow:none!important; opacity:1!important; filter:none!important; }
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"], html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"], html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] { --biz-meeting-total-top:#153D58; --biz-meeting-total-bottom:#0E2D43; --biz-meeting-total-border:#258FC1; --biz-meeting-total-ink:#EAF8FF; --biz-meeting-person-top:#174331; --biz-meeting-person-bottom:#123426; --biz-meeting-person-border:#32895B; --biz-meeting-person-ink:#E8FFF0; --biz-meeting-person-icon:#5DDA78; --biz-meeting-strip-top:#142F43; --biz-meeting-strip-bottom:#10283A; --biz-meeting-strip-border:#31536B; --biz-meeting-strip-separator:#31536B; --biz-meeting-strip-icon:#58D9FF; --biz-meeting-strip-ink:#EAF7FF; }
+@media (max-width: 600px) {
+ html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] > header.biz-diagram-heading { width:calc(100% + 20px)!important; min-height:60px!important; margin:-10px -10px 6px!important; padding:7px 96px 7px 12px!important; gap:9px; }
+ html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] .biz-meeting-heading-icon { flex-basis:40px; width:40px; height:40px; }
+ html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] .biz-meeting-heading-icon svg { width:25px; height:25px; }
+ html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] .biz-diagram-title { font-size:1rem; }
+ html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] .biz-meeting-subtitle { font-size:.7rem; }
+ html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] > header.biz-diagram-heading > .caluler-diagram-export-actions { inset-inline-end:7px!important; gap:3px!important; width:76px!important; min-width:76px!important; height:36px!important; }
+ html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex-basis:36px!important; width:36px!important; min-width:36px!important; max-width:36px!important; height:36px!important; min-height:36px!important; max-height:36px!important; padding:7px!important; }
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] [data-caluler-value-label]:focus-visible > rect:first-child { stroke:var(--caluler-brand-primary)!important; stroke-width:3!important; stroke-dasharray:4 3!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="meeting"] [data-key="meeting-cost-per-person"]:focus-visible > rect:first-child { stroke:var(--biz-meeting-person-icon)!important; }
+
+/* Unit Cost Factory: premium factory flow, isolated to the Cost Per Unit tool. */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] {
+  --biz-unit-cost-total-top:#F4FBFF; --biz-unit-cost-total-bottom:#C8E9FC; --biz-unit-cost-total-border:#8BD4F5; --biz-unit-cost-total-ink:#123D66; --biz-unit-cost-total-value:#123D66; --biz-unit-cost-total-tip:#116F9F;
+  --biz-unit-cost-quantity-top:#FFFAEC; --biz-unit-cost-quantity-bottom:#FFE3A0; --biz-unit-cost-quantity-border:#FFC94F; --biz-unit-cost-quantity-ink:#80500D; --biz-unit-cost-quantity-value:#B8750A; --biz-unit-cost-quantity-tip:#C27A06; --biz-unit-cost-quantity-icon:#DA8A1B;
+  --biz-unit-cost-unit-top:#F3FFF3; --biz-unit-cost-unit-bottom:#CEF2D3; --biz-unit-cost-unit-border:#91E0A0; --biz-unit-cost-unit-ink:#145B31; --biz-unit-cost-unit-value:#15743A; --biz-unit-cost-unit-tip:#168A45; --biz-unit-cost-unit-icon:#1C9A4A;
+  --biz-unit-cost-card-ink:#18344D; --biz-unit-cost-card-border:#B9D7E9; --biz-unit-cost-value-ink:#123D66; --biz-unit-cost-icon-halo:rgba(255,255,255,.84); --biz-unit-cost-icon-border:rgba(255,255,255,.9);
+  --biz-unit-cost-info-top:#F1FAFF; --biz-unit-cost-info-bottom:#DCEFFA; --biz-unit-cost-info-border:#B9DFF2; --biz-unit-cost-info-ink:#18344D; --biz-unit-cost-package-tip:#168F83;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] { box-sizing:border-box!important; width:98%!important; margin-inline:auto!important; justify-self:center; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] > header.biz-diagram-heading {
+  position:relative!important; isolation:isolate; display:flex!important; align-items:center!important; justify-content:flex-start!important; gap:15px;
+  box-sizing:border-box; width:calc(100% + 32px)!important; max-width:none!important; min-height:92px!important;
+  margin:-16px -16px 6px!important; padding:10px 112px 10px 20px!important; overflow:hidden;
+  border-radius:15px 15px 0 0; color:#FFFFFF; background:var(--caluler-brand-gradient)!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] > header.biz-diagram-heading::after {
+  content:""; position:absolute; z-index:0; inset:0 0 -1px auto; width:62%; pointer-events:none;
+  background:linear-gradient(145deg,transparent 43%,rgba(255,255,255,.13) 43.3%,rgba(255,255,255,.04) 77%,transparent 77.3%);
+  clip-path:ellipse(78% 138% at 82% -18%);
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] .biz-unit-cost-heading-icon {
+  position:relative; z-index:1; flex:0 0 64px; display:grid; place-items:center; width:64px; height:64px; border:1px solid rgba(255,255,255,.5); border-radius:50%;
+  background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.42),transparent 36%),linear-gradient(145deg,#58D9FF 0%,#1686B5 59%,#116F9F 100%);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.42),inset 0 -4px 9px rgba(4,35,57,.2),0 5px 14px rgba(4,35,57,.24);
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] .biz-unit-cost-heading-icon svg { display:block; width:43px; height:43px; filter:drop-shadow(0 1px 1px rgba(5,51,77,.34)); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] .biz-unit-cost-heading-copy { position:relative; z-index:1; min-width:0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] .biz-diagram-title { color:#FFFFFF; font-family:var(--caluler-font-heading),Manrope,Arial,sans-serif; font-size:1.5rem; line-height:1.15; font-weight:750; letter-spacing:normal; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] .biz-unit-cost-subtitle { margin:5px 0 0; color:rgba(255,255,255,.93); font-family:var(--caluler-font-body),Inter,Arial,sans-serif; font-size:1rem; line-height:1.25; font-weight:450; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] .biz-unit-cost-preview-note { color:rgba(255,255,255,.78); font-size:.78em; white-space:nowrap; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] svg text { font-family:var(--caluler-font-body),Inter,Arial,Helvetica,sans-serif; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] svg .biz-unit-cost-total { stroke:var(--biz-unit-cost-total-border); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] svg .biz-unit-cost-quantity { stroke:var(--biz-unit-cost-quantity-border); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] svg .biz-unit-cost-unit { stroke:var(--biz-unit-cost-unit-border); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] [data-key="unit-cost-total"]:focus-visible > rect:first-child { stroke:var(--biz-unit-cost-total-tip); stroke-width:3; stroke-dasharray:4 3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] [data-key="unit-cost-quantity"]:focus-visible > rect:first-child { stroke:var(--biz-unit-cost-quantity-tip); stroke-width:3; stroke-dasharray:4 3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] [data-key="unit-cost-unit"]:focus-visible > rect:first-child { stroke:var(--biz-unit-cost-unit-tip); stroke-width:3; stroke-dasharray:4 3; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] [data-key="unit-packages"]:focus-visible > rect:first-child { stroke:var(--biz-unit-cost-package-tip); stroke-width:2.5; stroke-dasharray:5 4; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] > header.biz-diagram-heading > .caluler-diagram-export-actions {
+  position:absolute!important; inset-block-start:50%!important; inset-inline-end:12px!important; inset-block-end:auto!important; display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:flex-end!important;
+  gap:8px!important; width:88px!important; min-width:88px!important; height:40px!important; margin:0!important; padding:0!important; transform:translateY(-50%)!important; z-index:2;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex:0 0 40px!important; width:40px!important; min-width:40px!important; max-width:40px!important; height:40px!important; min-height:40px!important; max-height:40px!important; padding:9px!important; color:#FFFFFF!important; border:1px solid transparent!important; border-radius:8px!important; background:transparent!important; box-shadow:none!important; opacity:1!important; filter:none!important; transition:background-color .18s ease,border-color .18s ease,outline-color .18s ease!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):hover { color:#FFFFFF!important; border-color:rgba(255,255,255,.38)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):focus-visible { color:#FFFFFF!important; border-color:rgba(255,255,255,.48)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; opacity:1!important; filter:none!important; outline:2px solid #FFFFFF!important; outline-offset:-3px!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):active:not(:disabled) { color:#FFFFFF!important; border-color:rgba(255,255,255,.52)!important; background:rgba(255,255,255,.24)!important; box-shadow:none!important; opacity:1!important; filter:none!important; }
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"],
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"],
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] {
+  --biz-unit-cost-total-top:#153D58; --biz-unit-cost-total-bottom:#0E2D43; --biz-unit-cost-total-border:#258FC1; --biz-unit-cost-total-ink:#EAF8FF; --biz-unit-cost-total-value:#EAF8FF; --biz-unit-cost-total-tip:#58D9FF;
+  --biz-unit-cost-quantity-top:#503B1B; --biz-unit-cost-quantity-bottom:#392A16; --biz-unit-cost-quantity-border:#B8862D; --biz-unit-cost-quantity-ink:#FFF0C9; --biz-unit-cost-quantity-value:#FFD16D; --biz-unit-cost-quantity-tip:#F4C15C; --biz-unit-cost-quantity-icon:#FFD16D;
+  --biz-unit-cost-unit-top:#174331; --biz-unit-cost-unit-bottom:#123426; --biz-unit-cost-unit-border:#32895B; --biz-unit-cost-unit-ink:#E8FFF0; --biz-unit-cost-unit-value:#7CE899; --biz-unit-cost-unit-tip:#65DC85; --biz-unit-cost-unit-icon:#65DC85;
+  --biz-unit-cost-card-ink:#EAF7FF; --biz-unit-cost-card-border:#31536B; --biz-unit-cost-value-ink:#F2FAFF; --biz-unit-cost-icon-halo:rgba(15,43,62,.94); --biz-unit-cost-icon-border:rgba(153,216,239,.42);
+  --biz-unit-cost-info-top:#183C53; --biz-unit-cost-info-bottom:#123247; --biz-unit-cost-info-border:#315D78; --biz-unit-cost-info-ink:#EAF7FF; --biz-unit-cost-package-tip:#50D7C7;
+}
+@media (max-width: 600px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] { width:100%!important; margin-inline:0!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] > header.biz-diagram-heading { width:calc(100% + 20px)!important; min-height:66px!important; margin:-10px -10px 4px!important; padding:7px 94px 7px 12px!important; gap:9px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] .biz-unit-cost-heading-icon { flex-basis:46px; width:46px; height:46px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] .biz-unit-cost-heading-icon svg { width:34px; height:34px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] .biz-diagram-title { font-size:1.08rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] .biz-unit-cost-subtitle { margin-top:3px; font-size:.75rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] .biz-unit-cost-preview-note { font-size:.7em; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] > header.biz-diagram-heading > .caluler-diagram-export-actions { inset-inline-end:7px!important; gap:3px!important; width:76px!important; min-width:76px!important; height:36px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="unit-cost"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex-basis:36px!important; width:36px!important; min-width:36px!important; max-width:36px!important; height:36px!important; min-height:36px!important; max-height:36px!important; padding:7px!important; }
+}
+
+/* Inventory Days Timeline: scoped premium cards, scale and toolbar. */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] {
+  --biz-days-card-label:#34536B; --biz-days-muted:#536C81; --biz-days-track:#E7EEF4; --biz-days-track-border:#CBD9E4;
+  --biz-days-period-boundary:#C47A16; --biz-days-negative:#C74650; --biz-days-green:#18864B; --biz-days-icon-blue:var(--caluler-brand-primary);
+  --biz-days-inventory-top:#F0FAFF; --biz-days-inventory-bottom:#D7EEF9; --biz-days-inventory-border:#A9D9EC; --biz-days-inventory-ink:#17466A;
+  --biz-days-cogs-top:#FFF8E9; --biz-days-cogs-bottom:#F8E7C5; --biz-days-cogs-border:#EBCB84; --biz-days-cogs-ink:#70460F;
+  --biz-days-period-top:#F0FFF3; --biz-days-period-bottom:#D8F5DE; --biz-days-period-border:#A5DDB2; --biz-days-period-ink:#17623B;
+  --biz-days-result-top:#F3FBFF; --biz-days-result-bottom:#DCEFFA; --biz-days-result-border:#A9D8ED; --biz-days-result-ink:#183E5B;
+  --biz-days-strip-top:#F0FAFF; --biz-days-strip-bottom:#DDEFF8; --biz-days-strip-border:#B4DBED; --biz-days-strip-ink:#31566F; --biz-days-formula-value:#264E68;
+}
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"],
+html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"],
+html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] {
+  --biz-days-card-label:#D8EAF4; --biz-days-muted:#B8CDDA; --biz-days-track:#283D4B; --biz-days-track-border:#4B6678;
+  --biz-days-period-boundary:#F2B24D; --biz-days-negative:#FF8990; --biz-days-green:#57D486;
+  --biz-days-inventory-top:#193B50; --biz-days-inventory-bottom:#123247; --biz-days-inventory-border:#286C8E; --biz-days-inventory-ink:#E6F7FF;
+  --biz-days-cogs-top:#493A23; --biz-days-cogs-bottom:#382B1A; --biz-days-cogs-border:#9C7134; --biz-days-cogs-ink:#FFE2A5;
+  --biz-days-period-top:#1D4433; --biz-days-period-bottom:#173527; --biz-days-period-border:#3A8E5C; --biz-days-period-ink:#C9F6D5;
+  --biz-days-result-top:#203B48; --biz-days-result-bottom:#18343D; --biz-days-result-border:#3A7588; --biz-days-result-ink:#E4F8FF;
+  --biz-days-strip-top:#203C4C; --biz-days-strip-bottom:#192F3C; --biz-days-strip-border:#3A6B82; --biz-days-strip-ink:#D6EBF5; --biz-days-formula-value:#BDEBFA;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] > header.biz-diagram-heading {
+  position:relative!important; isolation:isolate; display:flex!important; align-items:center!important; justify-content:flex-start!important; gap:12px!important;
+  box-sizing:border-box; width:calc(100% + 32px)!important; max-width:none!important; min-height:72px!important; margin:-16px -16px 8px!important;
+  padding:9px 108px 9px 18px!important; overflow:hidden; border-radius:15px 15px 0 0; color:#FFFFFF; background:var(--caluler-brand-gradient)!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] > header.biz-diagram-heading::after {
+  content:""; position:absolute; z-index:0; inset:0 0 -1px auto; width:58%; background:linear-gradient(150deg,transparent 45%,rgba(255,255,255,.10) 45.3%,rgba(255,255,255,.035) 76%,transparent 76.3%); clip-path:polygon(22% 0,100% 0,100% 100%,0 100%); pointer-events:none;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-heading-icon { position:relative; z-index:1; flex:0 0 44px; display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(255,255,255,.4); border-radius:50%; background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.34),transparent 43%),linear-gradient(145deg,#58D9FF 0%,#1686B5 58%,#116F9F 100%); box-shadow:inset 0 1px rgba(255,255,255,.28),0 4px 10px rgba(4,29,55,.2); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-heading-icon svg { display:block; width:28px; height:28px; fill:none; stroke:#FFFFFF; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-heading-copy { position:relative; z-index:1; min-width:0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-diagram-title { margin:0; color:#FFFFFF; font-family:var(--caluler-font-heading),Manrope,Arial,sans-serif; font-size:1.2rem; line-height:1.16; font-weight:700; letter-spacing:normal; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-subtitle { margin:3px 0 0; color:rgba(255,255,255,.92); font-family:var(--caluler-font-body),Inter,Arial,sans-serif; font-size:.84rem; line-height:1.28; font-weight:500; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-preview-note { display:inline-block; margin-inline-start:.3em; vertical-align:baseline; color:rgba(255,255,255,.78); font-size:.78em; white-space:nowrap; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] > header.biz-diagram-heading > .caluler-diagram-export-actions { position:absolute!important; inset-block-start:50%!important; inset-inline-end:12px!important; inset-block-end:auto!important; display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:flex-end!important; gap:8px!important; width:88px!important; min-width:88px!important; height:40px!important; margin:0!important; padding:0!important; transform:translateY(-50%)!important; z-index:2; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { color:#FFFFFF!important; border-color:transparent!important; background:transparent!important; box-shadow:none!important; opacity:1!important; filter:none!important; flex:0 0 40px!important; width:40px!important; min-width:40px!important; max-width:40px!important; height:40px!important; min-height:40px!important; max-height:40px!important; border-radius:8px!important; transition:background-color .18s ease,border-color .18s ease,outline-color .18s ease!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):hover { color:#FFFFFF!important; border-color:rgba(255,255,255,.38)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; outline:none!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):focus-visible { color:#FFFFFF!important; border-color:rgba(255,255,255,.48)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; opacity:1!important; filter:none!important; outline:2px solid #FFFFFF!important; outline-offset:-3px!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):active:not(:disabled) { color:#FFFFFF!important; border-color:rgba(255,255,255,.52)!important; background:rgba(255,255,255,.24)!important; box-shadow:none!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):disabled { color:#FFFFFF!important; border-color:transparent!important; background:transparent!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] svg.finance-visual-svg { display:block; width:100%; max-width:100%; height:auto; overflow:visible; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] svg text { font-family:var(--caluler-font-body),Inter,Arial,Helvetica,sans-serif; font-variant-numeric:tabular-nums; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-inventory { color:var(--caluler-brand-primary); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-span { color:var(--caluler-brand-primary); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-span.biz-days-negative { color:var(--biz-days-negative); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-cogs { color:#D98A19; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-period { color:var(--biz-days-green); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] [data-key^="days-"]:focus-visible { outline:none; filter:drop-shadow(0 0 3px var(--caluler-brand-accent)); }
+@media (max-width: 600px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] > header.biz-diagram-heading { width:calc(100% + 20px)!important; min-height:72px!important; margin:-10px -10px 8px!important; padding:8px 82px 8px 10px!important; gap:8px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-heading-icon { flex-basis:38px; width:38px; height:38px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-heading-icon svg { width:23px; height:23px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-diagram-title { font-size:1rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] .biz-days-subtitle { font-size:.68rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] > header.biz-diagram-heading > .caluler-diagram-export-actions { inset-inline-end:6px!important; gap:4px!important; width:76px!important; min-width:76px!important; height:36px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="inventory-days"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex-basis:36px!important; width:36px!important; min-width:36px!important; max-width:36px!important; height:36px!important; min-height:36px!important; max-height:36px!important; padding:7px!important; }
+}
+
+
+
+/* Earnings Shift Timeline: scoped overtime work and earnings diagram. */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] {
+  --biz-ot-blue-top:#F3FAFF; --biz-ot-blue-bottom:#D9EFFA; --biz-ot-amber-top:#FFF8E9; --biz-ot-amber-bottom:#FCE8C2; --biz-ot-green-top:#EEF9F2; --biz-ot-green-bottom:#D8F0E0;
+  --biz-ot-card-border:#B6D8E9; --biz-ot-rate-ink:#116F9F; --biz-ot-hours-ink:#205B89; --biz-ot-overtime-ink:#A75B00; --biz-ot-multiplier-ink:#147247;
+  --biz-ot-ink:#153552; --biz-ot-muted:#526B82; --biz-ot-value-ink:#116F9F; --biz-ot-total-ink:#116F9F; --biz-ot-highlight:#147247; --biz-ot-pay-ink:#0B5B49; --biz-ot-extra-pay-ink:#126432; --biz-ot-loss-ink:#B74650; --biz-ot-track:#E7EEF4; --biz-ot-formula-bg:#EAF6FC; --biz-ot-formula-border:#B8DDED; --biz-ot-icon-bg:#F8FCFF; --biz-ot-icon:#116F9F;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] > header.biz-diagram-heading {
+  position:relative!important; isolation:isolate; display:flex!important; align-items:center!important; gap:14px; box-sizing:border-box; width:calc(100% + 32px)!important; max-width:none!important; min-height:76px!important; margin:-16px -16px 12px!important; padding:10px 112px 10px 18px!important; overflow:hidden; border-radius:15px 15px 0 0; color:#fff; background:var(--caluler-brand-gradient)!important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] > header.biz-diagram-heading::after { content:""; position:absolute; z-index:0; inset:0 0 -1px auto; width:58%; pointer-events:none; background:linear-gradient(150deg,transparent 45%,rgba(255,255,255,.11) 45.3%,rgba(255,255,255,.035) 76%,transparent 76.3%); clip-path:polygon(22% 0,100% 0,100% 100%,0 100%); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] .biz-ot-heading-icon { position:relative; z-index:1; flex:0 0 52px; display:grid; place-items:center; width:52px; height:52px; border:1px solid rgba(255,255,255,.5); border-radius:50%; background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.44),transparent 40%),linear-gradient(145deg,#58D9FF 0%,#1686B5 60%,#116F9F 100%); box-shadow:inset 0 1px 2px rgba(255,255,255,.42),0 4px 10px rgba(4,35,57,.2); }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] .biz-ot-heading-icon svg { display:block; width:30px; height:30px; fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] .biz-ot-heading-copy { position:relative; z-index:1; min-width:0; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] .biz-diagram-title { margin:0; color:#fff; font-family:var(--caluler-font-heading),Manrope,Arial,sans-serif; font-size:1.22rem; line-height:1.18; font-weight:700; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] .biz-ot-subtitle { margin:3px 0 0; color:rgba(255,255,255,.92); font-family:var(--caluler-font-body),Inter,Arial,sans-serif; font-size:.84rem; line-height:1.28; font-weight:500; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] .biz-ot-status { display:inline-block; margin-inline-start:.3em; color:rgba(255,255,255,.78); font-size:.8em; white-space:nowrap; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] > header.biz-diagram-heading > .caluler-diagram-export-actions { position:absolute!important; inset-block-start:50%!important; inset-inline-end:12px!important; inset-block-end:auto!important; display:flex!important; flex-flow:row nowrap!important; align-items:center!important; justify-content:flex-end!important; gap:8px!important; width:88px!important; min-width:88px!important; height:40px!important; margin:0!important; padding:0!important; transform:translateY(-50%)!important; z-index:2; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { color:#FFFFFF!important; border:1px solid transparent!important; background:transparent!important; box-shadow:none!important; opacity:1!important; filter:none!important; flex:0 0 40px!important; width:40px!important; min-width:40px!important; max-width:40px!important; height:40px!important; min-height:40px!important; max-height:40px!important; border-radius:8px!important; transition:background-color .18s ease,border-color .18s ease,outline-color .18s ease!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):hover { color:#FFFFFF!important; border-color:rgba(255,255,255,.38)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; outline:none!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):focus-visible { color:#FFFFFF!important; border-color:rgba(255,255,255,.48)!important; background:rgba(255,255,255,.16)!important; box-shadow:none!important; outline:2px solid #FFFFFF!important; outline-offset:-3px!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print):active:not(:disabled) { color:#FFFFFF!important; border-color:rgba(255,255,255,.52)!important; background:rgba(255,255,255,.24)!important; box-shadow:none!important; opacity:1!important; filter:none!important; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] svg.finance-visual-svg { display:block; width:100%; max-width:100%; height:auto; overflow:visible; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] svg text { font-family:var(--caluler-font-body),Inter,Arial,Helvetica,sans-serif; font-variant-numeric:tabular-nums; }
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] [data-key]:focus-visible { outline:none; filter:drop-shadow(0 0 3px var(--caluler-brand-accent)); }
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"], html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"], html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] { --biz-ot-blue-top:#163E58; --biz-ot-blue-bottom:#102E43; --biz-ot-amber-top:#553B1B; --biz-ot-amber-bottom:#3D2D18; --biz-ot-green-top:#194632; --biz-ot-green-bottom:#133628; --biz-ot-card-border:#42657A; --biz-ot-rate-ink:#E8F7FF; --biz-ot-hours-ink:#E2F1FA; --biz-ot-overtime-ink:#FFE2AE; --biz-ot-multiplier-ink:#D6F6E1; --biz-ot-ink:#EAF7FF; --biz-ot-muted:#C0D0DD; --biz-ot-value-ink:#D9F5FF; --biz-ot-total-ink:#8EDAFF; --biz-ot-highlight:#8AE1AE; --biz-ot-pay-ink:#BCEBDD; --biz-ot-extra-pay-ink:#C9F2D6; --biz-ot-loss-ink:#FFB7BC; --biz-ot-track:#273D4E; --biz-ot-formula-bg:#172F41; --biz-ot-formula-border:#36566B; --biz-ot-icon-bg:#203B50; --biz-ot-icon:#58D9FF; }
+@media (max-width: 600px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] > header.biz-diagram-heading { width:calc(100% + 20px)!important; min-height:68px!important; margin:-10px -10px 10px!important; padding:8px 80px 8px 10px!important; gap:8px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] .biz-ot-heading-icon { flex-basis:38px; width:38px; height:38px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] .biz-ot-heading-icon svg { width:23px; height:23px; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] .biz-diagram-title { font-size:1rem; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] .biz-ot-subtitle { font-size:.68rem; line-height:1.3; white-space:normal; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] > header.biz-diagram-heading > .caluler-diagram-export-actions { inset-inline-end:5px!important; gap:2px!important; width:72px!important; min-width:72px!important; height:34px!important; }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] > header.biz-diagram-heading > .caluler-diagram-export-actions > :is(.caluler-diagram-download,.caluler-diagram-print) { flex-basis:34px!important; width:34px!important; min-width:34px!important; max-width:34px!important; height:34px!important; min-height:34px!important; max-height:34px!important; padding:6px!important; }
+}
+
+/* Hours to Pay Dashboard colors */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] {
+ --biz-ot-blue-bright:#35B6EF; --biz-ot-amber-bright:#F6B323; --biz-ot-amber-deep:#D88405; --biz-ot-donut-blue:var(--caluler-brand-primary); --biz-ot-donut-orange:#D88405;
+ --biz-ot-ring-track:#E3EDF4; --biz-ot-center-ink:#102D4C; --biz-ot-center-muted:#667B91; --biz-ot-pay-blue:var(--caluler-brand-primary); --biz-ot-pay-orange:#B96A00;
+ --biz-ot-regular-surface:#E4F4FC; --biz-ot-overtime-surface:#FFF1D7; --biz-ot-row-divider:#D8E5EF; --biz-ot-total-value-bg:#F8FCFF; --biz-ot-total-value-ink:#102D4C;
+}
+html:root[data-theme="dark"] body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"], html:root.dark-mode body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"], html:root body.dark-mode[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] {
+ --biz-ot-blue-bright:#25A5DD; --biz-ot-amber-bright:#E6A52D; --biz-ot-amber-deep:#A96512; --biz-ot-donut-blue:#58D9FF; --biz-ot-donut-orange:#E6A52D;
+ --biz-ot-ring-track:#263B4B; --biz-ot-center-ink:#F2F8FC; --biz-ot-center-muted:#B7C9D6; --biz-ot-pay-blue:#58D9FF; --biz-ot-pay-orange:#FFD28B;
+ --biz-ot-regular-surface:#183A50; --biz-ot-overtime-surface:#48351D; --biz-ot-row-divider:#395367; --biz-ot-total-value-bg:#EAF7FF; --biz-ot-total-value-ink:#102D4C;
+}
+
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .biz-diagram-panel[data-biz-kind="overtime"] .biz-ot-card-icon { stroke-width:2.3; }

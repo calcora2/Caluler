@@ -1,16 +1,83 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Break Even Calculator | Caluler</title>
-<meta name="description" content="Find the sales volume needed to cover fixed and variable costs.">
+<title>Break-Even Calculator: Units and Revenue | Caluler</title>
+<meta name="description" content="Estimate break-even units and sales revenue from fixed costs, selling price, and variable cost per unit. Review the formula and a worked example.">
 
-<link rel="stylesheet" href="../assets/style.css"><link rel="canonical" href="https://caluler.work/tools/break-even-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Caluler"><meta property="og:title" content="Break Even Calculator - Free Online Tool | Caluler"><meta property="og:description" content="Find the sales volume needed to cover fixed and variable costs."><meta property="og:url" content="https://caluler.work/tools/break-even-calculator.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Break Even Calculator - Free Online Tool | Caluler"><meta name="twitter:description" content="Find the sales volume needed to cover fixed and variable costs."><script src="../assets/script.js" defer></script>
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/business-productivity-diagrams.css"><link rel="canonical" href="https://caluler.work/tools/break-even-calculator.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Caluler"><meta property="og:title" content="Break-Even Calculator: Units and Revenue | Caluler"><meta property="og:description" content="Estimate break-even units and sales revenue from fixed costs, selling price, and variable cost per unit. Review the formula and a worked example."><meta property="og:url" content="https://caluler.work/tools/break-even-calculator.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Break-Even Calculator: Units and Revenue | Caluler"><meta name="twitter:description" content="Estimate break-even units and sales revenue from fixed costs, selling price, and variable cost per unit. Review the formula and a worked example."><script src="../assets/script.js" defer></script><script defer src="../assets/business-productivity-diagrams.js"></script>
 <script src="https://translate.google.com/translate_a/element.js?cb=calulerGoogleTranslateInit" defer></script><link rel="icon" type="image/svg+xml" sizes="any" href="../assets/caluler-tab-icon.svg?v=13"> <link rel="icon" type="image/png" sizes="512x512" href="../assets/caluler-favicon.png?v=13"> <link rel="shortcut icon" type="image/x-icon" href="../assets/caluler-favicon.ico?v=13"> <link rel="apple-touch-icon" sizes="180x180" href="../assets/caluler-apple-touch-icon.png?v=13">
 <!-- CALULER-MASTER-DESIGN-V1-PAGE-START -->
 <link rel="stylesheet" href="../assets/caluler-master-design-v1.css">
 <!-- CALULER-MASTER-DESIGN-V1-PAGE-END -->
 
-<script type="application/ld+json" id="caluler-page-seo">{"@context":"https://schema.org","@type":"WebPage","@id":"https://caluler.work/tools/break-even-calculator.html#webpage","url":"https://caluler.work/tools/break-even-calculator.html","name":"Break Even Calculator | Caluler","description":"Find the sales volume needed to cover fixed and variable costs.","inLanguage":"en","isPartOf":{"@id":"https://caluler.work/#website"}}</script>
-</head><body data-caluler-category="Business &amp; Productivity">
+<style id="caluler-break-even-tip-form-layout-v1">
+/* Mirror Tip Calculator's odd-count, four-track input layout on this page only. */
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs[data-field-count="3"] .form-grid > .field {
+  gap:var(--caluler-form-label-gap,6px) !important;
+}
+@media (min-width: 641px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs[data-field-count="3"] .form-grid {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    column-gap:16px !important;
+    row-gap:var(--caluler-form-row-gap,13px) !important;
+  }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs[data-field-count="3"] .form-grid > .field {
+    grid-column:auto / span 2 !important;
+    width:100% !important;
+    max-width:100% !important;
+    justify-self:stretch !important;
+    gap:var(--caluler-form-label-gap,6px) !important;
+  }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs[data-field-count="3"] .form-grid > .field:first-child {
+    grid-column:2 / span 2 !important;
+  }
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs[data-field-count="3"] .field input {
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  min-height:var(--caluler-form-control-height,46px) !important;
+  height:auto !important;
+  padding:var(--caluler-form-pad-block,10px) var(--caluler-form-pad-inline,14px) !important;
+  border-radius:16px !important;
+  font-size:16px !important;
+  line-height:1.4 !important;
+}
+html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs > .btn {
+  display:block !important;
+  box-sizing:border-box !important;
+  width:min(100%,330px) !important;
+  max-width:330px !important;
+  min-height:var(--caluler-form-control-height,46px) !important;
+  height:auto !important;
+  margin:var(--caluler-calculate-gap,24px) auto 0 !important;
+  padding:10px 16px !important;
+  border-radius:14px !important;
+  font-size:15.5px !important;
+  line-height:1.35 !important;
+}
+@media (max-width: 768px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs[data-field-count="3"] .form-grid {
+    column-gap:12px !important;
+    row-gap:var(--caluler-form-row-gap,12px) !important;
+  }
+}
+@media (max-width: 640px) {
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs[data-field-count="3"] .form-grid {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  html:root body[data-caluler-category="Business & Productivity"][data-caluler-business-diagrams="true"] .calculator .biz-diagram-inputs[data-field-count="3"] .form-grid > .field {
+    grid-column:1 !important;
+    width:100% !important;
+    max-width:100% !important;
+    gap:var(--caluler-form-label-gap,5px) !important;
+  }
+}
+</style>
+
+<script type="application/ld+json" id="caluler-page-seo">{"@context":"https://schema.org","@type":"WebPage","@id":"https://caluler.work/tools/break-even-calculator.html#webpage","url":"https://caluler.work/tools/break-even-calculator.html","name":"Break-Even Calculator: Units and Revenue | Caluler","description":"Estimate break-even units and sales revenue from fixed costs, selling price, and variable cost per unit. Review the formula and a worked example.","inLanguage":"en","isPartOf":{"@id":"https://caluler.work/#website"}}</script>
+</head><body data-caluler-category="Business &amp; Productivity" data-caluler-business-diagrams="true">
 <nav class="nav" aria-label="Primary navigation"><div class="container nav-inner"><a class="logo" href="../index.html" aria-label="Caluler home"><img src="../assets/caluler-logo.webp" alt="Caluler" class="logo-nav"></a><div class="caluler-utility-controls notranslate" translate="no" aria-label="Website settings"><button type="button" class="caluler-theme-toggle" id="calulerThemeToggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙</button><label class="caluler-language-label" for="calulerLanguage">Language</label><select id="calulerLanguage" class="caluler-language-select notranslate" translate="no" aria-label="Choose website language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="nl">Nederlands</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="fa">فارسی</option><option value="ta">தமிழ்</option></select></div><div id="google_translate_element" class="caluler-google-translate notranslate" translate="no" aria-hidden="true"></div><button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation" class="menu-toggle"  type="button">☰</button><div class="nav-links" id="mobileMenu" data-mobile-menu data-open="false"><a href="../tools.html">Tools</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></div></div></nav>
 <section class="page-hero"><div class="container"><h1><span class="caluler-page-title-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true" data-caluler-icon="chart-line" data-lucide-icon="chart-line"><path d="M3 3v16a2 2 0 0 0 2 2h16" />
   <path d="m19 9-5 5-4-4-3 3" /></svg></span> Break Even Calculator</h1><p>Find the sales volume needed to cover fixed and variable costs. Get an instant result without sign-up.</p></div></section>
@@ -18,7 +85,7 @@
 
 <section class="section"><div class="container tool-layout"><main><div class="calculator"><div class="form-grid"><div class="field"><label for="fixed">Fixed costs</label><input id="fixed" type="number" placeholder="10000" step=any></div><div class="field"><label for="price">Price per unit</label><input id="price" type="number" placeholder="50" step=any></div><div class="field"><label for="variable">Variable cost per unit</label><input id="variable" type="number" placeholder="30" step=any></div></div><button class="btn" id="calcBtn" type="button">Calculate</button><div class="result" id="result" aria-live="polite">Your result will appear here.</div></div>
 <div class="ad-slot">Ad space</div>
-<div class="content-box"><h2>About the Break Even Calculator</h2><p>Find the sales volume needed to cover fixed and variable costs. This Caluler tool is designed for quick, transparent calculations with clearly labeled inputs.</p><h3>How to use</h3><ol><li>Use the fields labelled: Fixed costs, Price per unit, Variable cost per unit. Enter valid values or choose required options, following the units and optional-field notes shown beside each field.</li><li>Select Calculate to run Break Even Calculator and display the result.</li><li>Check the result and units, then compare the output with the formula or method notes before applying the result.</li></ol><h3>Formula & assumptions</h3><p>Break-even units = fixed costs ÷ (price − variable cost).</p><h3>Who can use this calculator?</h3><p>This free online calculator is useful for students, professionals, businesses, creators and everyday users who need a quick answer. Results depend on the information entered and the assumptions described above.</p><h3>Important note</h3><p>This tool provides estimates or mathematical results for general informational purposes. For financial, health, legal or other high-stakes decisions, verify the result with a qualified professional or authoritative source.</p><section class="tool-faq" aria-labelledby="faq-heading"><h3 id="faq-heading">Frequently Asked Questions</h3><details><summary>What does the Break Even Calculator do?</summary><p>Find the sales volume needed to cover fixed and variable costs. It is part of Caluler’s Business &amp; Productivity collection.</p></details><details><summary>How do I use this tool?</summary><p>For Break Even Calculator, use the fields labelled: Fixed costs, Price per unit, Variable cost per unit. Enter valid values in the displayed units, choose any required options, and select Calculate to view the result.</p></details><details><summary>Are the results saved or sent anywhere?</summary><p>The calculation is designed to run in your browser. Avoid entering private or sensitive information into any online tool unless you have reviewed the site’s privacy information.</p></details><details><summary>What should I check if the result looks wrong?</summary><p>For Break Even Calculator, check these fields: Fixed costs, Price per unit, Variable cost per unit. Confirm required values are valid, selected options are correct and units match the labels. Then compare the result with the formula or method notes.</p></details></section></div>
+<div class="content-box"><h2>What Is the Break-Even Calculator?</h2><p>A break-even calculation estimates the sales volume at which sales revenue covers fixed costs and the variable cost of each unit. It helps a business test pricing and volume assumptions before making a plan.</p><h3>How to Use This Calculator</h3><ol><li>Enter total fixed costs for the period, the selling price per unit, and variable cost per unit in the same currency.</li><li>Make sure selling price is greater than variable cost; otherwise each sale does not contribute toward fixed costs.</li><li>Select Calculate. The tool reports whole units to sell and the break-even revenue based on the threshold volume.</li></ol><h3>Formula and Variables</h3><p><strong>Break-even units (unrounded) = Fixed costs ÷ (Selling price per unit − Variable cost per unit)</strong></p><p>Contribution per unit is price minus variable cost. The tool rounds required units up to a whole unit; its revenue figure uses the unrounded threshold multiplied by price. Inputs must have fixed costs ≥ 0 and price &gt; variable cost.</p><h3>Worked Calculation Example</h3><ol><li>Fixed costs: $10,000; selling price: $50 per unit; variable cost: $30 per unit.</li><li>Contribution per unit = $50 − $30 = $20.</li><li>Break-even volume = $10,000 ÷ $20 = 500 units.</li><li>Break-even revenue = 500 × $50 = $25,000.</li></ol><h3>Understanding Your Results</h3><p>At break-even, revenue covers the entered fixed and variable costs, leaving no operating surplus under this simplified model. Fewer units imply a shortfall; additional units contribute the per-unit amount, assuming the inputs remain stable.</p><h3>Practical Applications</h3><p>A retailer can compare a proposed selling price with rent, payroll and per-item costs. A service business can estimate how many billable jobs are needed to cover recurring overhead.</p><h3>Common Mistakes</h3><p>Do not enter total variable costs where the calculator asks for variable cost per unit. Keep the period of fixed costs consistent, and do not use a selling price equal to or below variable cost.</p><h3>Assumptions and Limitations</h3><p>The model assumes one product or a consistent average unit, constant price and variable cost, and fixed costs that do not change across the relevant volume. It excludes product mix, capacity limits, taxes, financing and step costs. Break-even units are rounded upward; the estimate is not a sales forecast.</p><section class="tool-faq" aria-labelledby="faq-heading"><h3 id="faq-heading">Frequently Asked Questions</h3><details><summary>Why are break-even units rounded up?</summary><p>Units are indivisible in many sales settings. If the threshold is fractional, the next whole unit is the first volume that covers the stated costs.</p></details><details><summary>What if price equals variable cost?</summary><p>Contribution per unit is zero, so sales cannot recover fixed costs. This calculator requires price to exceed variable cost.</p></details><details><summary>Does break-even include taxes?</summary><p>No. Only the fixed cost, selling price and per-unit variable cost you enter are represented.</p></details><details><summary>Can I use monthly fixed costs with annual sales?</summary><p>Use matching periods. Convert all inputs to the same planning period before calculating.</p></details><details><summary>Does break-even guarantee a profit?</summary><p>No. It is a scenario estimate based on your assumptions; demand, mix and actual costs may differ.</p></details></section></div>
 </main><aside><div class="sidebar-box"><h3>Related Tools</h3><div class="related"><a href="cost-per-unit-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true" data-caluler-icon="package" data-lucide-icon="package"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
   <path d="M12 22V12" />
   <polyline points="3.29 7 12 12 20.71 7" />

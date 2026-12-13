@@ -1856,11 +1856,46 @@ html body .nav .nav-inner > .caluler-site-menu .caluler-menu-hamburger span {
 <!-- CALULER-MASTER-DESIGN-V1-PAGE-END -->
 
 <script type="application/ld+json" id="caluler-page-seo">{"@context":"https://schema.org","@type":"WebPage","@id":"https://caluler.work/tools/emergency-fund-calculator.html#webpage","url":"https://caluler.work/tools/emergency-fund-calculator.html","name":"Emergency Fund Calculator: Savings Target & Coverage | Caluler","description":"Estimate an emergency savings target from essential monthly expenses and calculate your current coverage and funding gap.","inLanguage":"en","isPartOf":{"@id":"https://caluler.work/#website"}}</script>
+<style id="premium-finance-diagram-style">
+[data-premium-finance] .premium-diagram-heading {
+  display:flex; flex-wrap:wrap; align-items:baseline; align-content:center;
+  min-height:40px; gap:2px 10px; padding-inline-end:100px;
+}
+[data-premium-finance] .premium-diagram-heading h3 { margin:0 !important; }
+[data-premium-finance] .premium-diagram-helper {
+  color:var(--muted); white-space:nowrap; font-size:.8rem; line-height:1.35;
+}
+[data-premium-finance] .finance-live-items { margin-top:8px !important; }
+html:root body[data-caluler-category="Finance Calculators"] .calculator > .finance-live-diagram[data-finance-live-kind="emergency-fund"][data-premium-finance] .finance-live-items > svg.premium-finance-svg {
+  display:block !important; width:100% !important; height:auto !important;
+  max-width:520px !important; min-height:0 !important;
+}
+[data-premium-finance] svg [data-caluler-value-label] { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+[data-premium-finance] svg [data-caluler-value-label]:focus-visible { outline:2px solid var(--caluler-brand-accent); }
+[data-finance-live-kind="emergency-fund"][data-premium-finance] {
+  --emergency-teal:#148b82; --emergency-teal-top:#39bdb0;
+  --emergency-amber:#bd7425; --emergency-amber-top:#e6a958;
+  --emergency-reservoir:color-mix(in srgb,var(--card) 91%,var(--caluler-brand-accent) 9%);
+  --emergency-glass:color-mix(in srgb,var(--caluler-brand-primary) 38%,var(--border));
+  --emergency-reservoir-shadow:rgb(14 32 48 / .12);
+}
+html[data-theme="dark"] [data-finance-live-kind="emergency-fund"][data-premium-finance],
+body.dark-mode [data-finance-live-kind="emergency-fund"][data-premium-finance] {
+  --emergency-teal:#168f86; --emergency-teal-top:#46cdbd;
+  --emergency-amber:#b7792e; --emergency-amber-top:#f0ba6a;
+  --emergency-reservoir:color-mix(in srgb,var(--card) 94%,var(--caluler-brand-accent) 6%);
+  --emergency-glass:color-mix(in srgb,var(--caluler-brand-accent) 58%,var(--border));
+  --emergency-reservoir-shadow:rgb(0 0 0 / .28);
+}
+.emergency-reservoir-highlight { fill:none; stroke:rgb(255 255 255 / .5); stroke-width:1; stroke-linecap:round; }
+.emergency-reservoir-inset { fill:none; stroke:rgb(0 0 0 / .14); stroke-width:1; }
+.emergency-waterline { stroke:rgb(255 255 255 / .72); stroke-width:1.5; stroke-linecap:round; }
+</style>
 </head><body data-caluler-category="Finance Calculators"><nav class="nav" aria-label="Primary navigation"><div class="container nav-inner"><a class="logo" href="../index.html" aria-label="Caluler home"><img src="../assets/caluler-logo.webp" alt="Caluler" class="logo-nav"></a><div class="caluler-utility-controls notranslate" translate="no" aria-label="Website settings"><button type="button" class="caluler-theme-toggle" id="calulerThemeToggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙</button><label class="caluler-language-label" for="calulerLanguage">Language</label><select id="calulerLanguage" class="caluler-language-select notranslate" translate="no" aria-label="Choose website language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="it">Italiano</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ru">Русский</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="nl">Nederlands</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="fa">فارسی</option><option value="ta">தமிழ்</option></select></div><div id="google_translate_element" class="caluler-google-translate notranslate" translate="no" aria-hidden="true"></div><button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation" class="menu-toggle"  type="button">☰</button><div class="nav-links" id="mobileMenu" data-mobile-menu data-open="false"><a href="../tools.html">Tools</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></div></div></nav><section class="page-hero"><div class="container"><h1><span class="caluler-page-title-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-caluler-icon="shield-check" data-lucide-icon="shield-check"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
   <path d="m9 12 2 2 4-4" /></svg></span> Emergency Fund Calculator</h1><p>Target months, current savings, coverage and a monthly savings plan.</p></div></section>
 <div class="caluler-hero-ad-space" role="complementary" aria-label="Advertisement">Advertisement</div>
-<section class="section"><div class="container tool-layout"><main><div class="calculator" data-calc-type="emergency-fund"><form id="financeForm" novalidate><div class="form-grid"><div class="field" data-caluler-affix="$"><label for="expenses">Essential monthly expenses</label><input type="number" id="expenses" name="expenses" value="2500" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="monthsTarget">Target months of expenses</label><input type="number" id="monthsTarget" name="monthsTarget" value="6" step="1" min="1" max="60" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="current">Current emergency savings</label><input type="number" id="current" name="current" value="4000" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="monthlySave">Planned monthly contribution</label><input type="number" id="monthlySave" name="monthlySave" value="250" step="any" min="0" required inputmode="decimal" autocomplete="off"></div></div><button class="btn" type="submit">Calculate</button></form><div class="result" id="result" aria-live="polite">Enter your assumptions and select Calculate.</div><!-- CALULER-FINANCE-LIVE-DIAGRAM-V1 -->
-<section class="finance-live-diagram" data-finance-live-kind="emergency-fund" data-caluler-submit-only="true" data-caluler-color-tooltips="true" aria-labelledby="finance-live-title"><h3 id="finance-live-title">Emergency fund progress</h3><p class="finance-live-intro">Select Calculate to update this diagram and its values.</p><div class="finance-live-items" aria-label="Live financial comparison"></div><p class="finance-live-note" role="status">The diagram shows the last valid calculation.</p></section></div><aside><div class="sidebar-box"><h3>Related Tools</h3><div class="related"><a href="savings-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-caluler-icon="piggy-bank" data-lucide-icon="piggy-bank"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" />
+<section class="section"><div class="container tool-layout"><main><div class="calculator" data-calc-type="emergency-fund"><form id="financeForm" novalidate><div class="form-grid"><div class="field" data-caluler-affix="$"><label for="expenses">Essential monthly expenses</label><input type="number" id="expenses" name="expenses" value="2500" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="mo"><label for="monthsTarget">Target months of expenses</label><input type="number" id="monthsTarget" name="monthsTarget" value="6" step="1" min="1" max="60" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="current">Current emergency savings</label><input type="number" id="current" name="current" value="4000" step="any" min="0" required inputmode="decimal" autocomplete="off"></div><div class="field" data-caluler-affix="$"><label for="monthlySave">Planned monthly contribution</label><input type="number" id="monthlySave" name="monthlySave" value="250" step="any" min="0" required inputmode="decimal" autocomplete="off"></div></div><button class="btn" type="submit">Calculate</button></form><div class="result" id="result" aria-live="polite">Enter your assumptions and select Calculate.</div><!-- CALULER-FINANCE-LIVE-DIAGRAM-V1 -->
+<section data-premium-finance class="finance-live-diagram" data-finance-live-kind="emergency-fund" data-caluler-submit-only="true" data-caluler-color-tooltips="true" aria-labelledby="finance-live-title"><div class="premium-diagram-heading"><h3 id="finance-live-title">Emergency Safety Reservoir</h3><span class="premium-diagram-helper">Updates on Calculate</span></div><div class="finance-live-items" aria-label="Emergency Safety Reservoir"></div></section></div><aside><div class="sidebar-box"><h3>Related Tools</h3><div class="related"><a href="savings-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-caluler-icon="piggy-bank" data-lucide-icon="piggy-bank"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" />
   <path d="M16 10h.01" />
   <path d="M2 8v1a2 2 0 0 0 2 2h1" /></svg></span><span>Savings Planner</span></a><a href="budget-allocation-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-caluler-icon="chart-pie" data-lucide-icon="chart-pie"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z" />
   <path d="M21.21 15.89A10 10 0 1 1 8 2.83" /></svg></span><span>Budget Allocation Planner</span></a><a href="cash-flow-calculator.html"><span data-caluler-lucide-related="true" class="related-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false" data-caluler-icon="arrow-down-up" data-lucide-icon="arrow-down-up"><path d="m3 16 4 4 4-4" />
@@ -1898,7 +1933,7 @@ const pct = v => fmt(v)+'%';
 const pair = (label, value) => [label, value];
 const money = v => fmt(v);
 function render(items, note='') {
-  if(items.some(item=>/NaN|Infinity|∞/.test(String(item[1]))))throw new Error('These values exceed the supported calculation range.');
+
   const paint=()=>{
   /* CALULER-FINANCE-RESULT-SUMMARY-V1 */
   result.classList.remove('error');
@@ -1909,9 +1944,11 @@ function render(items, note='') {
   if(form.calulerFinanceCommit)form.calulerFinanceCommit(paint);else paint();
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function calculate() {
+let diagramSnapshot = null;
+function calculate(snapshotOnly = false) {
   try {
     let out=[]; let note='';
+    let visual;
     switch(kind) {
       case 'interest-time': {
         const mode=str('mode'), amount=num('amount'), rate=num('rate')/100, years=num('years'), frequency=Math.max(1,Math.floor(num('frequency')));
@@ -2033,6 +2070,7 @@ function calculate() {
       case 'emergency-fund': {
         const expenses=num('expenses'),months=num('monthsTarget'),current=num('current'),save=num('monthlySave');need(expenses>=0&&months>0&&current>=0&&save>=0,'Enter valid monthly expenses, target months and savings.');
         const target=expenses*months,gap=Math.max(0,target-current),coverage=expenses?current/expenses:0;
+        visual = {expenses, months, current, save, target};
         out=[pair('Target fund',money(target)),pair('Remaining gap',money(gap)),pair('Current expense coverage',fmt(coverage)+' months'),pair('Months to target at planned saving',save?String(Math.ceil(gap/save))+' months':(gap?'Not reached with zero deposits':'0 months'))];break;
       }
       case 'retirement': {
@@ -2102,540 +2140,114 @@ function calculate() {
       }
       default: throw new Error('This calculator type is not configured.');
     }
-    render(out,note);
+    if (out.some(item => /NaN|Infinity|∞/.test(String(item[1]))) ||
+        Object.values(visual).flat().some(value => value !== null && !Number.isFinite(value))) {
+      throw new Error('These values exceed the supported calculation range.');
+    }
+    if (snapshotOnly) return visual;
+    diagramSnapshot = visual;
+    try { render(out,note); }
+    finally { diagramSnapshot = null; }
   } catch(e) {
+    if (snapshotOnly) throw e;
     if(form.calulerFinanceError)form.calulerFinanceError(e && e.message ? e.message : 'Check your inputs and try again.');else {result.classList.add('error'); result.textContent=e && e.message ? e.message : 'Check your inputs and try again.';}
   }
 }
+form.calulerFinanceSnapshot = () => diagramSnapshot ?? calculate(true);
 form.addEventListener('submit', e=>{e.preventDefault();calculate();});
 form.querySelectorAll('input,select').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(form.requestSubmit)form.requestSubmit();else form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}}));
 })();</script><script id="caluler-finance-live-diagram-script-v1" data-caluler-integrated-live-result="v1">
-/* CALULER-FINANCE-LIVE-DIAGRAM-JS-V1 */
 (() => {
   'use strict';
-  const panel = document.querySelector('[data-finance-live-kind]');
-  if (!panel || panel.dataset.liveBound === 'true') return;
-  panel.dataset.liveBound = 'true';
-  let financeFrameInputs=null;
-  const financeInputValue=id=>financeFrameInputs&&Object.prototype.hasOwnProperty.call(financeFrameInputs,id)?financeFrameInputs[id]:document.getElementById(id)?.value;
-  const financeCollectInputs=()=>{
-    const values={};
-    (panel.closest('.calculator')||document).querySelectorAll('input,select').forEach(el=>{
-      if(!el.id)return;
-      const raw=String(el.value??'').trim();
-      if(el.type==='number'){
-        if(raw===''&&el.required)throw new Error('Complete '+el.id+' before viewing the diagram.');
-        const value=raw===''?0:Number(raw);
-        if(!Number.isFinite(value))throw new Error('Check the value for '+el.id+'.');
-        values[el.id]=raw===''?'':value;
-      }else values[el.id]=el.value;
-    });
-    return values;
-  };
-  const itemsBox = panel.querySelector('.finance-live-items');
-  const noteBox = panel.querySelector('.finance-live-note');
-  const n = (id) => {
-    const el = document.getElementById(id);
-    if (!el || String(financeInputValue(id)??'').trim() === '') return 0;
-    const value = Number(financeInputValue(id));
-    return Number.isFinite(value) ? value : 0;
-  };
-  const s = (id, fallback = '') => {
-    const el = document.getElementById(id);
-    return el ? financeInputValue(id) : fallback;
-  };
-  const clean = (value) => Number.isFinite(value) ? value : 0;
-  const money = (value) => clean(value).toLocaleString(undefined, {maximumFractionDigits: 2, minimumFractionDigits: 0});
-  const percent = (value) => money(value) + '%';
-  const row = (label, value, suffix = '') => ({label, value: clean(value), display: money(value) + suffix});
-  const pctRow = (label, value) => ({label, value: clean(value), display: percent(value)});
-  const annuity = (principal, periodicRate, periods) => {
-    if (periods <= 0) return 0;
-    if (Math.abs(periodicRate) < 1e-10) return principal / periods;
-    const denominator = 1 - Math.pow(1 + periodicRate, -periods);
-    return denominator > 0 ? principal * periodicRate / denominator : 0;
-  };
-  function calculateRows() {
-    const kind = panel.dataset.financeLiveKind;
-    switch (kind) {
-      case 'interest-time': {
-        const mode = s('mode', 'compound'), amount = n('amount'), future = n('futureAmount'), r = n('rate') / 100;
-        const years = Math.max(0, n('years')), frequency = Math.max(1, Math.floor(n('frequency') || 1));
-        if (mode === 'ear') {
-          const effective = Math.pow(1 + r / frequency, frequency) - 1;
-          return {rows:[pctRow('Nominal annual rate', r * 100), pctRow('Effective annual rate', effective * 100)], note:'The rate bars update when the nominal rate or compounding frequency changes.'};
-        }
-        if (mode === 'present') {
-          const pv = r > -1 ? future / Math.pow(1 + r, years) : 0;
-          return {rows:[row('Present value', pv), row('Discount amount', future - pv), row('Future amount', future)], note:'All bars are values in the same entered currency unit.'};
-        }
-        const growth = mode === 'simple' ? amount * r * years : amount * Math.pow(1 + r / frequency, frequency * years);
-        const total = mode === 'simple' ? amount + growth : growth;
-        const interest = total - amount;
-        return {rows:[row('Principal', amount), row(mode === 'simple' ? 'Simple interest' : 'Interest growth', interest), row('Projected total', total)], note:'Projected values update as you change principal, rate, term or compounding frequency.'};
-      }
-      case 'savings-planner': {
-        const initial=n('initial'), monthly=n('monthly')+n('extraMonthly'), r=n('rate')/100, years=Math.max(0,n('years')), months=Math.min(1200,Math.max(0,Math.round(years*12))), target=n('target');
-        const mr = r > -1 ? Math.pow(1+r,1/12)-1 : 0; let balance=initial;
-        for(let i=0;i<months;i++) balance=balance*(1+mr)+monthly;
-        const contributions=monthly*months, growth=balance-initial-contributions;
-        if(s('mode','projection')==='goal') return {rows:[row('Target balance',target),row('Projected from current plan',balance),row('Target gap / surplus',target-balance)],note:'The bars compare your entered goal with the projected savings balance; the main result shows the deposit required.'};
-        return {rows:[row('Starting savings',initial),row('Total planned deposits',contributions),row('Estimated growth',growth),row('Projected balance',balance)],note:'The projection responds to initial savings, monthly deposits, rate and timeline.'};
-      }
-      case 'investment-return': {
-        const factor=s('mode','total')==='unit'?Math.max(1,Math.floor(n('units')||1)):1;
-        const invested=n('cost')*factor+n('fees'), ending=n('ending')*factor+n('dividends'), profit=ending-invested;
-        return {rows:[row('Total invested incl. fees',invested),row('Ending value incl. distributions',ending),row('Net profit / loss',profit)],note:'Amounts use the calculator’s selected total-value or per-unit mode.'};
-      }
-      case 'sales-tax-vat': {
-        const amount=n('amount'), rate=Math.max(0,n('rate'))/100, discount=Math.min(1,Math.max(0,n('discount')/100));
-        if(s('mode','add')==='remove') {const base=1+rate>0?amount/(1+rate):amount;return {rows:[row('Pre-tax price',base),row('Included tax',amount-base),row('Tax-inclusive total',amount)],note:'The chart reflects the selected tax-inclusive mode.'};}
-        const net=amount*(1-discount), tax=net*rate;
-        return {rows:[row('Price after discount',net),row('Tax amount',tax),row('Final total',net+tax),row('Discount saved',amount-net)],note:'Bars update with the price, discount and tax rate.'};
-      }
-      case 'commission-split': {
-        const sales=n('sales'), base=sales*n('rate')/100, total=base+n('bonus'), share=Math.min(1,Math.max(0,n('yourShare')/100)), your=total*share, recipients=Math.max(1,Math.floor(n('recipients')||1)), remainder=total-your;
-        return {rows:[row('Sales amount',sales),row('Total commission + bonus',total),row('Your share',your),row('Each other recipient',remainder/recipients)],note:'Commission and split bars update as sales, rates, bonus and sharing inputs change.'};
-      }
-      case 'pay-salary': {
-        const mode=s('mode','hourly'), amount=n('amount'), hours=Math.max(1,n('hours')), weeks=Math.max(1,n('weeks')), periods=Math.max(1,n('periods')), deduction=Math.min(1,Math.max(0,n('deductionRate')/100));
-        let annual = mode==='hourly' ? amount*hours*weeks : mode==='annual' ? amount : amount*periods;
-        const perPeriod=annual/periods, deductions=perPeriod*deduction, net=perPeriod-deductions;
-        const unit=mode==='net'?' per pay period':' per period';
-        return {rows:[row('Annualized gross pay',annual),row('Gross per pay period',perPeriod),row('Estimated deductions'+unit,deductions),row('Estimated take-home'+unit,net)],note:'The visualization follows the selected hourly, annual-salary or gross-to-net mode.'};
-      }
-      case 'debt-payoff': {
-        const balance=n('balance'), r=Math.max(0,n('rate'))/1200, payment=n('payment')+n('extra'), interest=balance*r, after=Math.max(0,balance+interest-payment);
-        return {rows:[row('Current debt balance',balance),row('One-month interest estimate',interest),row('Planned monthly payment',payment),row('Estimated balance after one payment',after)],note:'This is a one-period illustration; the main calculator estimates the full payoff schedule.'};
-      }
-      case 'discount-sale': {
-        const price=n('price'), d1=Math.min(1,Math.max(0,n('discount')/100)), d2=Math.min(1,Math.max(0,n('extra')/100)), tax=Math.max(0,n('tax')/100);
-        const after1=price*(1-d1), after2=after1*(1-d2), saved=price-after2, taxValue=after2*tax, final=after2+taxValue;
-        return {rows:[row('Original price',price),row('Total savings',saved),row('Price after discounts',after2),row('Final price incl. tax',final)],note:'The bar lengths change live with both discount rates and the tax rate.'};
-      }
-      case 'cash-flow': {
-        const opening=n('opening'), inflows=n('opIn')+n('invIn')+n('finIn'), outflows=n('opOut')+n('invOut')+n('finOut'), net=inflows-outflows;
-        return {rows:[row('Opening cash',opening),row('Total cash inflows',inflows),row('Total cash outflows',outflows),row('Ending cash',opening+net)],note:'Inflows, outflows and ending balance are recalculated from the current assumptions.'};
-      }
-      case 'business-valuation': {
-        const method=s('method','ebitda'), revenue=n('revenue'), ebitda=n('ebitda'), multiple=method==='revenue'?n('revenueMultiple'):n('earningsMultiple'), metric=method==='revenue'?revenue:ebitda, ev=metric*multiple, equity=ev-n('debt')+n('cash');
-        return {rows:[row(method==='revenue'?'Revenue metric':'EBITDA metric',metric),row('Implied enterprise value',ev),row('Debt',n('debt')),row('Illustrative equity value',equity)],note:'Switch between EBITDA and revenue multiples to see the valuation bars change.'};
-      }
-      case 'dividend-yield': {
-        const price=n('price'), shares=n('shares'), dividend=n('dividend'), growth=n('growth')/100, invested=price*shares, income=dividend*shares, next=income*(1+growth);
-        return {rows:[row('Share position value',invested),row('Annual dividend income',income),row('Next-year income scenario',next)],note:'The income bars respond to share price, share count, dividend per share and growth assumption.'};
-      }
-      case 'currency-converter': {
-        const amount=n('amount'), rate=n('rate'), feePct=Math.min(1,Math.max(0,n('fee')/100)), fee=amount*feePct, after=amount-fee, converted=after*rate, code=s('toCode','target currency')||'target currency';
-        return {rows:[row('Source amount after fee',after),row('Conversion fee (source units)',fee),{label:'Converted amount ('+code+')',value:converted,display:money(converted)+' '+code}],note:'The conversion amount updates with source value, exchange rate and fee. Source and converted currencies are different units.'};
-      }
-      case 'profit-margin': {
-        const revenue=n('revenue'), direct=n('directCosts'), operating=n('operatingCosts'), other=n('otherCosts'), totalCosts=direct+operating+other, gross=revenue-direct, net=revenue-totalCosts;
-        return {rows:[row('Revenue',revenue),row('Total entered costs',totalCosts),row('Gross profit',gross),row('Profit after entered costs',net)],note:'Cost and profit bars update directly with revenue and each cost category.'};
-      }
-      case 'tip': {
-        const bill=n('bill'), tax=bill*n('taxRate')/100, basis=s('tipBasis','preTax')==='afterTax'?bill+tax:bill, tip=basis*n('tipRate')/100, total=bill+tax+tip, people=Math.max(1,Math.floor(n('people')||1));
-        return {rows:[row('Bill before tax and tip',bill),row('Tax',tax),row('Tip',tip),row('Total per person',total/people)],note:'This live illustration changes with bill, tax, tip basis and number of people.'};
-      }
-      case 'inflation': {
-        const amount=n('amount'), r=n('rate')/100, years=Math.max(0,n('years')), factor=r>-1?Math.pow(1+r,years):1, future=amount*factor, real=factor>0?amount/factor:0;
-        return {rows:[row('Current amount',amount),row('Future equivalent cost',future),row('Purchasing power of fixed amount',real),row('Purchasing power lost',amount-real)],note:'The bars illustrate how the selected inflation rate and years change purchasing power.'};
-      }
-      case 'net-worth': {
-        const assets=n('cash')+n('investments')+n('property')+n('otherAssets'), liabilities=n('mortgages')+n('loans')+n('cards')+n('otherLiabilities');
-        return {rows:[row('Total assets',assets),row('Total liabilities',liabilities),row('Estimated net worth',assets-liabilities)],note:'Asset and liability bars update independently as you change each balance.'};
-      }
-      case 'budget-allocation': {
-        const income=n('income'), needs=n('needsRate'), wants=n('wantsRate'), savings=n('savingsRate');
-        return {rows:[{label:'Needs · '+percent(needs),value:income*needs/100,display:money(income*needs/100)}, {label:'Wants · '+percent(wants),value:income*wants/100,display:money(income*wants/100)}, {label:'Savings · '+percent(savings),value:income*savings/100,display:money(income*savings/100)}],note:'Each bar changes with the monthly income and the percentage allocated to that category.'};
-      }
-      case 'emergency-fund': {
-        const expenses=n('expenses'), target=expenses*n('monthsTarget'), current=n('current'), gap=Math.max(0,target-current), after=current+n('monthlySave');
-        return {rows:[row('Target emergency fund',target),row('Current savings',current),row('Remaining gap',gap),row('Balance after one planned deposit',after)],note:'The target, current balance and remaining gap update as you change expenses, target months and savings.'};
-      }
-      case 'retirement': {
-        const age=n('ageNow'), retirement=n('ageRetire'), current=n('current'), monthly=n('monthly'), r=n('returnRate')/100, inf=n('inflationRate')/100, years=Math.max(0,retirement-age), months=Math.min(1200,Math.max(0,Math.round(years*12))), mr=r>-1?Math.pow(1+r,1/12)-1:0;
-        let bal=current; for(let i=0;i<months;i++) bal=bal*(1+mr)+monthly;
-        const contrib=monthly*months, real=(inf>-1)?bal/Math.pow(1+inf,years):bal;
-        return {rows:[row('Current savings projected forward',current*Math.pow(1+mr,months)),row('Planned contributions',contrib),row('Nominal projected balance',bal),row('Inflation-adjusted estimate',real)],note:'The live projection responds to age, retirement age, contributions, return and inflation assumptions.'};
-      }
-      case 'loan-affordability': {
-        const income=n('income'), existing=n('existingDebt'), proposed=n('proposed'), limit=n('limit'), obligations=existing+proposed, ceiling=income*limit/100, room=ceiling-existing;
-        return {rows:[row('Monthly income',income),row('Existing debt payments',existing),row('Debt payments with proposal',obligations),row('Payment room at selected DTI limit',room)],note:'The bars compare monthly obligations with income and the selected debt-to-income limit.'};
-      }
-      case 'ltv': {
-        const property=n('propertyValue'), loan=n('loanAmount'), equity=property-loan;
-        return {rows:[row('Property value',property),row('Loan balance',loan),row('Estimated equity',equity),pctRow('Loan-to-value ratio',property?loan/property*100:0)],note:'Loan, equity and LTV update as property value or loan balance changes.'};
-      }
-      case 'credit-utilization': {
-        const balance=n('balance1')+n('balance2')+n('balance3'), limit=n('limit1')+n('limit2')+n('limit3'), available=limit-balance, target=limit*n('target')/100;
-        return {rows:[row('Total credit limit',limit),row('Credit used',balance),row('Available credit',available),row('Balance at selected target',target)],note:'The bars update as each card balance/limit and target utilization changes.'};
-      }
-      case 'capital-gains': {
-        const proceeds=n('proceeds'), adjusted=n('basis')+n('improvements'), cost=n('sellingCosts'), gain=proceeds-cost-adjusted, tax=Math.max(0,gain)*n('taxRate')/100;
-        return {rows:[row('Sale proceeds',proceeds),row('Adjusted basis + selling costs',adjusted+cost),row('Estimated gain / loss',gain),row('Estimated tax on positive gain',tax)],note:'Tax is only illustrated on a positive estimated gain using the entered rate; local rules may differ.'};
-      }
-      case 'bond-yield': {
-        const face=n('face'), price=n('price'), annual=n('face')*n('coupon')/100, years=Math.max(0.01,n('years'));
-        const current=price>0?annual/price*100:0, ytm=((annual+(face-price)/years)/((face+price)/2))*100;
-        return {rows:[row('Face value',face),row('Market price',price),row('Annual coupon income',annual),pctRow('Approx. yield to maturity',ytm)],note:'The price and income bars respond to face value, market price, coupon and years to maturity.'};
-      }
-      case 'portfolio-rebalance': {
-        const ids=['stock','bond','cash','other'], names=['Stocks','Bonds','Cash','Other assets'];
-        const values=ids.map(k=>n(k+'Value')), targets=ids.map(k=>n(k+'Target')), total=values.reduce((a,b)=>a+b,0);
-        const rows=[]; ids.forEach((k,i)=>{const target=total*targets[i]/100;rows.push(row(names[i]+' current',values[i]));rows.push(row(names[i]+' target',target));});
-        return {rows,note:'For each asset class, current value and target value are plotted on a shared portfolio-currency scale.'};
-      }
-      case 'rental-yield': {
-        const price=n('price'), rent=n('rent')*12, effective=rent*(1-Math.min(1,Math.max(0,n('vacancy')/100))), noi=effective-n('opex')*12-n('annualCosts'), after=noi-n('debtService');
-        return {rows:[row('Property price',price),row('Gross annual rent',rent),row('Net operating income',noi),row('Annual cash flow after debt service',after)],note:'Vacancy, monthly operating costs, annual costs and debt service change the live income bars.'};
-      }
-      case 'npv-irr': {
-        const initial=n('initial'), discount=n('discountRate')/100, cfs=[1,2,3,4,5].map(i=>n('cf'+i));
-        const pv=discount>-1?cfs.reduce((sum,cf,i)=>sum+cf/Math.pow(1+discount,i+1),0):0, npv=pv-initial;
-        return {rows:[row('Initial investment',initial),row('Present value of future inflows',pv),row('Net present value',npv),row('Undiscounted future cash flows',cfs.reduce((a,b)=>a+b,0))],note:'The displayed bars are a live present-value illustration; use the calculator result for the full NPV and IRR analysis.'};
-      }
-      case 'rent-vs-buy': {
-        const price=n('price'), downRate=n('downRate')/100, mortgageRate=n('mortgageRate')/100, term=Math.max(1,n('termYears')), rent=n('rent'), rentGrowth=n('rentGrowth')/100, own=n('ownershipCosts'), closing=price*n('closingRate')/100, years=Math.max(0,n('years')), saleRate=n('saleCosts')/100, loan=price*(1-downRate), monthlyRate=mortgageRate/12, payment=annuity(loan,monthlyRate,Math.max(1,term*12)), months=Math.min(1200,Math.round(years*12));
-        let rentTotal=0, remaining=loan; for(let y=0;y<Math.ceil(years);y++){const monthlyRent=rent*Math.pow(1+rentGrowth,y);rentTotal+=monthlyRent*12;if(y===Math.floor(years)-1&&years%1!==0)rentTotal-=monthlyRent*12*(1-years%1);}
-        for(let i=0;i<months;i++)remaining=Math.max(0,remaining+remaining*monthlyRate-payment);
-        const ownerCash=price*downRate+closing+payment*months+own*months, homeValue=price*Math.pow(1+n('appreciation')/100,years), equity=Math.max(0,homeValue*(1-saleRate)-remaining), ownerNet=ownerCash-equity;
-        return {rows:[row('Total rent over holding period',rentTotal),row('Upfront down payment + closing',price*downRate+closing),row('Owner cash outflow estimate',ownerCash),row('Owner net cost after estimated sale equity',ownerNet)],note:'This is a live comparison illustration; fees, taxes, maintenance, insurance and appreciation assumptions can materially change the result.'};
-      }
-      case 'emi': {
-        const principal=n('amLoanAmount'), rate=n('amAnnualRate')/100, term=n('amTermValue'), unit=s('amTermUnit','month'), frequency=s('amPaymentFrequency','monthly'), basis=s('amRateBasis','annual'), method=s('amRepaymentMethod','emi');
-        const yrs=unit==='day'?term/365:unit==='week'?term/52:unit==='year'?term:term/12;
-        const ppy=frequency==='daily'?365:frequency==='weekly'?52:frequency==='yearly'?1:12;
-        const periods=Math.max(1,Math.min(12000,Math.round(yrs*ppy)));
-        const pr=basis==='period'?rate:rate/ppy;
-        let payment=0, interestTotal=0;
-        if(method==='flat') {interestTotal=principal*(basis==='period'?rate*periods:rate*yrs);payment=(principal+interestTotal)/periods;}
-        else if(method==='equal-principal') {const fixed=n('amFixedPrincipal');payment=(fixed>0?fixed:principal/periods)+principal*pr;interestTotal=principal*pr*periods/2;}
-        else {payment=annuity(principal,pr,periods);interestTotal=Math.max(0,payment*periods-principal);}
-        const extra=n('amExtraPayment'), scheduled=payment+extra, total=principal+interestTotal;
-        return {rows:[row('Loan principal',principal),row('Estimated total interest',interestTotal),row('Payment incl. extra',scheduled),row('Estimated total repayment',total)],note:'Live repayment illustration based on selected term, rate basis, frequency and method. The amortization schedule remains the calculator’s detailed result.'};
-      }
-      default: return {rows:[],note:'Change the calculator inputs to update this diagram.'};
-    }
-  }
-  function renderFinanceVisual(kind, rows) {
-    const NS = 'http://www.w3.org/2000/svg';
-    const C = {ink:'var(--text,#14243a)',muted:'var(--muted,#63758b)',line:'var(--border,#d8e3ef)',blue:'#2787a5',cyan:'#55cbd7',gold:'#e8a23a',purple:'#7c6bd0',green:'#2a9d75',red:'#d65353',pale:'var(--surface-muted,#eef6fb)',surface:'var(--card,#ffffff)',white:'#ffffff',navy:'#153047'};
-    const svg = document.createElementNS(NS,'svg');
-    svg.setAttribute('class','finance-visual-svg'); svg.setAttribute('viewBox','0 0 720 270');
-    svg.setAttribute('role','img'); svg.setAttribute('aria-label', 'Live calculator-specific financial diagram');
-    svg.setAttribute('focusable','false');
-    const financeScene = document.createElementNS(NS,'g'); financeScene.setAttribute('transform','scale(1 1.08)'); svg.appendChild(financeScene);
-    const add=(tag,attrs={},parent=financeScene,txt=null)=>{const el=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));if(txt!==null)el.textContent=String(txt);parent.appendChild(el);return el;};
-    const trunc=(v,m=29)=>{v=String(v??'');return v.length>m?v.slice(0,m-1)+'…':v;};
-    const txt=(x,y,t,size=16,fill=C.ink,weight=600,anchor='start',parent=financeScene)=>add('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor,'font-family':'inherit'},parent,trunc(t,size<=13?34:29));
-    const rect=(x,y,w,h,fill=C.surface,rx=14,stroke=C.line,sw=1.5,parent=financeScene)=>add('rect',{x,y,width:w,height:h,rx,fill,stroke,'stroke-width':sw},parent);
-    const line=(x1,y1,x2,y2,stroke=C.line,sw=2,parent=financeScene)=>add('line',{x1,y1,x2,y2,stroke,'stroke-width':sw,'stroke-linecap':'round'},parent);
-    const circle=(cx,cy,r,fill=C.blue,stroke='none',sw=1,parent=financeScene)=>add('circle',{cx,cy,r,fill,stroke,'stroke-width':sw},parent);
-    const path=(d,stroke=C.blue,sw=4,fill='none',parent=financeScene)=>add('path',{d,stroke,'stroke-width':sw,fill,'stroke-linecap':'round','stroke-linejoin':'round'},parent);
-    const poly=(points,stroke=C.blue,sw=4,fill='none',parent=financeScene)=>add('polyline',{points,stroke,'stroke-width':sw,fill,'stroke-linecap':'round','stroke-linejoin':'round'},parent);
-    const get=(key,idx=0)=>rows.find(r=>String(r.label||'').toLowerCase().includes(key.toLowerCase()))||rows[idx]||{label:'Value',value:0,display:'0'};
-    const val=r=>Number.isFinite(Number(r?.value))?Number(r.value):0;
-    const disp=r=>trunc(r?.display??(Number(val(r)).toLocaleString()),22);
-    const safe=(v)=>Number.isFinite(v)?v:0;
-    const head=(title,sub='Live view of your current inputs')=>{txt(18,28,title,20,C.ink,600);add('text',{x:18,y:53,fill:C.muted,'font-size':14,'font-weight':500,'text-anchor':'start','font-family':'inherit'},financeScene,String(sub??''));line(18,70,702,70,C.line,1.4);};
+  const panel = document.querySelector('[data-premium-finance]');
+  const form = panel.closest('.calculator').querySelector('form');
+  const NS = 'http://www.w3.org/2000/svg';
 
-    function bindFinanceValue(node,label,value,color){
-      const found=rows.find(r=>String(r.label).toLowerCase()===String(label).toLowerCase())||rows.find(r=>String(r.display)===String(value));
-      node.dataset.calulerValueLabel=found?.label||String(label);
-      node.dataset.calulerValue=found?.display||String(value);
-      node.dataset.calulerColorSource='--finance-item-color';node.style.setProperty('--finance-item-color',color);
-      node.setAttribute('tabindex','0');node.setAttribute('role','img');node.setAttribute('aria-label',node.dataset.calulerValueLabel+': '+node.dataset.calulerValue);
+  function renderDiagram(data) {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'finance-visual-svg premium-finance-svg');
+    svg.setAttribute('viewBox', '0 0 340 196');
+    svg.setAttribute('role', 'group');
+    svg.setAttribute('aria-labelledby', 'premium-diagram-title premium-diagram-desc');
+    function add(tag, attrs, parent = svg, text) {
+      const node = document.createElementNS(NS, tag);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      if (text !== undefined) node.textContent = text;
+      parent.appendChild(node);
       return node;
     }
-    const card=(x,y,w,h,label,value,accent=C.blue)=>{rect(x,y,w,h,C.surface,14,C.line,1.4);/* CALULER-FINANCE-SUMMARY-ACCENT-REGRESSION-V1 */bindFinanceValue(rect(x+8,y+(h-28)/2,3,28,accent,1.5,'none',0),label,value,accent);txt(x+18,y+24,label,12,C.muted,600);txt(x+18,y+47,value,16,C.ink,750);};
-    const arrow=(x1,y1,x2,y2,color=C.blue)=>{line(x1,y1,x2,y2,color,2.5);const dir=x2>=x1?1:-1;path(`M ${x2-dir*9} ${y2-6} L ${x2} ${y2} L ${x2-dir*9} ${y2+6}`,color,2.5,'none');};
-    const arc=(cx,cy,r,a0,a1,color,sw=13)=>{const rad=a=>a*Math.PI/180;const x0=cx+r*Math.cos(rad(a0)),y0=cy+r*Math.sin(rad(a0)),x1=cx+r*Math.cos(rad(a1)),y1=cy+r*Math.sin(rad(a1));const large=Math.abs(a1-a0)>180?1:0;const sweep=a1>=a0?1:0;path(`M ${x0} ${y0} A ${r} ${r} 0 ${large} ${sweep} ${x1} ${y1}`,color,sw,'none');};
-    const donut=(cx,cy,r,values,colors,centerTop,centerBottom)=>{const total=values.reduce((a,b)=>a+Math.max(0,b),0)||1;let a=-90;values.forEach((raw,i)=>{const v=Math.max(0,raw), span=v/total*359.8;const start=a*Math.PI/180,end=(a+span)*Math.PI/180,x0=cx+r*Math.cos(start),y0=cy+r*Math.sin(start),x1=cx+r*Math.cos(end),y1=cy+r*Math.sin(end);const large=span>180?1:0;add('path',{d:`M ${x0} ${y0} A ${r} ${r} 0 ${large} 1 ${x1} ${y1}`,fill:'none',stroke:colors[i%colors.length],'stroke-width':22,'stroke-linecap':'butt'},financeScene);const segment=financeScene.lastElementChild;const metric=rows.find(row=>Number(row.value)===Number(raw));bindFinanceValue(segment,metric?.label||('Segment '+(i+1)),metric?.display||money(raw),colors[i%colors.length]);a+=span;});circle(cx,cy,r-14,'var(--card,#ffffff)');txt(cx,cy-2,centerTop,16,C.ink,750,'middle');txt(cx,cy+19,centerBottom,11,C.muted,600,'middle');};
-    const stage=(x,y,w,title,value,color)=>{rect(x,y,w,95,C.surface,13,C.line,1.2);rect(x,y,w,7,color,4,'none',0);txt(x+12,y+31,title,12,C.muted,650);txt(x+12,y+59,value,15,C.ink,750);};
-    const pointLine=(vals,x0=54,y0=190,w=612,h=105,color=C.blue,fillColor='rgba(39,135,165,.10)')=>{const max=Math.max(1,...vals.map(v=>Math.abs(v)));const pts=vals.map((v,i)=>[x0+i*w/Math.max(1,vals.length-1),y0-h*(Math.max(0,v)/max)]);line(x0,y0,x0+w,y0,C.line,1.3);line(x0,y0-h,x0,y0,C.line,1.3);const d='M '+pts.map(p=>p.join(' ')).join(' L ')+` L ${x0+w} ${y0} L ${x0} ${y0} Z`;path(d,'none',0,fillColor);const curve=poly(pts.map(p=>p.join(',')).join(' '),color,3.5);const years=kind==='retirement'?n('ageRetire')-n('ageNow'):n('years');bindFinanceValue(curve,'Projection',money(vals[vals.length-1]),color);curve.dataset.calulerTooltipSeries=JSON.stringify(vals.map((value,i)=>({x:pts[i][0],label:'Year '+money(years*i/Math.max(1,vals.length-1)),value:money(value)})));pts.forEach((p,i)=>bindFinanceValue(circle(p[0],p[1],4,color),'Year '+money(years*i/Math.max(1,vals.length-1)),money(vals[i]),color));};
-    const baseFor=(key,idx=0)=>get(key,idx);
-    switch(kind){
-      case 'interest-time': {
-        head('Compound growth curve','Projected value over time');
-        const amount=Math.max(0,n('amount')), rate=n('rate')/100, years=Math.max(0,n('years')), freq=Math.max(1,Math.floor(n('frequency')||1)), mode=s('mode','compound');
-        let pts=[];for(let i=0;i<=10;i++){const t=years*i/10;let v=0;if(mode==='present'){const future=n('futureAmount');v=rate>-1?future/Math.pow(1+rate,t):future;}else if(mode==='ear'){v=Math.pow(1+rate/freq,freq*t);}else if(mode==='simple'){v=amount*(1+rate*t);}else{v=amount*Math.pow(1+rate/freq,freq*t);}pts.push(v);}
-        pointLine(pts,54,198,612,120,C.blue,'rgba(39,135,165,.12)');txt(54,223,'Start',12,C.muted,600);txt(666,223,'End of term',12,C.muted,600,'end');const headline = mode==='present' ? get('present value',0) : mode==='ear' ? get('effective annual rate',1) : get('projected total',2); card(480,78,206,55,mode==='ear'?'Effective rate':mode==='present'?'Present value':'Projected value',disp(headline),C.green);break;
-      }
-      case 'savings-planner': {
-        head('Savings goal tracker','Deposits and growth move the balance toward your target');
-        const target=Math.max(0,n('target')||val(get('target balance',0))), current=Math.max(0,s('mode','projection')==='goal'?val(get('projected from current plan',1)):val(get('projected balance',3))), pct=target>0?Math.min(100,current/target*100):100;
-        arc(145,151,58,-90,-90+3.6*pct,pct>=100?C.green:C.blue,16);txt(145,148,Math.round(pct)+'%',21,C.ink,800,'middle');txt(145,170,'of goal',12,C.muted,600,'middle');
-        card(245,90,215,62,'Target balance',disp(get('target balance',0)),C.purple);card(475,90,215,62,'Projected balance',disp(get('projected from current plan',1)),C.green);
-        line(245,177,690,177,C.line,1.3);txt(245,200,'Starting savings',12,C.muted,600);txt(690,200,disp(get('starting savings',0)),13,C.ink,750,'end');txt(245,222,'Planned deposits',12,C.muted,600);txt(690,222,disp(get('total planned deposits',1)),13,C.ink,750,'end');break;
-      }
-      case 'investment-return': {
-        head('Investment outcome','Compare the amount put in with the final position');
-        const invested=val(get('total invested',0)), ending=val(get('ending value',1)), profit=val(get('net profit',2));
-        card(28,88,194,86,'Capital invested',disp(get('total invested',0)),C.blue);arrow(232,132,286,132,profit>=0?C.green:C.red);card(296,88,194,86,'Ending position',disp(get('ending value',1)),C.purple);arrow(500,132,546,132,profit>=0?C.green:C.red);rect(554,92,138,78,profit>=0?'#e7f7ef':'#fff0f0',14,profit>=0?C.green:C.red,1.3);txt(623,119,'Net return',12,C.muted,650,'middle');txt(623,146,disp(get('net profit',2)),16,profit>=0?C.green:C.red,800,'middle');txt(28,211,'Net return includes entered fees and distributions.',12,C.muted,500);break;
-      }
-      case 'sales-tax-vat': {
-        head('Price build-up','See how discount and tax change the final amount');
-        const a=Math.abs(val(get('price after discount',0))), b=Math.abs(val(get('tax amount',1))), c=Math.abs(val(get('final total',2))), max=Math.max(1,a+b);
-        rect(32,94,656,50,'#e6edf4',13,C.line,1.2);const baseW=656*a/max,taxW=656*b/max;rect(32,94,baseW,50,C.blue,13,'none',0);rect(32+baseW,94,Math.max(0,Math.min(656-baseW,taxW)),50,C.gold,0,'none',0);txt(32,78,'Pre-tax amount',13,C.muted,650);txt(688,78,'Tax added',13,C.muted,650,'end');card(32,164,198,55,'After discount',disp(get('price after discount',0)),C.blue);card(261,164,198,55,'Tax',disp(get('tax amount',1)),C.gold);card(490,164,198,55,'Final total',disp(get('final total',2)),C.green);break;
-      }
-      case 'commission-split': {
-        head('Commission distribution','Sales and incentive value is divided by the selected sharing rule');
-        const total=Math.max(0,val(get('total commission',1))), your=Math.max(0,val(get('your share',2))), each=Math.max(0,val(get('each other recipient',3))), rest=Math.max(0,total-your);
-        donut(145,151,56,[your,rest],[C.blue,C.gold],Math.round(total?your/total*100:0)+'%','your share');
-        arrow(217,151,286,151,C.purple);circle(345,125,23,C.pale,C.purple,2);circle(345,125,8,C.purple);path('M 312 166 Q 345 136 378 166',C.purple,7,'none');txt(345,195,'Sales team',13,C.ink,700,'middle');
-        [0,1,2].forEach((i)=>{const x=438+i*83;circle(x,115,18,['#e6f4fa','#fff1d9','#e9e4ff'][i]);circle(x,110,6,[C.blue,C.gold,C.purple][i]);path(`M ${x-12} 132 Q ${x} 119 ${x+12} 132`,[C.blue,C.gold,C.purple][i],5,'none');});
-        txt(438,164,'Your share',12,C.muted,600);txt(438,184,disp(get('your share',2)),14,C.ink,750);txt(688,207,'Each other recipient: '+disp(get('each other recipient',3)),12,C.muted,650,'end');break;
-      }
-      case 'pay-salary': {
-        head('Gross-to-net pay waterfall','Follow gross pay through deductions to estimated take-home');
-        const gross=Math.max(0,val(get('gross per pay',1))), ded=Math.max(0,val(get('estimated deductions',2))), net=Math.max(0,val(get('estimated take-home',3))), max=Math.max(1,gross);
-        line(45,195,675,195,C.line,1.5);const h1=Math.min(125,gross/max*125),h2=Math.min(125,ded/max*125),h3=Math.min(125,net/max*125);
-        rect(80,195-h1,130,h1,C.blue,8,'none',0);rect(295,195-h2,130,h2,C.gold,8,'none',0);rect(510,195-h3,130,h3,C.green,8,'none',0);
-        txt(145,218,'Gross pay',13,C.ink,700,'middle');txt(360,218,'Deductions',13,C.ink,700,'middle');txt(575,218,'Take-home',13,C.ink,700,'middle');txt(145,Math.max(77,188-h1),disp(get('gross per pay',1)),13,C.ink,750,'middle');txt(360,Math.max(77,188-h2),disp(get('estimated deductions',2)),13,C.ink,750,'middle');txt(575,Math.max(77,188-h3),disp(get('estimated take-home',3)),13,C.ink,750,'middle');break;
-      }
-      case 'debt-payoff': {
-        head('Debt balance after payments','An illustrative downward path as payments reduce principal');
-        const balance=Math.max(0,n('balance')), r=Math.max(0,n('rate'))/1200, p=Math.max(0,n('payment')+n('extra'));let v=balance, seq=[v];for(let i=0;i<8;i++){v=Math.max(0,v+v*r-p);seq.push(v);}pointLine(seq,50,197,620,116,C.red,'rgba(214,83,83,.09)');txt(52,222,'Today',12,C.muted,600);txt(668,222,'Later payments',12,C.muted,600,'end');card(472,78,214,51,'Balance now',disp(get('current debt balance',0)),C.red);break;
-      }
-      case 'discount-sale': {
-        head('Discount path to final price','Each discount is applied in sequence, then tax is added');
-        const labels=['Original','After discount','After extra discount','Final incl. tax'];const keys=['original price','price after discounts','price after discounts','final price incl. tax'];const colors=[C.navy,C.blue,C.purple,C.green];
-        const vals=[get('original price',0),get('price after discounts',2),get('price after discounts',2),get('final price incl. tax',3)];
-        for(let i=0;i<4;i++){const x=20+i*176;stage(x,91,154,labels[i],disp(vals[i]),colors[i]);if(i<3)arrow(x+156,140,x+174,140,C.muted);}txt(22,220,'Original price → discounts → tax-inclusive total',12,C.muted,600);break;
-      }
-      case 'cash-flow': {
-        head('Cash movement','Opening cash plus inflows less outflows determines the ending balance');
-        const rs=[get('opening cash',0),get('total cash inflows',1),get('total cash outflows',2),get('ending cash',3)];const cols=[C.navy,C.green,C.red,C.blue];const labels=['Opening','Inflows','Outflows','Ending'];
-        rs.forEach((r,i)=>{const x=35+i*173;rect(x,106,135,66,C.surface,13,C.line,1.3);circle(x+18,123,5,cols[i]);txt(x+31,128,labels[i],12,C.muted,650);txt(x+12,154,disp(r),14,C.ink,750);if(i<3)arrow(x+137,140,x+167,140,C.muted);});txt(35,211,'Cash inflows and outflows are aggregated from the selected categories.',12,C.muted,500);break;
-      }
-      case 'business-valuation': {
-        head('Valuation bridge','Operating metric × multiple, adjusted for debt and cash');
-        const rs=[get('enterprise value',1),get('debt',2),get('equity value',3)];
-        stage(24,95,174,'Selected metric',disp(rows[0]||get('revenue metric',0)),C.blue);arrow(202,143,238,143,C.muted);stage(244,95,148,'Enterprise value',disp(rs[0]),C.purple);arrow(396,143,424,143,C.muted);stage(430,95,120,'Debt / cash',disp(rs[1]),C.gold);arrow(554,143,578,143,C.muted);stage(584,95,112,'Equity',disp(rs[2]),C.green);txt(24,219,'Illustrative estimate using your selected valuation method.',12,C.muted,500);break;
-      }
-      case 'dividend-yield': {
-        head('Dividend income stream','Share position produces cash distributions over time');
-        circle(102,138,43,C.pale,C.blue,2);txt(102,132,'SHARES',12,C.blue,800,'middle');txt(102,151,disp(get('share position value',0)),11,C.ink,700,'middle');arrow(153,138,229,138,C.blue);
-        rect(240,91,190,90,C.surface,14,C.line,1.4);txt(258,119,'Annual dividend',13,C.muted,650);txt(258,148,disp(get('annual dividend income',1)),19,C.green,800);
-        arrow(435,138,495,138,C.green);rect(506,91,190,90,'#e7f7ef',14,C.green,1.4);txt(524,119,'Next-year scenario',13,C.muted,650);txt(524,148,disp(get('next-year income',2)),19,C.green,800);txt(24,218,'Income estimate follows share count, dividend and growth assumptions.',12,C.muted,500);break;
-      }
-      case 'currency-converter': {
-        head('Currency exchange path','The source amount, fee and exchange rate determine the converted amount');
-        const from=disp(get('source amount after fee',0)), fee=disp(get('conversion fee',1)), to=disp(get('converted amount',2));
-        rect(22,91,238,102,C.surface,16,C.line,1.4);circle(52,120,14,C.blue);txt(52,125,'A',13,C.white,800,'middle');txt(78,121,'You send',12,C.muted,600);txt(42,157,from,22,C.ink,800);txt(42,180,'after fee',11,C.muted,500);
-        arrow(274,141,435,141,C.purple);rect(318,93,78,36,'#eee9ff',18,C.purple,1);txt(357,116,'FX RATE',10,C.purple,800,'middle');
-        rect(450,91,248,102,'#e8f7f2',16,C.green,1.4);circle(480,120,14,C.green);txt(480,125,'B',13,C.white,800,'middle');txt(506,121,'Recipient gets',12,C.muted,600);txt(470,157,to,22,C.green,800);txt(470,180,'fee: '+fee,11,C.muted,500);break;
-      }
-      case 'profit-margin': {
-        head('Revenue-to-profit waterfall','Operating costs reduce revenue to the final profit estimate');
-        const revenue=Math.max(0,val(get('revenue',0))),cost=Math.max(0,val(get('total entered costs',1))),gross=val(get('gross profit',2)),net=val(get('profit after entered costs',3));const max=Math.max(1,revenue);
-        const ys=[100,136,172];const vals=[revenue,cost,net];const colors=[C.blue,C.gold,net>=0?C.green:C.red];const labels=['Revenue','Total costs','Net profit'];
-        for(let i=0;i<3;i++){const w=575*Math.min(1,Math.abs(vals[i])/max);txt(28,ys[i]-6,labels[i],12,C.muted,650);rect(142,ys[i]-18,545,20,'#e8eef4',10,C.line,0.7);rect(142,ys[i]-18,w,20,colors[i],10,'none',0);txt(690,ys[i]-3,disp([{value:revenue,display:disp(get('revenue',0))},{value:cost,display:disp(get('total entered costs',1))},{value:net,display:disp(get('profit after entered costs',3))}][i]),11,C.ink,750,'end');}txt(28,219,'Gross profit before operating and other costs: '+disp(get('gross profit',2)),12,C.muted,600);break;
-      }
-      case 'tip': {
-        head('Bill, tip and group split','The total is shared across the entered party size');
-        rect(24,80,270,145,C.surface,12,C.line,1.3);rect(24,80,270,30,C.navy,10,'none',0);txt(40,100,'BILL SUMMARY',11,C.white,800);const labels=['Bill','Tax','Tip','Total'];const rs=[get('bill',0),get('tax',1),get('tip',2),get('total',3)];rs.forEach((r,i)=>{const y=130+i*23;txt(40,y,labels[i],12,C.muted,600);txt(278,y,disp(r),12,C.ink,750,'end');if(i<3)line(40,y+6,278,y+6,C.line,0.8);});
-        const count=Math.min(8,Math.max(1,Math.floor(n('people')||1)));txt(350,96,'Party split',14,C.ink,750);for(let i=0;i<count;i++){const rowi=Math.floor(i/4),coli=i%4,x=373+coli*77,y=132+rowi*54;circle(x,y,15,['#e6f4fa','#fff1d9','#e9e4ff','#e5f7ec'][i%4]);circle(x,y-4,5,[C.blue,C.gold,C.purple,C.green][i%4]);path(`M ${x-9} ${y+8} Q ${x} ${y-1} ${x+9} ${y+8}`,[C.blue,C.gold,C.purple,C.green][i%4],4,'none');}rect(348,191,340,31,'#eef6fb',10,C.line,1);txt(518,211,'Per person: '+disp(get('per person',4)),13,C.blue,800,'middle');break;
-      }
-      case 'inflation': {
-        head('Purchasing power over time','A fixed amount buys less as prices rise');
-        const amount=Math.max(0,n('amount')), rate=n('rate')/100, years=Math.max(0,n('years')), pts=[];for(let i=0;i<=10;i++){const t=years*i/10;pts.push(rate>-1?amount/Math.pow(1+rate,t):amount);}
-        pointLine(pts,55,196,610,120,C.purple,'rgba(124,107,208,.12)');txt(55,222,'Today',12,C.muted,600);txt(665,222,'Future',12,C.muted,600,'end');card(470,78,216,53,'Future equivalent',disp(get('future equivalent',1)),C.purple);break;
-      }
-      case 'net-worth': {
-        head('Assets and liabilities balance','Your net worth is the difference between what you own and owe');
-        line(360,88,360,187,C.navy,5);line(235,110,485,110,C.navy,5);path('M 360 108 L 336 191 L 384 191 Z',C.navy,2,C.pale);line(226,112,180,169,C.blue,2);line(226,112,272,169,C.blue,2);path('M 170 169 Q 226 195 282 169',C.blue,3,'none');line(494,112,448,169,C.gold,2);line(494,112,540,169,C.gold,2);path('M 438 169 Q 494 195 550 169',C.gold,3,'none');card(62,80,150,54,'Total assets',disp(get('total assets',0)),C.blue);card(508,80,150,54,'Liabilities',disp(get('total liabilities',1)),C.gold);rect(235,200,250,34,'#e8f7f2',10,C.green,1.2);txt(360,222,'Net worth: '+disp(get('estimated net worth',2)),15,C.green,800,'middle');break;
-      }
-      case 'budget-allocation': {
-        head('Monthly budget allocation','Each share represents a proportion of entered take-home income');
-        const needs=get('needs',0),wants=get('wants',1),savings=get('savings',2);donut(196,154,64,[val(needs),val(wants),val(savings)],[C.blue,C.gold,C.green],'100%','allocation');
-        const arr=[['Needs '+n('needsRate')+'%',needs,C.blue],['Wants '+n('wantsRate')+'%',wants,C.gold],['Savings '+n('savingsRate')+'%',savings,C.green]];arr.forEach((a,i)=>{const y=103+i*48;circle(350,y,6,a[2]);txt(367,y+5,a[0],13,C.muted,650);txt(685,y+5,disp(a[1]),15,C.ink,800,'end');line(350,y+15,685,y+15,C.line,0.8);});txt(350,223,'Editable percentages update this allocation graphic.',11,C.muted,500);break;
-      }
-      case 'emergency-fund': {
-        head('Emergency reserve tank','Current savings fill the reserve target; the gap shows what remains');
-        const target=Math.max(0,val(get('target fund',0))),current=Math.max(0,n('current')),pct=target>0?Math.min(100,current/target*100):100;
-        rect(62,82,132,138,C.pale,20,C.blue,2);rect(69,89+116*(1-pct/100),118,116*pct,C.blue,12,'none',0);line(70,89,188,89,C.blue,2);line(70,205,188,205,C.blue,2);txt(128,74,'Reserve',13,C.ink,750,'middle');txt(128,150,Math.round(pct)+'%',20,C.white,850,'middle');
-        card(239,89,206,58,'Target fund',disp(get('target fund',0)),C.blue);card(461,89,226,58,'Current savings',disp(get('current savings',1)),C.gold);card(239,165,206,58,'Remaining gap',disp(get('remaining gap',2)),C.red);card(461,165,226,58,'After one deposit',disp(get('balance after one planned deposit',3)),C.green);break;
-      }
-      case 'retirement': {
-        head('Retirement runway','Contributions and returns compound between now and retirement');
-        const age=n('ageNow'),ret=n('ageRetire'),years=Math.max(0,ret-age),current=Math.max(0,n('current')),monthly=Math.max(0,n('monthly')),r=n('returnRate')/100;let series=[];for(let i=0;i<=10;i++){const t=years*i/10,months=Math.round(t*12),mr=r>-1?Math.pow(1+r,1/12)-1:0;let b=current;for(let j=0;j<Math.min(1200,months);j++)b=b*(1+mr)+monthly;series.push(b);}
-        pointLine(series,50,183,620,94,C.green,'rgba(42,157,117,.12)');line(50,198,670,198,C.line,1.2);txt(50,222,'Age '+age,12,C.muted,600);txt(670,222,'Age '+ret,12,C.muted,600,'end');card(466,76,221,52,'Projected balance',disp(get('nominal projected balance',2)),C.green);break;
-      }
-      case 'loan-affordability': {
-        head('Debt-to-income comfort gauge','Compare proposed obligations with your selected monthly income limit');
-        const income=Math.max(0,n('income')),oblig=Math.max(0,val(get('debt payments with proposal',2))),lim=Math.max(0,n('limit')),dti=income>0?oblig/income*100:0,limitAngle=Math.min(180,lim/100*180),angle=Math.min(180,dti/100*180);
-        path('M 155 184 A 145 112 0 0 1 445 184',C.line,20,'none');arc(300,184,145,180,180+limitAngle,C.gold,16);arc(300,184,145,180,180+angle,dti<=lim?C.green:C.red,7);circle(300,184,8,C.navy);path(`M 300 184 L ${300+104*Math.cos((180+angle)*Math.PI/180)} ${184+80*Math.sin((180+angle)*Math.PI/180)}`,C.navy,4,'none');txt(300,146,dti.toFixed(1)+'%',24,C.ink,800,'middle');txt(300,218,'Debt-to-income',12,C.muted,600,'middle');card(478,104,207,56,'Selected limit',lim+'%',C.gold);card(478,172,207,56,'Payment room',disp(get('payment room',3)),dti<=lim?C.green:C.red);break;
-      }
-      case 'ltv': {
-        head('Home equity split','Loan-to-value compares borrowing with the property value');
-        const property=Math.max(0,n('propertyValue')),loan=Math.max(0,n('loanAmount')),ratio=property>0?Math.min(100,loan/property*100):0;
-        path('M 65 133 L 150 74 L 235 133',C.navy,5,'none');rect(83,131,134,92,C.pale,6,C.blue,1.5);rect(96,145,108,64,'#e2f1fa',4,C.line,1);rect(96,145,108,64*ratio/100,C.blue,4,'none',0);txt(150,177,ratio.toFixed(1)+'%',18,C.white,800,'middle');
-        card(277,93,190,62,'Loan balance',disp(get('loan balance',1)),C.blue);card(483,93,207,62,'Estimated equity',disp(get('estimated equity',2)),C.green);rect(277,178,413,28,'#e8eef4',14,C.line,1);rect(277,178,413*ratio/100,28,C.blue,14,'none',0);txt(277,226,'Loan share',11,C.muted,600);txt(690,226,'Equity share: '+(100-ratio).toFixed(1)+'%',11,C.muted,600,'end');break;
-      }
-      case 'credit-utilization': {
-        head('Credit limit and available room','The filled card shows balance used against total available credit');
-        const limit=Math.max(0,val(get('total credit limit',0))),used=Math.max(0,val(get('credit used',1))),available=Math.max(0,val(get('available credit',2))),pct=limit>0?Math.min(100,used/limit*100):0;
-        rect(45,82,316,146,'#183b56',19,'#3c6b89',1.5);rect(63,101,44,31,'#d8e6ef',5,'none',0);line(63,116,107,116,'#8698a9',2);txt(128,119,'CREDIT ACCOUNT',12,'#d8e6ef',750);txt(63,164,disp(get('credit used',1)),22,C.white,800);rect(63,187,278,13,'#436078',7,'none',0);rect(63,187,278*pct/100,13,pct>70?C.red:C.cyan,7,'none',0);txt(63,218,pct.toFixed(1)+'% used',12,C.white,700);
-        card(394,92,294,56,'Total limit',disp(get('total credit limit',0)),C.blue);card(394,159,140,56,'Available',disp(get('available credit',2)),C.green);card(546,159,142,56,'Target balance',disp(get('balance at selected target',3)),C.purple);break;
-      }
-      case 'capital-gains': {
-        head('Sale proceeds to estimated tax','Adjusted basis and costs determine the taxable gain or loss');
-        const rs=[get('sale proceeds',0),get('adjusted basis',1),get('estimated gain',2),get('estimated tax',3)];const colors=[C.blue,C.gold,val(rs[2])>=0?C.green:C.red,C.purple];
-        const xs=[22,198,374,550], labs=['Proceeds','Basis + costs','Gain / loss','Tax estimate'];rs.forEach((r,i)=>{stage(xs[i],102,148,labs[i],disp(r),colors[i]);if(i<3)arrow(xs[i]+150,150,xs[i]+172,150,C.muted);});txt(22,222,'Tax shown is an estimate based on the entered rate and positive gains.',12,C.muted,500);break;
-      }
-      case 'bond-yield': {
-        head('Bond coupon timeline','Coupon income arrives over the term while market price affects yield');
-        rect(30,89,225,116,C.pale,14,C.blue,1.6);rect(46,105,193,84,C.surface,8,C.line,1.1);txt(62,130,'BOND',13,C.blue,850);txt(62,155,'Face value',11,C.muted,600);txt(239,155,disp(get('face value',0)),12,C.ink,750,'end');txt(62,178,'Annual coupon',11,C.muted,600);txt(239,178,disp(get('annual coupon income',2)),12,C.green,750,'end');
-        line(299,151,680,151,C.line,4);const years=Math.min(7,Math.max(1,Math.floor(n('years'))));for(let i=0;i<=years;i++){const x=303+i*(370/Math.max(1,years));circle(x,151,7,i===years?C.purple:C.green);txt(x,129,i===years?'Maturity':'Coupon',10,C.muted,600,'middle');}txt(303,190,'Now',11,C.muted,600);txt(680,190,'End of term',11,C.muted,600,'end');rect(440,204,244,28,'#eee9ff',10,C.purple,1);txt(562,223,'Approx. YTM: '+disp(get('yield to maturity',3)),12,C.purple,800,'middle');break;
-      }
-      case 'portfolio-rebalance': {
-        head('Current vs target mix','Compare each asset class at the same portfolio scale');
-        const names=['Stocks','Bonds','Cash','Other'];const keys=['stock','bond','cash','other'];const current=keys.map(k=>Math.max(0,n(k+'Value')));const targets=keys.map(k=>Math.max(0,n(k+'Target')));const total=Math.max(1,current.reduce((a,b)=>a+b,0));const colors=[C.blue,C.gold,C.green,C.purple];
-        txt(25,91,'CURRENT VALUE',12,C.muted,750);let x=25;current.forEach((v,i)=>{const w=650*v/total;if(w>0){rect(x,103,w,28,colors[i],0,'none',0);x+=w;}});
-        txt(25,157,'TARGET ALLOCATION',12,C.muted,750);const ttotal=Math.max(1,targets.reduce((a,b)=>a+b,0));x=25;targets.forEach((v,i)=>{const w=650*v/ttotal;if(w>0){rect(x,169,w,28,colors[i],0,'none',0);x+=w;}});
-        names.forEach((name,i)=>{circle(32+i*165,222,5,colors[i]);txt(43+i*165,226,name,11,C.muted,650);});break;
-      }
-      case 'rental-yield': {
-        head('Rental income funnel','Vacancy and operating costs reduce gross rent to net cash flow');
-        const vals=[get('gross annual rent',1),get('net operating income',2),get('annual cash flow',3)];const colors=[C.blue,C.gold,C.green];const widths=[620,470,320];const xes=[50,125,200];
-        vals.forEach((r,i)=>{const w=widths[i],x=(720-w)/2,y=85+i*47;rect(x,y,w,33,colors[i],8,'none',0);txt(x+14,y+21,['Gross rent','Net operating income','After debt service'][i],12,C.white,750);txt(x+w-12,y+21,disp(r),12,C.white,800,'end');});const grossYield=n('price')>0?n('rent')*12/n('price')*100:0;txt(25,231,'Gross yield: '+percent(grossYield)+' · net income reflects vacancy and operating costs.',11,C.muted,500);break;
-      }
-      case 'npv-irr': {
-        head('Investment cash-flow timeline','Initial outlay is compared with discounted future cash flows');
-        const init=Math.max(0,n('initial')),rate=n('discountRate')/100,cfs=[1,2,3,4,5].map(i=>n('cf'+i));line(35,166,685,166,C.navy,2);circle(58,166,7,C.red);path('M 58 166 L 58 105',C.red,3,'none');path('M 50 114 L 58 105 L 66 114',C.red,3,'none');txt(58,91,'Initial outlay',11,C.muted,650,'middle');txt(58,193,disp({value:init,display:money(init)}),12,C.red,750,'middle');cfs.forEach((v,i)=>{const x=175+i*108,positive=v>=0;line(x,166,x,positive?108:214,positive?C.green:C.red,3);path(positive?`M ${x-7} 116 L ${x} 107 L ${x+7} 116`:`M ${x-7} 205 L ${x} 214 L ${x+7} 205`,positive?C.green:C.red,2.5,'none');circle(x,166,5,positive?C.green:C.red);txt(x,88,'Year '+(i+1),11,C.muted,650,'middle');txt(x,232,money(v),11,positive?C.green:C.red,700,'middle');});rect(530,70,158,37,'#e8f7f2',10,C.green,1);txt(609,93,'NPV: '+disp(get('net present value',2)),13,C.green,800,'middle');break;
-      }
-      case 'rent-vs-buy': {
-        head('Two paths to housing','Compare estimated rent totals with ownership outflows and sale equity');
-        rect(24,90,316,133,C.pale,16,C.blue,1.4);path('M 42 133 L 73 109 L 104 133',C.blue,3,'none');rect(51,132,44,32,C.surface,4,C.blue,1.2);txt(120,116,'RENT',13,C.blue,800);txt(120,139,'Total rent',11,C.muted,600);txt(120,160,disp(get('total rent over holding',0)),15,C.ink,750);txt(40,198,'No sale equity retained',11,C.muted,550);
-        rect(380,90,316,133,'#e8f7f2',16,C.green,1.4);path('M 398 133 L 429 109 L 460 133',C.green,3,'none');rect(407,132,44,32,C.surface,4,C.green,1.2);txt(476,116,'BUY',13,C.green,800);txt(476,139,'Net cost after equity',11,C.muted,600);txt(476,160,disp(get('owner net cost',3)),15,C.ink,750);txt(396,198,'Includes estimated sale equity',11,C.muted,550);line(350,105,350,213,C.line,1.2);break;
-      }
-      case 'emi': {
-        head('Loan repayment composition','Scheduled repayment is split into principal and interest');
-        const principal=Math.max(0,val(get('loan principal',0))),interest=Math.max(0,val(get('estimated total interest',1))),pay=Math.max(0,val(get('payment incl. extra',2))),total=principal+interest;
-        donut(166,154,58,[principal,interest],[C.blue,C.gold],Math.round(total?principal/total*100:0)+'%','principal');
-        card(275,95,194,58,'Loan principal',disp(get('loan principal',0)),C.blue);card(487,95,201,58,'Total interest',disp(get('estimated total interest',1)),C.gold);rect(275,170,413,48,C.pale,12,C.line,1.1);txt(292,190,'Payment incl. extra',12,C.ink,650);txt(671,201,disp(get('payment incl. extra',2)),19,C.ink,800,'end');txt(275,239,'Total repayment estimate:',11,C.muted,600);txt(671,239,disp(get('estimated total repayment',3)),12,C.ink,700,'end');break;
-      }
-      default: {
-        head('Live financial illustration','The graphic is recalculated when inputs change');
-        const a=rows.slice(0,4);a.forEach((r,i)=>card(20+i*175,102,158,94,r.label,disp(r),[C.blue,C.gold,C.purple,C.green][i]));break;
-      }
-    }
-    // CALULER-FINANCE-DIAGRAM-HEIGHT-TYPOGRAPHY-V1: scale SVG text after each unique scene is drawn.
-    financeScene.querySelectorAll('text').forEach((node) => {
-      const currentSize = Number(node.getAttribute('font-size'));
-      if (Number.isFinite(currentSize) && currentSize > 0) {
-        const adjustedSize = Math.round(currentSize * 1.18 * 100) / 100;
-        node.setAttribute('font-size', String(adjustedSize));
-        if (node.hasAttribute('data-caluler-base-font-size')) {
-          node.setAttribute('data-caluler-base-font-size', String(adjustedSize));
-        }
-      }
+    const ink = 'var(--text)', muted = 'var(--muted)', border = 'var(--border)';
+    const blue = 'var(--caluler-brand-accent)';
+    const teal = 'var(--emergency-teal)', amber = 'var(--emergency-amber)';
+    const fmt = value => value.toLocaleString(undefined, {maximumFractionDigits:2});
+    const exact = value => typeof value === 'number'
+      ? value.toLocaleString(undefined, {maximumSignificantDigits:17}) : value;
+    const short = value => Math.abs(value) >= 1e8
+      ? value.toExponential(2) : fmt(value);
+    const clamp = value => Math.max(0, Math.min(1, value));
+    const meter = (label, value, color, unit='') => add('g', {
+      tabindex:0, role:'img', 'aria-label':label + ': ' + unit + exact(value),
+      'data-caluler-value-label':label, 'data-caluler-value':unit + exact(value),
+      'data-caluler-color-source':'--premium-segment', style:'--premium-segment:' + color
     });
-    // CALULER-FINANCE-DIAGRAM-READABILITY-BALANCE-V2: keep diagram labels legible without competing with page typography.
-    if (kind !== 'profit-margin') {
-      financeScene.querySelectorAll('text').forEach((node) => {
-        const y = Number(node.getAttribute('y'));
-        if (Number.isFinite(y) && y <= 35) return; // Preserve the main diagram heading hierarchy.
-        if (node.hasAttribute('data-caluler-fit-width')) return; // Keep EMI auto-fitted text controls untouched.
-        const currentWeight = Number(node.getAttribute('font-weight'));
-        if (!Number.isFinite(currentWeight)) return;
-        if (currentWeight >= 750) node.setAttribute('font-weight', '650');
-        else if (currentWeight >= 650) node.setAttribute('font-weight', '600');
-      });
+    const box = (x,y,width,height,fill,parent,rx=4) => add('rect',{x,y,width,height,rx,fill},parent);
+    const line = (x1,y1,x2,y2,stroke,parent,width=1) =>
+      add('line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-linecap':'round'},parent);
+    const path = (d,fill,stroke='none',width=1,parent) =>
+      add('path',{d,fill,stroke,'stroke-width':width,'stroke-linejoin':'round'},parent);
+    const text = (x,y,value,{fill=ink,size=13,weight=600,anchor='start',parent}={}) =>
+      add('text',{x,y,fill,'font-size':size,'font-weight':weight,'text-anchor':anchor},parent,value);
+    const defs = add('defs',{});
+    const waterGradient=add('linearGradient',{id:'emergency-water-gradient',x1:0,y1:0,x2:0,y2:1},defs);
+    add('stop',{offset:'0%','stop-color':'var(--emergency-teal-top)'},waterGradient);
+    add('stop',{offset:'100%','stop-color':'var(--emergency-teal)'},waterGradient);
+    const gapGradient=add('linearGradient',{id:'emergency-gap-gradient',x1:0,y1:0,x2:0,y2:1},defs);
+    add('stop',{offset:'0%','stop-color':'var(--emergency-amber-top)'},gapGradient);
+    add('stop',{offset:'100%','stop-color':'var(--emergency-amber)'},gapGradient);
+    add('title',{id:'premium-diagram-title'},svg,"Emergency Safety Reservoir");
+    add('desc',{id:'premium-diagram-desc'},svg,"The reservoir shows current emergency savings and the remaining amount to the target.");
+
+    const {expenses, months, current, save, target} = data;
+    const x = 23, y = 28, width = 141, height = 136;
+    const funded = target > 0 ? clamp(current / target) : 0;
+    const surface = y + height * (1 - funded);
+    const tank = add('clipPath',{id:'reserve-tank'},defs);
+    box(x,y,width,height,border,tank,11);
+    const gap = Math.max(0,target-current);
+    box(x,y+2,width,height,'var(--emergency-reservoir-shadow)',undefined,11);
+    box(x,y,width,height,'var(--emergency-reservoir)',undefined,11);
+    if(target>0){
+      const unfilled = meter('Remaining reserve',gap,amber,'$');
+      const savings = meter('Current emergency savings',current,teal,'$');
+      box(x,y,width,surface-y,'url(#emergency-gap-gradient)',unfilled,0).setAttribute('clip-path','url(#reserve-tank)');
+      box(x,surface,width,y+height-surface,'url(#emergency-water-gradient)',savings,0).setAttribute('clip-path','url(#reserve-tank)');
+      if(funded>0&&funded<1){line(x+4,surface,x+width-4,surface,'var(--emergency-waterline)',undefined,1.5);svg.lastChild.setAttribute('class','emergency-waterline');}
     }
+    box(x,y,width,height,'none',undefined,11).setAttribute('stroke','var(--emergency-glass)');
+    svg.lastChild.setAttribute('stroke-width','1.5');
+    path(`M ${x+9} ${y+1} H ${x+width-9} M ${x+1} ${y+10} V ${y+height-11}`, 'none','rgb(255 255 255 / .52)',1);svg.lastChild.setAttribute('class','emergency-reservoir-highlight');
+    path(`M ${x+8} ${y+height-1} H ${x+width-8}`, 'none','rgb(0 0 0 / .14)',1);svg.lastChild.setAttribute('class','emergency-reservoir-inset');
+    if(target>0)for(let mark=1; mark<6; mark++) line(x+6,y+mark*height/6,x+17,y+mark*height/6,'var(--card)');
+    line(x,y,x+width+11,y,blue,undefined,2);
+    const goal = meter('Emergency fund target',target,blue,'$');
+    box(178,14,150,33,'transparent',goal);
+    text(185,26,'Goal line',{parent:goal,size:11});
+    text(185,44,short(months)+' months · $'+short(target),{fill:muted,size:10,parent:goal});
+    text(185,78,expenses === 0 ? 'No expenses entered' : fmt(funded*100)+'% funded',{size:15,weight:750});
+    text(185,101,'Saved $'+short(current),{fill:muted,size:11});
+    text(185,119,'Remaining $'+short(gap),{fill:muted,size:11});
+    const eta = save > 0 ? Math.ceil(gap/save) : null;
+    text(185,139,gap>0 && eta!==null && Number.isFinite(eta) ? short(eta)+' monthly deposits to goal'
+      : gap>0 && !save ? 'No monthly deposits' : gap===0&&target>0 ? 'Goal fully funded' : '',{fill:muted,size:9});
+    text(x,184,'Emergency savings',{size:12,fill:muted});
     return svg;
   }
 
-  function renderMobileBreakdown(rows) {
-    const host = document.createElement('div');
-    host.className = 'finance-mobile-breakdown';
-    host.setAttribute('role', 'list');
-    host.setAttribute('aria-label', 'Readable mobile view of this live financial diagram');
-
-    let mobileRows = rows;
-
-    // Preserve the Cash Flow waterfall sequence on phones, including each running balance.
-    if (panel.dataset.financeLiveKind === 'cash-flow' && rows.length >= 5) {
-      const opening = Number(rows[0].value) || 0;
-      const operating = Number(rows[1].value) || 0;
-      const investing = Number(rows[2].value) || 0;
-      const financing = Number(rows[3].value) || 0;
-      const afterOperating = opening + operating;
-      const afterInvesting = afterOperating + investing;
-      const ending = Number(rows[4].value) || 0;
-      const signed = value => (value > 0 ? '+' : value < 0 ? '−' : '') + money(Math.abs(value));
-      mobileRows = [
-        {label: 'Opening cash', value: opening, display: money(opening)},
-        {label: 'Net operating cash', value: operating, display: signed(operating)},
-        {label: 'Balance after operating', value: afterOperating, display: money(afterOperating)},
-        {label: 'Net investing cash', value: investing, display: signed(investing)},
-        {label: 'Balance after investing', value: afterInvesting, display: money(afterInvesting)},
-        {label: 'Net financing cash', value: financing, display: signed(financing)},
-        {label: 'Ending cash', value: ending, display: money(ending)}
-      ];
-    }
-
-    const maxValue = Math.max(0, ...mobileRows.map(item => Math.abs(Number(item.value) || 0)));
-
-    mobileRows.forEach((item, index) => {
-      const numericValue = Number(item.value) || 0;
-      const displayValue = String(item.display ?? money(numericValue));
-
-      const card = document.createElement('div');
-      card.className = 'finance-mobile-card';
-      card.setAttribute('role', 'listitem');
-
-      const head = document.createElement('div');
-      head.className = 'finance-mobile-card-head';
-
-      const label = document.createElement('span');
-      label.className = 'finance-mobile-label';
-      label.textContent = String(item.label ?? 'Value');
-
-      const value = document.createElement('output');
-      value.className = 'finance-mobile-value';
-      value.textContent = displayValue;
-
-      head.appendChild(label);
-      head.appendChild(value);
-
-      const track = document.createElement('div');
-      track.className = 'finance-mobile-track';
-      track.setAttribute('role', 'img');
-      track.setAttribute('aria-label', String(item.label ?? 'Value') + ': ' + displayValue);
-
-      const fill = document.createElement('span');
-      fill.className = 'finance-mobile-fill tone-' + (index % 4) +
-        (numericValue < 0 ? ' negative' : '');
-
-      const width = maxValue > 0
-        ? Math.min(100, Math.abs(numericValue) / maxValue * 100)
-        : 0;
-      fill.style.width = width.toFixed(2) + '%';
-
-      track.appendChild(fill);
-      card.appendChild(head);
-      card.appendChild(track);
-      host.appendChild(card);
-    });
-
-    return host;
-  }
-
-  const calculator=panel.closest('.calculator')||document.querySelector('.calculator');
-  const submitHost=calculator&&(calculator.querySelector('form')||calculator);
-  submitHost.calulerFinanceRead=()=>({inputs:financeCollectInputs(),data:calculateRows()});
-  submitHost.calulerFinanceRender=(state,destination)=>{
-    financeFrameInputs=state.inputs;
-    try{destination.appendChild(renderFinanceVisual(panel.dataset.financeLiveKind,state.data.rows));destination.appendChild(renderMobileBreakdown(state.data.rows));}
-    finally{financeFrameInputs=null;}
-  };
-  // Shared initialization renders valid defaults without submitting Results.
-  submitHost.calulerFinanceDraw=()=>{};
+  form.calulerFinanceRead = () => ({data:form.calulerFinanceSnapshot()});
+  form.calulerFinanceRender = ({data}, destination) => destination.appendChild(renderDiagram(data));
+  // The shared adapter initializes defaults and replaces this callback with its commit handler.
+  form.calulerFinanceDraw = () => {};
 })();
-/* END CALULER-FINANCE-LIVE-DIAGRAM-JS-V1 */
 </script>
 <script src="../assets/caluler-mobile-drawer-socials.js" defer data-caluler-drawer-socials="shared-v1"></script>
 </body></html>

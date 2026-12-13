@@ -1,0 +1,22 @@
+# Caluler.Work
+
+> Free online calculators for math, finance, health, education, conversions and everyday calculations.
+
+Consult each calculator's page for its formulas, assumptions, input instructions and result explanations.
+
+## Calculators
+
+- [Home and scientific calculator](https://caluler.work/): Online calculator for everyday and scientific calculations.
+- [Calculator directory](https://caluler.work/tools.html): Browse calculators by category.
+
+## About and support
+
+- [About Caluler](https://caluler.work/about.html): Site background and purpose.
+- [Contact](https://caluler.work/contact.html): Questions, feedback and calculator suggestions.
+
+## Optional
+
+- [Disclaimer](https://caluler.work/disclaimer.html): Information and result limitations.
+- [Privacy policy](https://caluler.work/privacy.html): Privacy information.
+- [Terms and conditions](https://caluler.work/terms.html): Terms for using the site.
+- [Sitemap](https://caluler.work/sitemap.xml): Published page URLs.
