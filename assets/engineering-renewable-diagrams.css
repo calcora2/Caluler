@@ -1,0 +1,373 @@
+/* Engineering & Renewable Energy live diagram — scoped to this calculator category only. */
+body[data-caluler-category="Engineering & Renewable Energy"] .calculator {
+  container-type: inline-size;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 20px 26px;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .calculator > .form-grid,
+body[data-caluler-category="Engineering & Renewable Energy"] .calculator > #calculateBtn,
+body[data-caluler-category="Engineering & Renewable Energy"] .calculator > .result {
+  grid-column: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .calculator > #calculateBtn {
+  justify-self: center;
+  width: min(100%, 300px);
+  margin-top: 0 !important;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .calculator > .result {
+  margin: 0 !important;
+  overflow-wrap: anywhere;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] [data-renewable-diagram] {
+  grid-column: 1;
+  grid-row: auto;
+  min-width: 0;
+  width: 100%;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram {
+  --er-surface: var(--card, #fff);
+  --er-surface-soft: #f5fafe;
+  --er-text: var(--text, #13233a);
+  --er-muted: var(--muted, #527084);
+  --er-border: var(--border, #d5e5ed);
+  --er-brand: var(--caluler-brand-primary, #116F9F);
+  --er-brand-2: var(--caluler-brand-secondary, #1686B5);
+  --er-focus: var(--caluler-brand-accent, #58D9FF);
+  position: relative;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  overflow: visible;
+  border: 1px solid var(--er-border);
+  border-radius: 20px;
+  background: linear-gradient(150deg, var(--er-surface), var(--er-surface-soft));
+  color: var(--er-text);
+  box-shadow: 0 12px 28px rgba(15, 35, 55, .08), inset 0 1px rgba(255,255,255,.8);
+  font-family: var(--caluler-font-body, "Inter", Arial, sans-serif);
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-head h2 {
+  margin: 0;
+  color: var(--er-text) !important;
+  font: 700 clamp(19px, 2vw, 24px)/1.25 var(--caluler-font-heading, "Manrope", sans-serif) !important;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-head p {
+  margin: 6px 0 0;
+  color: var(--er-muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-actions button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--er-border);
+  border-radius: 12px;
+  background: var(--er-surface);
+  color: var(--er-brand);
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-actions button:hover {
+  border-color: var(--er-brand-2);
+  background: color-mix(in srgb, var(--er-brand-2) 8%, var(--er-surface));
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-actions button:focus-visible,
+body[data-caluler-category="Engineering & Renewable Energy"] .er-value:focus-visible {
+  outline: 3px solid var(--er-focus);
+  outline-offset: 3px;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-actions svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-art {
+  position: relative;
+  min-width: 0;
+  overflow: visible;
+  border: 1px solid var(--er-border);
+  border-radius: 16px;
+  background: var(--er-surface);
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: 16px;
+  font-family: var(--caluler-font-body, "Inter", Arial, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-bg { fill: var(--er-surface-soft); }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-ink,
+body[data-caluler-category="Engineering & Renewable Energy"] .er-value-text,
+body[data-caluler-category="Engineering & Renewable Energy"] .er-result-text { fill: var(--er-text); }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-label,
+body[data-caluler-category="Engineering & Renewable Energy"] .er-result-label { fill: var(--er-muted); }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-value-text,
+body[data-caluler-category="Engineering & Renewable Energy"] .er-result-text { font-variant-numeric: tabular-nums; font-weight: 700; }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-label,
+body[data-caluler-category="Engineering & Renewable Energy"] .er-result-label { font-weight: 700; letter-spacing: .04em; }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-card-bg {
+  fill: var(--er-surface);
+  stroke: var(--er-brand);
+  stroke-width: 2.5;
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-secondary-card .er-card-bg {
+  fill: color-mix(in srgb, var(--er-brand-2) 8%, var(--er-surface));
+  stroke: var(--er-brand-2);
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-outline {
+  fill: var(--er-surface);
+  stroke: var(--er-brand);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-primary-fill { fill: var(--er-brand); }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-secondary-fill {
+  fill: color-mix(in srgb, var(--er-brand-2) 16%, var(--er-surface));
+  stroke: var(--er-brand-2);
+  stroke-width: 3;
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-flow-line,
+body[data-caluler-category="Engineering & Renewable Energy"] .er-energy-line,
+body[data-caluler-category="Engineering & Renewable Energy"] .er-primary-stroke {
+  fill: none;
+  stroke: var(--er-brand-2);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-energy-line { stroke: var(--er-brand); }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-cable,
+body[data-caluler-category="Engineering & Renewable Energy"] .er-shaft {
+  fill: none;
+  stroke: var(--er-brand);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-gear {
+  fill: color-mix(in srgb, var(--er-brand-2) 11%, var(--er-surface));
+  stroke: var(--er-brand);
+  stroke-width: 8;
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-gear-small { stroke: var(--er-brand-2); }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-gear-tooth {
+  fill: none;
+  stroke: var(--er-brand-2);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-panel {
+  fill: color-mix(in srgb, var(--er-brand-2) 12%, var(--er-surface));
+  stroke: var(--er-brand);
+  stroke-width: 3;
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-panel-grid {
+  fill: none;
+  stroke: var(--er-brand-2);
+  stroke-width: 2;
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-sun { fill: #f5c95c; stroke: #d89d22; stroke-width: 3; }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-sun-ray {
+  fill: none;
+  stroke: #e4ad32;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-divider { stroke: var(--er-border); stroke-width: 2; }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-result-bg {
+  fill: color-mix(in srgb, var(--er-brand-2) 10%, var(--er-surface));
+  stroke: var(--er-brand);
+  stroke-width: 3;
+}
+body[data-caluler-category="Engineering & Renewable Energy"] .er-arrow-tip { fill: var(--er-brand-2); }
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-value {
+  cursor: help;
+  outline: none;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-value:focus-visible .er-card-bg,
+body[data-caluler-category="Engineering & Renewable Energy"] .er-value:focus-visible .er-result-bg {
+  stroke: var(--er-focus);
+  stroke-width: 5;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-tooltip {
+  position: absolute;
+  z-index: 3;
+  max-width: min(230px, calc(100% - 16px));
+  padding: 9px 12px;
+  border: 1px solid var(--er-border);
+  border-radius: 10px;
+  background: var(--er-text);
+  color: var(--er-surface);
+  box-shadow: 0 8px 22px rgba(0,0,0,.18);
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-tooltip[hidden] { display: none; }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-tooltip i {
+  position: absolute;
+  left: var(--er-arrow-x, 20px);
+  bottom: -6px;
+  width: 11px;
+  height: 11px;
+  border-right: 1px solid var(--er-border);
+  border-bottom: 1px solid var(--er-border);
+  background: var(--er-text);
+  transform: rotate(45deg);
+}
+body[data-caluler-category="Engineering & Renewable Energy"] [data-er-tooltip-below="true"] .er-tooltip i {
+  top: -6px;
+  bottom: auto;
+  transform: rotate(225deg);
+}
+
+body[data-caluler-category="Engineering & Renewable Energy"] .er-mobile-flow { display: none; }
+body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-status {
+  margin: 10px 0 0;
+  color: var(--er-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+html[data-theme="dark"] body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram,
+body.dark-mode[data-caluler-category="Engineering & Renewable Energy"] .er-diagram {
+  --er-surface: #111c2e;
+  --er-surface-soft: #15283a;
+  --er-text: #e5edf8;
+  --er-muted: #a9b8cc;
+  --er-border: #315168;
+  --er-brand: var(--caluler-brand-accent, #58D9FF);
+  --er-brand-2: var(--caluler-brand-accent, #58D9FF);
+  --er-focus: var(--caluler-brand-accent, #58D9FF);
+  box-shadow: 0 14px 32px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.04);
+}
+
+@container (min-width: 820px) {
+  body[data-caluler-category="Engineering & Renewable Energy"] .calculator {
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: center;
+  }
+  body[data-caluler-category="Engineering & Renewable Energy"] .calculator > [data-renewable-diagram] {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+}
+
+@media (max-width: 560px) {
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-head {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-head > div:first-child {
+    flex: 1 1 180px;
+  }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-head p { font-size: 13px; }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-actions button {
+    width: 38px;
+    height: 38px;
+  }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-svg { display: none; }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-mobile-flow { display: block; }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-mobile-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 4px;
+  }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-mobile-step {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 13px;
+    border: 1px solid var(--er-border);
+    border-radius: 12px;
+    background: var(--er-surface);
+    color: var(--er-text);
+  }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-mobile-step span {
+    color: var(--er-muted);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-mobile-step strong {
+    color: var(--er-brand);
+    font-size: 14px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-mobile-connector {
+    width: 2px;
+    height: 12px;
+    margin: 0 auto;
+    background: var(--er-brand-2);
+  }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-mobile-flow-label {
+    margin: 12px 0 2px;
+    color: var(--er-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    line-height: 1.5;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-actions button { transition: none; }
+}
+
+@media print {
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-diagram-actions { display: none !important; }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-svg { display: block !important; }
+  body[data-caluler-category="Engineering & Renewable Energy"] .er-mobile-flow { display: none !important; }
+}

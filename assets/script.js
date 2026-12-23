@@ -2004,16 +2004,6 @@ root.querySelectorAll('[data-calc-tool]').forEach(button => {
       element.classList.add('caluler-free-tools-badge-v13');
     });
 
-    if (marked.size) {
-      console.info(
-        'Caluler V13: free-tools badge styled:',
-        marked.size
-      );
-    } else {
-      console.warn(
-        'Caluler V13: exact free-tools badge was not found on this page.'
-      );
-    }
   }
 
   if (document.readyState === 'loading') {
@@ -2821,6 +2811,10 @@ root.querySelectorAll('[data-calc-tool]').forEach(button => {
     primary.className = 'caluler-primary-nav';
     primary.setAttribute('aria-label','Main navigation');
 
+    // Keep local file previews intact and link to the final homepage on the web.
+    if (/^https?:$/.test(location.protocol) && logo.href === location.origin + '/index.html') {
+      logo.href = '/';
+    }
     const home = makeLink(logo.href,'Home');
     primary.appendChild(home);
 
@@ -3247,6 +3241,8 @@ root.querySelectorAll('[data-calc-tool]').forEach(button => {
         );
 
         if (!links.length) return false;
+        if (links.length === CATEGORIES.length && links.every(link =>
+            link.dataset.calulerCategoryIconV2 === 'ready')) return true;
 
         const validNames = new Map(
             CATEGORIES.map(name => [normalize(name),name])
@@ -3304,10 +3300,7 @@ root.querySelectorAll('[data-calc-tool]').forEach(button => {
 
         if (count === CATEGORIES.length) {
             panel.dataset.calulerCategoryIconsV2 = 'ready';
-            console.info(
-                'Caluler category icons V2:',
-                count,'categories decorated.'
-            );
+
             return true;
         }
 
@@ -7655,17 +7648,14 @@ table{width:100%!important;max-width:100%!important;min-width:0!important;border
   }
 
   var style = document.createElement('style');
-  style.textContent = '.caluler-clarity-backdrop{position:fixed;inset:0;z-index:2147482998;background:rgba(12,35,54,.16);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}.caluler-clarity-consent{box-sizing:border-box;position:fixed;z-index:2147483000;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;padding:16px 18px;border:1px solid #cfe0ed;border-radius:14px;background:#fff;color:#102a43;box-shadow:0 10px 28px rgba(16,42,67,.18);font:500 15px/1.5 var(--caluler-font-body,Inter,sans-serif)}.caluler-clarity-consent p{margin:0 0 12px}.caluler-clarity-consent a{color:#116f9f;text-decoration:underline}.caluler-clarity-consent__actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.caluler-clarity-consent__actions button{display:inline-flex;box-sizing:border-box;flex:0 0 220px;align-items:center;justify-content:center;text-align:center}.caluler-clarity-consent button,.caluler-clarity-settings{min-height:44px;padding:9px 16px;border:1px solid #116f9f;border-radius:10px;background:#116f9f;color:#fff;font:700 14px var(--caluler-font-body,Inter,sans-serif);cursor:pointer}.caluler-clarity-consent button[data-choice="denied"],.caluler-clarity-consent button[data-choice="keep"]{background:#fff;color:#116f9f}.caluler-clarity-consent button:focus-visible,.caluler-clarity-settings:focus-visible,.caluler-clarity-policy-settings:focus-visible{outline:3px solid #1686b5;outline-offset:3px}.caluler-clarity-settings{position:fixed;z-index:2147482999;left:16px;bottom:16px;min-height:40px;padding:7px 12px;font-size:13px}.caluler-clarity-policy-settings{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border:1px solid #116f9f;border-radius:10px;background:#116f9f;color:#fff;font:700 14px var(--caluler-font-body,Inter,sans-serif);cursor:pointer}html[data-theme="dark"] .caluler-clarity-backdrop,body.dark-mode .caluler-clarity-backdrop{background:rgba(2,12,22,.34)}html[data-theme="dark"] .caluler-clarity-consent,body.dark-mode .caluler-clarity-consent{border-color:#31546a;background:#13293a;color:#e8f2fa}html[data-theme="dark"] .caluler-clarity-consent a,body.dark-mode .caluler-clarity-consent a{color:#58d9ff}html[data-theme="dark"] .caluler-clarity-consent button[data-choice="denied"],html[data-theme="dark"] .caluler-clarity-consent button[data-choice="keep"],body.dark-mode .caluler-clarity-consent button[data-choice="denied"],body.dark-mode .caluler-clarity-consent button[data-choice="keep"]{border-color:#58d9ff;background:#13293a;color:#58d9ff}html[data-theme="dark"] .caluler-clarity-settings,body.dark-mode .caluler-clarity-settings{border-color:#58d9ff;background:#116f9f;color:#fff}html[data-theme="dark"] .caluler-clarity-policy-settings,body.dark-mode .caluler-clarity-policy-settings{border-color:#58d9ff;background:#13293a;color:#58d9ff}@media(max-width:520px){.caluler-clarity-consent{left:10px;right:10px;bottom:10px;padding:14px;font-size:14px}.caluler-clarity-consent__actions{display:grid;grid-template-columns:1fr;gap:8px}.caluler-clarity-consent__actions button{width:100%;min-width:0;min-height:44px}.caluler-clarity-settings{left:10px;bottom:10px}}';
+  style.textContent = '.caluler-clarity-consent{box-sizing:border-box;position:fixed;z-index:2147483000;left:16px;right:16px;bottom:16px;max-height:45vh;overflow:auto;max-width:640px;margin:0 auto;padding:16px 18px;border:1px solid #cfe0ed;border-radius:14px;background:#fff;color:#102a43;box-shadow:0 10px 28px rgba(16,42,67,.18);font:500 15px/1.5 var(--caluler-font-body,Inter,sans-serif)}.caluler-clarity-consent p{margin:0 0 12px}.caluler-clarity-consent a{color:#116f9f;text-decoration:underline}.caluler-clarity-consent__actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.caluler-clarity-consent__actions button{display:inline-flex;box-sizing:border-box;flex:1 1 180px;align-items:center;justify-content:center;text-align:center}.caluler-clarity-consent button,.caluler-clarity-settings{min-height:44px;padding:9px 16px;border:1px solid #116f9f;border-radius:10px;background:#116f9f;color:#fff;font:700 14px var(--caluler-font-body,Inter,sans-serif);cursor:pointer}.caluler-clarity-consent button[data-choice="denied"],.caluler-clarity-consent button[data-choice="keep"]{background:#fff;color:#116f9f}.caluler-clarity-consent button:focus-visible,.caluler-clarity-settings:focus-visible,.caluler-clarity-policy-settings:focus-visible{outline:3px solid #1686b5;outline-offset:3px}.caluler-clarity-settings{position:fixed;z-index:2147482999;left:16px;bottom:16px;min-height:40px;padding:7px 12px;font-size:13px}.caluler-clarity-policy-settings{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border:1px solid #116f9f;border-radius:10px;background:#116f9f;color:#fff;font:700 14px var(--caluler-font-body,Inter,sans-serif);cursor:pointer}html[data-theme="dark"] .caluler-clarity-consent,body.dark-mode .caluler-clarity-consent{border-color:#31546a;background:#13293a;color:#e8f2fa}html[data-theme="dark"] .caluler-clarity-consent a,body.dark-mode .caluler-clarity-consent a{color:#58d9ff}html[data-theme="dark"] .caluler-clarity-consent button[data-choice="denied"],html[data-theme="dark"] .caluler-clarity-consent button[data-choice="keep"],body.dark-mode .caluler-clarity-consent button[data-choice="denied"],body.dark-mode .caluler-clarity-consent button[data-choice="keep"]{border-color:#58d9ff;background:#13293a;color:#58d9ff}html[data-theme="dark"] .caluler-clarity-settings,body.dark-mode .caluler-clarity-settings{border-color:#58d9ff;background:#116f9f;color:#fff}html[data-theme="dark"] .caluler-clarity-policy-settings,body.dark-mode .caluler-clarity-policy-settings{border-color:#58d9ff;background:#13293a;color:#58d9ff}@media(max-width:520px){.caluler-clarity-consent{left:10px;right:10px;bottom:10px;padding:14px;font-size:14px}.caluler-clarity-consent__actions{display:grid;grid-template-columns:1fr;gap:8px}.caluler-clarity-consent__actions button{width:100%;min-width:0;min-height:44px}.caluler-clarity-settings{left:10px;bottom:10px}}';
   document.head.appendChild(style);
 
   var banner = null;
-  var backdrop = null;
   var consentTrigger = null;
   function closeBanner() {
     if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
-    if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
     banner = null;
-    backdrop = null;
     if (settings) settings.hidden = Boolean(readConsent());
   }
   function restoreConsentFocus() {
@@ -7684,10 +7674,6 @@ table{width:100%!important;max-width:100%!important;min-width:0!important;border
     consentTrigger = event && event.currentTarget || null;
     closeBanner();
     if (settings) settings.hidden = true;
-    backdrop = document.createElement('div');
-    backdrop.className = 'caluler-clarity-backdrop';
-    backdrop.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(backdrop);
     var choice = readConsent();
     banner = document.createElement('section');
     banner.className = 'caluler-clarity-consent';
@@ -7725,7 +7711,7 @@ table{width:100%!important;max-width:100%!important;min-width:0!important;border
     banner.appendChild(copy);
     banner.appendChild(actions);
     document.body.appendChild(banner);
-    allow.focus({ preventScroll: true });
+    if (consentTrigger) allow.focus({ preventScroll: true });
   }
 
   settings = document.createElement('button');

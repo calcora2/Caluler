@@ -1,0 +1,368 @@
+/* Scoped visual language for Computer Science & Digital Tools diagrams. */
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-panel {
+  --csdd-primary: var(--caluler-brand-primary, #116F9F);
+  --csdd-secondary: var(--caluler-brand-secondary, #1686B5);
+  --csdd-accent: var(--caluler-brand-primary, #116F9F);
+  --csdd-surface: #f6fbff;
+  --csdd-node: #ffffff;
+  --csdd-node-alt: #e9f6fb;
+  --csdd-ink: var(--text, #13233a);
+  --csdd-muted: var(--muted, #5c7488);
+  --csdd-border: var(--border, #cbdbe5);
+  position: relative;
+  margin: 22px 0;
+  padding: 18px;
+  overflow: visible;
+  color: var(--csdd-ink);
+  background: var(--card, #ffffff);
+  border: 1px solid var(--csdd-border);
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(20, 57, 79, .08);
+  font-family: var(--caluler-font-body, Inter, Arial, sans-serif);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-header h3 {
+  margin: 0;
+  color: var(--csdd-ink);
+  font: 750 1.25rem/1.25 var(--caluler-font-heading, Manrope, sans-serif);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-header p {
+  margin: 6px 0 0;
+  color: var(--csdd-muted);
+  font-size: .94rem;
+  line-height: 1.45;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-actions button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  color: var(--csdd-primary);
+  background: var(--csdd-surface);
+  border: 1px solid var(--csdd-border);
+  border-radius: 12px;
+  cursor: pointer;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-actions button:hover {
+  color: var(--csdd-secondary);
+  border-color: var(--csdd-secondary);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-actions button:focus-visible,
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-value:focus-visible {
+  outline: 3px solid var(--csdd-secondary);
+  outline-offset: 3px;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-actions svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-artwork {
+  position: relative;
+  overflow: visible;
+  border: 1px solid var(--csdd-border);
+  border-radius: 16px;
+  background: var(--csdd-surface);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--csdd-ink);
+  font-family: var(--caluler-font-body, Inter, Arial, sans-serif);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-bg {
+  fill: var(--csdd-surface);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-ink,
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-value-text,
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-bit-text {
+  fill: var(--csdd-ink);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-label {
+  fill: var(--csdd-muted);
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-muted {
+  fill: var(--csdd-muted);
+  font-weight: 500;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-primary-text {
+  fill: var(--csdd-primary);
+  font-weight: 750;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-secondary-text {
+  fill: var(--csdd-secondary);
+  font-weight: 700;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-node-bg {
+  fill: var(--csdd-node);
+  stroke: var(--csdd-primary);
+  stroke-width: 3;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-node-bg.csdd-node-b {
+  fill: var(--csdd-node-alt);
+  stroke: var(--csdd-secondary);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-orbit {
+  fill: var(--csdd-node-alt);
+  stroke: var(--csdd-primary);
+  stroke-width: 3;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-arrow {
+  fill: none;
+  stroke: var(--csdd-secondary);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-arrow-tip {
+  fill: var(--csdd-secondary);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-track,
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-bit-zero {
+  fill: var(--csdd-node-alt);
+  stroke: var(--csdd-border);
+  stroke-width: 2;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-bit-one,
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-field-sign {
+  fill: var(--csdd-primary);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-host-bit,
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-field-exp {
+  fill: var(--csdd-secondary);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-field-frac {
+  fill: var(--csdd-node-alt);
+  stroke: var(--csdd-border);
+  stroke-width: 2;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-field-label,
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-field-value {
+  fill: #ffffff;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-bracket {
+  fill: none;
+  stroke: var(--csdd-primary);
+  stroke-width: 3;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-bit-one + text,
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-field-sign ~ .csdd-value-text {
+  fill: #ffffff;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-bit {
+  cursor: help;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-value {
+  cursor: pointer;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-status {
+  margin: 10px 2px 0;
+  color: var(--csdd-muted);
+  font-size: .84rem;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-tooltip {
+  position: absolute;
+  z-index: 4;
+  width: max-content;
+  max-width: min(250px, calc(100% - 16px));
+  padding: 9px 12px;
+  color: #ffffff;
+  background: var(--csdd-primary);
+  border: 1px solid var(--csdd-secondary);
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(8, 39, 55, .2);
+  font-size: .85rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-tooltip i {
+  position: absolute;
+  left: var(--csdd-arrow-x, 18px);
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  background: var(--csdd-primary);
+  border-right: 1px solid var(--csdd-secondary);
+  border-bottom: 1px solid var(--csdd-secondary);
+  transform: rotate(45deg);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-panel[data-tooltip-below="true"] .csdd-tooltip i {
+  top: -6px;
+  bottom: auto;
+  transform: rotate(225deg);
+}
+body[data-caluler-category="Computer Science & Digital Tools"] .csdd-mobile-view {
+  display: none;
+}
+@media (max-width: 620px) {
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-panel {
+    margin: 16px 0;
+    padding: 14px;
+    border-radius: 16px;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-header {
+    align-items: center;
+    gap: 10px;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-header h3 {
+    font-size: 1.08rem;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-header p {
+    font-size: .86rem;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-actions {
+    gap: 6px;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-actions button {
+    width: 38px;
+    height: 38px;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-svg {
+    display: none;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-mobile-view {
+    display: block;
+    padding: 12px;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-mobile-steps {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-mobile-step {
+    display: grid;
+    grid-template-columns: minmax(95px, .75fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 9px 12px;
+    background: var(--csdd-node);
+    border: 1px solid var(--csdd-border);
+    border-left: 4px solid var(--csdd-primary);
+    border-radius: 12px;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-mobile-step:nth-child(even) {
+    border-left-color: var(--csdd-secondary);
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-mobile-step span {
+    color: var(--csdd-muted);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .025em;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-mobile-step strong {
+    min-width: 0;
+    color: var(--csdd-ink);
+    font-size: .91rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-status {
+    font-size: .8rem;
+  }
+}
+:root[data-theme="dark"] body[data-caluler-category="Computer Science & Digital Tools"] .csdd-panel {
+  --csdd-primary: var(--caluler-brand-accent, #58D9FF);
+  --csdd-secondary: var(--caluler-brand-accent, #58D9FF);
+  --csdd-accent: var(--caluler-brand-accent, #58D9FF);
+  --csdd-surface: #122536;
+  --csdd-node: #172b3d;
+  --csdd-node-alt: #1a3a50;
+  --csdd-ink: #e5edf8;
+  --csdd-muted: #b5cadc;
+  --csdd-border: #315168;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .24);
+}
+:root[data-theme="dark"] body[data-caluler-category="Computer Science & Digital Tools"] .csdd-bit-one,
+:root[data-theme="dark"] body[data-caluler-category="Computer Science & Digital Tools"] .csdd-field-sign {
+  fill: #145d76;
+  stroke: var(--csdd-primary);
+  stroke-width: 2;
+}
+:root[data-theme="dark"] body[data-caluler-category="Computer Science & Digital Tools"] .csdd-host-bit,
+:root[data-theme="dark"] body[data-caluler-category="Computer Science & Digital Tools"] .csdd-field-exp {
+  fill: #1c4e68;
+  stroke: var(--csdd-primary);
+  stroke-width: 2;
+}
+@media print {
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-actions,
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-status,
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-tooltip {
+    display: none !important;
+  }
+  body[data-caluler-category="Computer Science & Digital Tools"] .csdd-panel {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
+
+/* Number System Converter: keep its diagram beside the calculator on wide cards. */
+body[data-number-tool="number-system-converter"] .calculator {
+  min-width: 0;
+}
+
+@media (min-width: 1200px) {
+  body[data-number-tool="number-system-converter"] .calculator {
+    display: grid !important;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    align-items: center;
+    column-gap: clamp(22px, 2.5vw, 38px);
+    row-gap: 18px;
+  }
+
+  body[data-number-tool="number-system-converter"] .calculator > .form-grid {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  body[data-number-tool="number-system-converter"] .calculator > #calculateBtn {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+    width: min(100%, 300px);
+    margin-top: 0 !important;
+  }
+
+  body[data-number-tool="number-system-converter"] .calculator > #toolResult {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    min-width: 0;
+    margin-top: 0 !important;
+    overflow-wrap: anywhere;
+  }
+
+  body[data-number-tool="number-system-converter"] .calculator > [data-csdd-mount] {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    min-width: 0;
+  }
+
+  body[data-number-tool="number-system-converter"] .calculator > [data-csdd-mount] .csdd-panel {
+    margin: 0;
+  }
+}
